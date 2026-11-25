@@ -1,0 +1,563 @@
+[
+ {
+  "rel": "2015/Coll Anderson - Car Destruction/EFX EXT Car Impacts and Scrapes 19 A.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Car%20Destruction/EFX%20EXT%20Car%20Impacts%20and%20Scrapes%2019%20A.wav",
+  "sounds": [
+   "car_wall_1"
+  ]
+ },
+ {
+  "rel": "2015/Coll Anderson - Car Destruction/EFX EXT Metal Impact Drop 01 A.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Car%20Destruction/EFX%20EXT%20Metal%20Impact%20Drop%2001%20A.wav",
+  "sounds": [
+   "car_bump_1",
+   "car_bump_3",
+   "car_wall_3"
+  ]
+ },
+ {
+  "rel": "2015/Coll Anderson - Car Destruction/EFX EXT Metal Impact Smash Move 07 B.M.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Car%20Destruction/EFX%20EXT%20Metal%20Impact%20Smash%20Move%2007%20B.M.wav",
+  "sounds": [
+   "car_bump_2",
+   "demo_explosion_2"
+  ]
+ },
+ {
+  "rel": "2015/Coll Anderson - Car Destruction/EFX EXT Shattered Glass Impact 10 A.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Car%20Destruction/EFX%20EXT%20Shattered%20Glass%20Impact%2010%20A.wav",
+  "sounds": [
+   "demo_explosion_1"
+  ]
+ },
+ {
+  "rel": "2015/Coll Anderson - Guns/EFX EXT Mortar Explosion 08.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Guns/EFX%20EXT%20Mortar%20Explosion%2008.wav",
+  "sounds": [
+   "goal_explosion",
+   "goal_explosion_crack"
+  ]
+ },
+ {
+  "rel": "2015/Kpow Sounds - UI SOUNDPACKS/UI_SoundPack11_Back_v1.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Kpow%20Sounds%20-%20UI%20SOUNDPACKS/UI_SoundPack11_Back_v1.wav",
+  "sounds": [
+   "ui_back"
+  ]
+ },
+ {
+  "rel": "2015/Kpow Sounds - UI SOUNDPACKS/UI_SoundPack11_Scroll_v09.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Kpow%20Sounds%20-%20UI%20SOUNDPACKS/UI_SoundPack11_Scroll_v09.wav",
+  "sounds": [
+   "ui_hover"
+  ]
+ },
+ {
+  "rel": "2015/Kpow Sounds - UI SOUNDPACKS/UI_SoundPack8_Select_v2.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Kpow%20Sounds%20-%20UI%20SOUNDPACKS/UI_SoundPack8_Select_v2.wav",
+  "sounds": [
+   "ui_select"
+  ]
+ },
+ {
+  "rel": "2015/Mechanical Wave - Hits Whoosh/Action Swirl Whoosh_HW 04.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Mechanical%20Wave%20-%20Hits%20Whoosh/Action%20Swirl%20Whoosh_HW%2004.wav",
+  "sounds": [
+   "flip_whoosh_4"
+  ]
+ },
+ {
+  "rel": "2015/Sound Ex Machina - Basketball Game Pro/Lost Opportunities 3 - Lost Opportunity, Dribbles, Clap, Tense.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Sound%20Ex%20Machina%20-%20Basketball%20Game%20Pro/Lost%20Opportunities%203%20-%20Lost%20Opportunity%2C%20Dribbles%2C%20Clap%2C%20Tense.wav",
+  "sounds": [
+   "crowd_ooh_2"
+  ]
+ },
+ {
+  "rel": "2015/Sound Ex Machina - Basketball Game Pro/Score 4 - Score, Applause, Cheers, Yells, Whistlings.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Sound%20Ex%20Machina%20-%20Basketball%20Game%20Pro/Score%204%20-%20Score%2C%20Applause%2C%20Cheers%2C%20Yells%2C%20Whistlings.wav",
+  "sounds": [
+   "crowd_goal_roar_2"
+  ]
+ },
+ {
+  "rel": "2016/3maze -  Buttons and Switches/light_switch_019.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/3maze%20-%20%20Buttons%20and%20Switches/light_switch_019.wav",
+  "sounds": [
+   "ui_click"
+  ]
+ },
+ {
+  "rel": "2016/Bombay Sonic - Fireworks/FIREWORKS_DR05_01.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Bombay%20Sonic%20-%20Fireworks/FIREWORKS_DR05_01.wav",
+  "sounds": [
+   "goal_explosion",
+   "goal_explosion_crack",
+   "goal_explosion_crackle"
+  ]
+ },
+ {
+  "rel": "2016/Game Audio Factory - GAFSFX03 - Small Crowds Outdoors/GAF SFX03 - Audience Reactions - Small Crowd Men, Cheer Applause, Long, Decrescendo, Crescendo, EN - ORTF.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Game%20Audio%20Factory%20-%20GAFSFX03%20-%20Small%20Crowds%20Outdoors/GAF%20SFX03%20-%20Audience%20Reactions%20-%20Small%20Crowd%20Men%2C%20Cheer%20Applause%2C%20Long%2C%20Decrescendo%2C%20Crescendo%2C%20EN%20-%20ORTF.wav",
+  "sounds": [
+   "crowd_cheer_3"
+  ]
+ },
+ {
+  "rel": "2016/Pole Position Production - Alfa Romeo 159 Sportwagon 2010/Alfa_Romeo_159_SW_t2_onboard_driving_steady_rpms_Engine_Intake.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Pole%20Position%20Production%20-%20Alfa%20Romeo%20159%20Sportwagon%202010/Alfa_Romeo_159_SW_t2_onboard_driving_steady_rpms_Engine_Intake.wav",
+  "sounds": [
+   "engine_load_low",
+   "engine_load_mid",
+   "engine_load_high"
+  ]
+ },
+ {
+  "rel": "2016/Pole Position Production - Porsche 911 SC 1981/Porsche_911_SC_-81_t5_onboard_driving_constant_rpms_exhausts.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Pole%20Position%20Production%20-%20Porsche%20911%20SC%201981/Porsche_911_SC_-81_t5_onboard_driving_constant_rpms_exhausts.wav",
+  "sounds": [
+   "engine_exhaust_low",
+   "engine_exhaust_mid",
+   "engine_exhaust_high"
+  ]
+ },
+ {
+  "rel": "2016/SoundBits -  Just Whoosh 3 - Whoosh Essentials/Whoosh_Cloth_Leather_Fight_174.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/SoundBits%20-%20%20Just%20Whoosh%203%20%7C%20Whoosh%20Essentials/Whoosh_Cloth_Leather_Fight_174.wav",
+  "sounds": [
+   "flip_whoosh_1"
+  ]
+ },
+ {
+  "rel": "2016/SoundBits -  Just Whoosh 3 - Whoosh Essentials/Whoosh_Rod_Pole_022.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/SoundBits%20-%20%20Just%20Whoosh%203%20%7C%20Whoosh%20Essentials/Whoosh_Rod_Pole_022.wav",
+  "sounds": [
+   "flip_whoosh_3"
+  ]
+ },
+ {
+  "rel": "2016/Stuart Duffield - Soccer SFX/Ball_Ad_Board_Metal.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Stuart%20Duffield%20-%20Soccer%20SFX/Ball_Ad_Board_Metal.wav",
+  "sounds": [
+   "ball_wall_metal_1"
+  ]
+ },
+ {
+  "rel": "2016/Stuart Duffield - Soccer SFX/Ball_Net_01.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Stuart%20Duffield%20-%20Soccer%20SFX/Ball_Net_01.wav",
+  "sounds": [
+   "ball_net_1"
+  ]
+ },
+ {
+  "rel": "2016/Stuart Duffield - Soccer SFX/Ball_Pass_03.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Stuart%20Duffield%20-%20Soccer%20SFX/Ball_Pass_03.wav",
+  "sounds": [
+   "jump_1",
+   "ball_kick"
+  ]
+ },
+ {
+  "rel": "2016/Stuart Duffield - Soccer SFX/Keeper_Punch_01.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Stuart%20Duffield%20-%20Soccer%20SFX/Keeper_Punch_01.wav",
+  "sounds": [
+   "jump_2"
+  ]
+ },
+ {
+  "rel": "2017/Digital Rain Lab - Driving Forces/Gas Burner Stereo 4.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Digital%20Rain%20Lab%20-%20Driving%20Forces/Gas%20Burner%20Stereo%204.wav",
+  "sounds": [
+   "boost_loop",
+   "boost_start",
+   "boost_end",
+   "boost_ignition, boost_release, boost_roar_loop",
+   "jump_air, dodge_air"
+  ]
+ },
+ {
+  "rel": "2017/Fascinated Sound - Scene Shop Tool Box/Compressed Air 06 Hiss and Spurt.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Fascinated%20Sound%20-%20Scene%20Shop%20Tool%20Box/Compressed%20Air%2006%20Hiss%20and%20Spurt.wav",
+  "sounds": [
+   "jump_3",
+   "boost_ignition, boost_release, boost_roar_loop",
+   "jump_air, dodge_air"
+  ]
+ },
+ {
+  "rel": "2017/Fascinated Sound - Scene Shop Tool Box/Impact Nail Gun 01 Single Shot Compressed Air and Action.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Fascinated%20Sound%20-%20Scene%20Shop%20Tool%20Box/Impact%20Nail%20Gun%2001%20Single%20Shot%20Compressed%20Air%20and%20Action.wav",
+  "sounds": [
+   "jump_1",
+   "jump_piston",
+   "jump_air, dodge_air"
+  ]
+ },
+ {
+  "rel": "2017/Gamemaster Audio -  Explosion Sound Pack/explosion_large_08.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Gamemaster%20Audio%20-%20%20Explosion%20Sound%20Pack/explosion_large_08.wav",
+  "sounds": [
+   "goal_explosion",
+   "goal_explosion_body"
+  ]
+ },
+ {
+  "rel": "2017/Gamemaster Audio -  Explosion Sound Pack/explosion_large_no_tail_03.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Gamemaster%20Audio%20-%20%20Explosion%20Sound%20Pack/explosion_large_no_tail_03.wav",
+  "sounds": [
+   "demo_explosion_1"
+  ]
+ },
+ {
+  "rel": "2017/Gamemaster Audio -  Explosion Sound Pack/explosion_med_long_tail_01.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Gamemaster%20Audio%20-%20%20Explosion%20Sound%20Pack/explosion_med_long_tail_01.wav",
+  "sounds": [
+   "demo_explosion_2"
+  ]
+ },
+ {
+  "rel": "2017/Pole Position - Alfa Romeo 4C 2016/Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Pole%20Position%20-%20Alfa%20Romeo%204C%202016/Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+  "sounds": [
+   "engine_idle",
+   "engine_low",
+   "engine_mid",
+   "engine_high"
+  ]
+ },
+ {
+  "rel": "2017/Sound Ex Machina -  BASKETBALL GAME ULTRA/Basketball street game - Basketball hits backboard hoop multiple times and catching it with two hands, outdoors 01.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Sound%20Ex%20Machina%20-%20%20BASKETBALL%20GAME%20ULTRA/Basketball%20street%20game%20-%20Basketball%20hits%20backboard%20hoop%20multiple%20times%20and%20catching%20it%20with%20two%20hands%2C%20outdoors%2001.wav",
+  "sounds": [
+   "ball_wall_1",
+   "ball_wall_2",
+   "ball_wall_3",
+   "ball_wall_4"
+  ]
+ },
+ {
+  "rel": "2017/SoundBits - Just Impacts - Extension II/Metal_Hit_Crash_090.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/SoundBits%20-%20Just%20Impacts%20-%20Extension%20II/Metal_Hit_Crash_090.wav",
+  "sounds": [
+   "car_wall_2"
+  ]
+ },
+ {
+  "rel": "2017/SoundBits - Just Impacts - Extension II/Metal_Hit_Crash_199.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/SoundBits%20-%20Just%20Impacts%20-%20Extension%20II/Metal_Hit_Crash_199.wav",
+  "sounds": [
+   "car_wall_1"
+  ]
+ },
+ {
+  "rel": "2018/Airborne Sound - Beeps and Buzzers/Beep,Buzz,Clean,Tight,Mid,x3.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Airborne%20Sound%20-%20Beeps%20and%20Buzzers/Beep%2CBuzz%2CClean%2CTight%2CMid%2Cx3.wav",
+  "sounds": [
+   "buzzer_electronic"
+  ]
+ },
+ {
+  "rel": "2018/FLYSOUND - Land Rover Defender/LD2209 Land Rover Defender WHEEL various medium passes.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/FLYSOUND%20-%20Land%20Rover%20Defender/LD2209%20Land%20Rover%20Defender%20WHEEL%20various%20medium%20passes.wav",
+  "sounds": [
+   "tyre_roll_loop"
+  ]
+ },
+ {
+  "rel": "2018/Gamemaster Audio - Magic and Spell Sounds/electric_surge_blast_04.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Gamemaster%20Audio%20-%20Magic%20and%20Spell%20Sounds/electric_surge_blast_04.wav",
+  "sounds": [
+   "pad_big_1"
+  ]
+ },
+ {
+  "rel": "2018/Lukas Tvrdon - Distant Blast/Distant Blast 17.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Lukas%20Tvrdon%20-%20Distant%20Blast/Distant%20Blast%2017.wav",
+  "sounds": [
+   "supersonic_boom"
+  ]
+ },
+ {
+  "rel": "2018/Lukas Tvrdon - Distant Blast/Distant Blast 26.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Lukas%20Tvrdon%20-%20Distant%20Blast/Distant%20Blast%2026.wav",
+  "sounds": [
+   "goal_explosion",
+   "goal_explosion_sub"
+  ]
+ },
+ {
+  "rel": "2018/Olivier Girardot - Guns & Explosions/Explosion 8.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Olivier%20Girardot%20-%20Guns%20%26%20Explosions/Explosion%208.wav",
+  "sounds": [
+   "goal_explosion",
+   "goal_explosion_body"
+  ]
+ },
+ {
+  "rel": "2018/Pole Position - Chevrolet Silverado 2012 Tow Truck/chevrolet_silverado_tow_truck_t24_onbrd_var_sfx_horn_various_engine_right_PZM.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Pole%20Position%20-%20Chevrolet%20Silverado%202012%20Tow%20Truck/chevrolet_silverado_tow_truck_t24_onbrd_var_sfx_horn_various_engine_right_PZM.wav",
+  "sounds": [
+   "goal_horn_long"
+  ]
+ },
+ {
+  "rel": "2018/Pole Position - Sherman M4A1 Medium Tank/Sherman_M4A1_t11_foley_siren_long_CMC6.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Pole%20Position%20-%20Sherman%20M4A1%20Medium%20Tank/Sherman_M4A1_t11_foley_siren_long_CMC6.wav",
+  "sounds": [
+   "goal_siren"
+  ]
+ },
+ {
+  "rel": "2018/Pole Position - Skids & Screeches Tarmac/Skids_Tarmac_t3_exterior_skidding_wet_tires_CSS5_handheld.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Pole%20Position%20-%20Skids%20%26%20Screeches%20Tarmac/Skids_Tarmac_t3_exterior_skidding_wet_tires_CSS5_handheld.wav",
+  "sounds": [
+   "tyre_squeal_1",
+   "tyre_squeal_2",
+   "tyre_squeal_3"
+  ]
+ },
+ {
+  "rel": "2018/Pole Position - Skids & Screeches Tarmac/Skids_Tarmac_t4_exterior_skidding_in_circles_MKH8060_stand.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Pole%20Position%20-%20Skids%20%26%20Screeches%20Tarmac/Skids_Tarmac_t4_exterior_skidding_in_circles_MKH8060_stand.wav",
+  "sounds": [
+   "tyre_skid_loop"
+  ]
+ },
+ {
+  "rel": "2018/SoundMorph - STEAMPUNK WEAPONS/Steampunk Weapons - Rocket Launcher - Shot - 04.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/SoundMorph%20-%20STEAMPUNK%20WEAPONS/Steampunk%20Weapons%20-%20Rocket%20Launcher%20-%20Shot%20-%2004.wav",
+  "sounds": [
+   "boost_ignition, boost_release, boost_roar_loop"
+  ]
+ },
+ {
+  "rel": "2018/Soundrangers - Audience Reactions/audience_cheers_13.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Soundrangers%20-%20Audience%20Reactions/audience_cheers_13.wav",
+  "sounds": [
+   "crowd_cheer_1"
+  ]
+ },
+ {
+  "rel": "2018/Soundrangers - Whooshes And Transitions/morph_whoosh_13.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Soundrangers%20-%20Whooshes%20And%20Transitions/morph_whoosh_13.wav",
+  "sounds": [
+   "pad_big_1"
+  ]
+ },
+ {
+  "rel": "2018/Soundrangers - Whooshes And Transitions/texture_whoosh_02_fast_02.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Soundrangers%20-%20Whooshes%20And%20Transitions/texture_whoosh_02_fast_02.wav",
+  "sounds": [
+   "flip_whoosh_2"
+  ]
+ },
+ {
+  "rel": "2018/Soundrangers - Whooshes And Transitions/torch_whoosh_20.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Soundrangers%20-%20Whooshes%20And%20Transitions/torch_whoosh_20.wav",
+  "sounds": [
+   "boost_start",
+   "pad_small_1",
+   "pad_big_2"
+  ]
+ },
+ {
+  "rel": "2018/The Chris Alan - Hand-to-Hand Combat - Body Hits & Vocal Excursions/Hand-to-Hand Combat - Body Hits - Deep Punch 02.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/The%20Chris%20Alan%20-%20Hand-to-Hand%20Combat%20-%20Body%20Hits%20%26%20Vocal%20Excursions/Hand-to-Hand%20Combat%20-%20Body%20Hits%20-%20Deep%20Punch%2002.wav",
+  "sounds": [
+   "ball_kick"
+  ]
+ },
+ {
+  "rel": "2018/The Chris Alan - Musical Oddities - Bells, Whistles, Horns, Percussion and More/WHISTLE SAMABA SINGLE LONG NOTES VARIOUS STRENGTHS LENGTHS 02.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/The%20Chris%20Alan%20-%20Musical%20Oddities%20-%20Bells%2C%20Whistles%2C%20Horns%2C%20Percussion%20and%20More/WHISTLE%20SAMABA%20SINGLE%20LONG%20NOTES%20VARIOUS%20STRENGTHS%20LENGTHS%2002.wav",
+  "sounds": [
+   "whistle_long",
+   "whistle_short",
+   "whistle_final"
+  ]
+ },
+ {
+  "rel": "2019/2496SoundEffects - Developer Toolkit Pack 1/App Button Beep Friendly.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/2496SoundEffects%20-%20Developer%20Toolkit%20Pack%201/App%20Button%20Beep%20Friendly.wav",
+  "sounds": [
+   "countdown_beep",
+   "countdown_go"
+  ]
+ },
+ {
+  "rel": "2019/2496SoundEffects - Surround At The Show 1 5.1 - 2/Crowd Cheering Exterior, Big Surge, Rose Bowl Stadium, Applause _5.1 LCRLsRsLf.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/2496SoundEffects%20-%20Surround%20At%20The%20Show%201%205.1%20-%202/Crowd%20Cheering%20Exterior%2C%20Big%20Surge%2C%20Rose%20Bowl%20Stadium%2C%20Applause%20_5.1%20LCRLsRsLf.wav",
+  "sounds": [
+   "crowd_goal_roar_1"
+  ]
+ },
+ {
+  "rel": "2019/2496SoundEffects - Surround At The Show 1 5.1 - 2/Crowd Cheering Interior Short Swell 2, The Forum Stadium, Applause _STEREO.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/2496SoundEffects%20-%20Surround%20At%20The%20Show%201%205.1%20-%202/Crowd%20Cheering%20Interior%20Short%20Swell%202%2C%20The%20Forum%20Stadium%2C%20Applause%20_STEREO.wav",
+  "sounds": [
+   "crowd_cheer_2"
+  ]
+ },
+ {
+  "rel": "2019/2496SoundEffects - Surround at the Show 2 5.1 - Stereo/Crowd Cheering Interior, Female Crowd, Short Swell 24, Staples Arena Los Angeles  _5.1 LCRLsRsLf.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/2496SoundEffects%20-%20Surround%20at%20the%20Show%202%205.1%20-%20Stereo/Crowd%20Cheering%20Interior%2C%20Female%20Crowd%2C%20Short%20Swell%2024%2C%20Staples%20Arena%20Los%20Angeles%20%20_5.1%20LCRLsRsLf.wav",
+  "sounds": [
+   "crowd_goal_roar_3"
+  ]
+ },
+ {
+  "rel": "2019/2496SoundEffects - Whoosh Pack 1/Whoosh Electronic Short Beep.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/2496SoundEffects%20-%20Whoosh%20Pack%201/Whoosh%20Electronic%20Short%20Beep.wav",
+  "sounds": [
+   "pad_small_2"
+  ]
+ },
+ {
+  "rel": "2019/344 Audio - Low Frequency Elements/Explosive Hit 10 Filtered, Low End.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/344%20Audio%20-%20Low%20Frequency%20Elements/Explosive%20Hit%2010%20Filtered%2C%20Low%20End.wav",
+  "sounds": [
+   "goal_explosion",
+   "goal_explosion_sub"
+  ]
+ },
+ {
+  "rel": "2019/3maze - FINAL IMPACT/glass_bottle_smash_005.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/3maze%20-%20FINAL%20IMPACT/glass_bottle_smash_005.wav",
+  "sounds": [
+   "demo_explosion_2"
+  ]
+ },
+ {
+  "rel": "2019/3maze - FINAL IMPACT/metal_hit_004.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/3maze%20-%20FINAL%20IMPACT/metal_hit_004.wav",
+  "sounds": [
+   "car_bump_4"
+  ]
+ },
+ {
+  "rel": "2019/Airborne Sound - Jet Fighter Maneuvers/Jet,Fighter,F-16,Fighting Falcon,Medium Distant,By,Whip,Buffet.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Airborne%20Sound%20-%20Jet%20Fighter%20Maneuvers/Jet%2CFighter%2CF-16%2CFighting%20Falcon%2CMedium%20Distant%2CBy%2CWhip%2CBuffet.wav",
+  "sounds": [
+   "supersonic_boom"
+  ]
+ },
+ {
+  "rel": "2019/Airborne Sound - Power Accents/Whoosh,Sound Design,Blast,Energy,Crispy,Very Slow,Crackling Approach.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Airborne%20Sound%20-%20Power%20Accents/Whoosh%2CSound%20Design%2CBlast%2CEnergy%2CCrispy%2CVery%20Slow%2CCrackling%20Approach.wav",
+  "sounds": [
+   "pad_big_2"
+  ]
+ },
+ {
+  "rel": "2019/Airborne Sound - Tools/Air Compressor,Omega,5 hp,20 Gallon,Twin Cylinder,Air Release,x2.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Airborne%20Sound%20-%20Tools/Air%20Compressor%2COmega%2C5%20hp%2C20%20Gallon%2CTwin%20Cylinder%2CAir%20Release%2Cx2.wav",
+  "sounds": [
+   "jump_2"
+  ]
+ },
+ {
+  "rel": "2019/Pole Position - Narrowboat Gardner 4LW 1960/narrowboat_t23_var_sfx_horn_various_XY_RSM191.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Pole%20Position%20-%20Narrowboat%20Gardner%204LW%201960/narrowboat_t23_var_sfx_horn_various_XY_RSM191.wav",
+  "sounds": [
+   "match_end_horn"
+  ]
+ },
+ {
+  "rel": "2019/Pole Position - RC Jet/RC_Jet_Viggen_AJ36_t1_Ext_Start_Ignition_Idle_Blast_Static_on_Ground_Off_Bursts_Right_DPA4062.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Pole%20Position%20-%20RC%20Jet/RC_Jet_Viggen_AJ36_t1_Ext_Start_Ignition_Idle_Blast_Static_on_Ground_Off_Bursts_Right_DPA4062.wav",
+  "sounds": [
+   "boost_loop",
+   "boost_end",
+   "boost_ignition, boost_release, boost_roar_loop"
+  ]
+ },
+ {
+  "rel": "2019/Red Libraries - Bodyfall/RL_bodyfall_Dirt_M4_Close_Stereo_Hard_Impact_10.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Red%20Libraries%20-%20Bodyfall/RL_bodyfall_Dirt_M4_Close_Stereo_Hard_Impact_10.wav",
+  "sounds": [
+   "land_light_1"
+  ]
+ },
+ {
+  "rel": "2019/Red Libraries - Bodyfall/RL_bodyfall_Wood_Rustic_M2_Distant_Mono_Soft_Impact_07.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Red%20Libraries%20-%20Bodyfall/RL_bodyfall_Wood_Rustic_M2_Distant_Mono_Soft_Impact_07.wav",
+  "sounds": [
+   "land_light_2"
+  ]
+ },
+ {
+  "rel": "2019/Soundholder - Swipes And Whooshes/swipes and whooshes broom long stick slow and long swings stereo ORTF 8040.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Soundholder%20-%20Swipes%20And%20Whooshes/swipes%20and%20whooshes%20broom%20long%20stick%20slow%20and%20long%20swings%20stereo%20ORTF%208040.wav",
+  "sounds": [
+   "jump_air, dodge_air"
+  ]
+ },
+ {
+  "rel": "2019/TheWorkRoom Audio Post - Ball bounces/KB005.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/TheWorkRoom%20Audio%20Post%20-%20Ball%20bounces/KB005.wav",
+  "sounds": [
+   "jump_3",
+   "ball_hit_heavy_2",
+   "ball_hit_heavy_3"
+  ]
+ },
+ {
+  "rel": "2020/Pole Position - Car Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Pole%20Position%20-%20Car%20Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+  "sounds": [
+   "land_light_3",
+   "land_heavy_1",
+   "land_heavy_2",
+   "land_heavy_3"
+  ]
+ },
+ {
+  "rel": "2020/Pole Position - Car Destruction/Car_Destruction_Designed_t44_Impacts_Interor.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Pole%20Position%20-%20Car%20Destruction/Car_Destruction_Designed_t44_Impacts_Interor.wav",
+  "sounds": [
+   "demo_explosion_1"
+  ]
+ },
+ {
+  "rel": "2020/Pole Position - The Pulse Jet Snowmobile/Pulse Jet Snowmobile, t1, Onbrd, Start, Fast, Drive, Off, Glide, Stop, Onboard, Behind Driver, Right, DPA4062.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Pole%20Position%20-%20The%20Pulse%20Jet%20Snowmobile/Pulse%20Jet%20Snowmobile%2C%20t1%2C%20Onbrd%2C%20Start%2C%20Fast%2C%20Drive%2C%20Off%2C%20Glide%2C%20Stop%2C%20Onboard%2C%20Behind%20Driver%2C%20Right%2C%20DPA4062.wav",
+  "sounds": [
+   "boost_loop"
+  ]
+ },
+ {
+  "rel": "2020/Shapeforms - Hit & Punch/IMPACT_LOW_THUD_10.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Shapeforms%20-%20Hit%20%26%20Punch/IMPACT_LOW_THUD_10.wav",
+  "sounds": [
+   "jump_piston"
+  ]
+ },
+ {
+  "rel": "2020/Sonic Bat - Soccer Stadium Ambience/SBssa_Crowd Booing 002.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Sonic%20Bat%20-%20Soccer%20Stadium%20Ambience/SBssa_Crowd%20Booing%20002.wav",
+  "sounds": [
+   "crowd_boo_1"
+  ]
+ },
+ {
+  "rel": "2020/Sonic Bat - Soccer Stadium Ambience/SBssa_Crowd Chanting 019.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Sonic%20Bat%20-%20Soccer%20Stadium%20Ambience/SBssa_Crowd%20Chanting%20019.wav",
+  "sounds": [
+   "crowd_ambience_loop"
+  ]
+ },
+ {
+  "rel": "2020/Sonic Bat - Soccer Stadium Ambience/SBssa_Crowd Talking 010.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Sonic%20Bat%20-%20Soccer%20Stadium%20Ambience/SBssa_Crowd%20Talking%20010.wav",
+  "sounds": [
+   "crowd_murmur_loop"
+  ]
+ },
+ {
+  "rel": "2020/Sonic Bat - Soccer Stadium Ambience/SBssa_Goal Miss 002.wav",
+  "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Sonic%20Bat%20-%20Soccer%20Stadium%20Ambience/SBssa_Goal%20Miss%20002.wav",
+  "sounds": [
+   "crowd_ooh_1"
+  ]
+ }
+]

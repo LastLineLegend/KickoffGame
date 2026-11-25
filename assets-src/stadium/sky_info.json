@@ -1,0 +1,23 @@
+{
+ "asset": "kloofendal_48d_partly_cloudy_puresky",
+ "roll_fraction": 0.4984315536182671,
+ "sun_dir_three": [
+  -0.5577240391870402,
+  0.7418263450627601,
+  -0.3723406637525904
+ ],
+ "sun_elevation_deg": 47.88722540537724,
+ "game_sun_three": [
+  -0.4561715527618233,
+  0.8363145133966761,
+  -0.3041143685078822
+ ],
+ "hdr_1k_peak_luminance_uncapped": 60449.79296875,
+ "hdr_1k_sun_cap": 32.0,
+ "hdr_1k_mean_luminance": 0.674036979675293,
+ "upper_hemisphere_mean_rgb": [
+  1.0844154357910156,
+  1.1496238708496094,
+  1.2851345539093018
+ ]
+}

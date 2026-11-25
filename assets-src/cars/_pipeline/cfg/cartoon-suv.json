@@ -1,0 +1,33 @@
+{
+ "src": "sketchfab/b919f6125e0e42d999d27d3a8aa5c0be/scene.gltf",
+ "forward": "-Y",
+ "split": "tires|metal baar",
+ "wheels": {
+  "tyres": "tires",
+  "parts": "tires|metal baar"
+ },
+ "paint": "^body$",
+ "paint_set": {
+  "Metallic": 0.0,
+  "Roughness": 0.25
+ },
+ "material_set": {
+  "Light_2": {
+   "rename": "tail_light"
+  },
+  "light_1": {
+   "rename": "light"
+  },
+  "metal_baar": {
+   "rename": "wheel_metal"
+  },
+  "Material.001": {
+   "rename": "interior_red"
+  },
+  "Material.002": {
+   "rename": "trim_grey"
+  }
+ },
+ "length": 4.2,
+ "max_width": 2.3
+}

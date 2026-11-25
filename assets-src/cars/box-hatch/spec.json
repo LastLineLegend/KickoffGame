@@ -1,0 +1,139 @@
+{
+ "profile": [
+  [
+   73.0,
+   35.0
+  ],
+  [
+   26.0,
+   40.0
+  ],
+  [
+   9.0,
+   54.0
+  ],
+  [
+   -39.0,
+   54.0
+  ],
+  [
+   -52.0,
+   45.0
+  ],
+  [
+   -53.0,
+   18.0
+  ]
+ ],
+ "belt": [
+  [
+   21.0,
+   39.0
+  ],
+  [
+   -33.0,
+   42.0
+  ]
+ ],
+ "points": {
+  "front": [
+   75.0,
+   17.0
+  ],
+  "rear": [
+   -53.0,
+   18.0
+  ],
+  "roof_crown": [
+   -15.0,
+   55.0
+  ],
+  "glass_top": [
+   -5.0,
+   50.4
+  ],
+  "sill_a": [
+   20.0,
+   10.5
+  ],
+  "sill_b": [
+   -10.0,
+   10.5
+  ]
+ },
+ "wheels": [
+  [
+   49.5,
+   12.5,
+   12.5
+  ],
+  [
+   -35.5,
+   14.5,
+   14.5
+  ]
+ ],
+ "arches": [
+  [
+   49.5,
+   12.5,
+   15.5
+  ],
+  [
+   -35.5,
+   14.5,
+   17.5
+  ]
+ ],
+ "x_front": 75.0,
+ "x_rear": -53.0,
+ "report": {
+  "file": "assets-src/cars/box-hatch/box-hatch.raw.glb",
+  "lod": false,
+  "triangles": {
+   "body": 39012,
+   "wheel_fl": 5330,
+   "wheel_fr": 5330,
+   "wheel_rl": 5330,
+   "wheel_rr": 5330,
+   "total": 60332
+  },
+  "body_bbox_cm_car": {
+   "x": [
+    -53.51,
+    75.34
+   ],
+   "y": [
+    -35.0,
+    35.0
+   ],
+   "z": [
+    9.7,
+    57.33
+   ]
+  },
+  "skin_open_edges_after_cuts": 0,
+  "skin_open_edges": 0,
+  "skin": {
+   "triangles": 11800,
+   "seconds": 14.9
+  },
+  "screen_outline": 84,
+  "cut": {
+   "cutter_faces": 4211,
+   "seconds": 3.0
+  },
+  "open_edge_spots": [],
+  "skin_after_cuts_tris": 22922,
+  "detail_tris_by_part": {
+   "nose": 4798,
+   "tail": 6760,
+   "roof": 554,
+   "sides": 1118,
+   "interior": 668,
+   "underside": 836
+  },
+  "detail_tris": 14734,
+  "field_normal_corners": 56778
+ }
+}

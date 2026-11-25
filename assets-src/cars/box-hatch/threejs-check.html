@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#1d1d1f;color:#fff;font:14px Arial}#g{display:grid;grid-template-columns:repeat(3,800px)}.c{position:relative}.c span{position:absolute;left:8px;top:6px}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script></head><body><div id="g"></div>
+<script type="module">
+// Renders car GLBs the way the game does (three.js, RoomEnvironment, every material double sided),
+// each scaled so that it is 1.28 m long, to compare them at the same size.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const files = q.get('files').split(',');
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(800, 520); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true;
+const pm = new THREE.PMREMGenerator(renderer); const env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+const report = {}; window.__shots = [];
+function shot(scene, cam, label) {
+  renderer.render(scene, cam);
+  const data = renderer.domElement.toDataURL('image/png');
+  window.__shots.push({ label, data });
+  const d = document.createElement('div'); d.className = 'c'; const i = new Image(); i.src = data; d.appendChild(i);
+  const s = document.createElement('span'); s.textContent = label; d.appendChild(s); document.getElementById('g').appendChild(d);
+}
+for (const file of files) {
+  const gltf = await loader.loadAsync('/files/' + file);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x9aa3ad); scene.environment = env;
+  const sun = new THREE.DirectionalLight(0xffffff, 2.5); sun.position.set(1.2, 2.4, -0.9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: 0.1, far: 8 }); sun.shadow.bias = -0.0005; scene.add(sun);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: 0x6f757c, roughness: 0.9 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const car = gltf.scene;
+  let tris = 0; const paints = new Set(); const names = []; const mats = new Set();
+  car.traverse(o => { if (o.isMesh) { o.castShadow = true; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+    for (const m of [].concat(o.material)) { mats.add(m.name); if (!m.transparent) m.side = THREE.DoubleSide; if (m.name === 'paint' || m.name.startsWith('paint.')) paints.add(m); } } });
+  for (const n of ['body', 'wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr']) {
+    const o = car.getObjectByName(n);
+    let r = null; if (o && n !== 'body') { const b = new THREE.Box3().setFromObject(o); r = +((b.max.y - b.min.y) / 2).toFixed(4); }
+    names.push(n + ': ' + (o ? `${o.type} pos=${o.position.toArray().map(v => +v.toFixed(4))} rot=${o.rotation.toArray().slice(0, 3)} scale=${o.scale.toArray()} children=${o.children.map(c => c.name)}` + (r ? ` radius=${r}` : '') : 'MISSING'));
+  }
+  const box0 = new THREE.Box3().setFromObject(car);
+  report[file] = { tris, materials: [...mats], paints: [...paints].map(m => m.name), top: car.children.map(c => c.name), nodes: names,
+                   box: [box0.min.toArray().map(v => +v.toFixed(4)), box0.max.toArray().map(v => +v.toFixed(4))] };
+  const holder = new THREE.Group(); holder.add(car); scene.add(holder);
+  const len = box0.max.z - box0.min.z; const k = 1.28 / len; holder.scale.setScalar(k);
+  if (Math.abs(k - 1) > 0.01) holder.position.z = -(box0.min.z + box0.max.z) / 2 * k + 0.11;   // the others: centre them where box-hatch sits
+  const cam = new THREE.PerspectiveCamera(32, 800 / 520, 0.02, 50);
+  const set = (hex) => { for (const m of paints) m.color.set(hex); };
+  const tag = file.replace('.glb', '');
+  set(0x1f6dff);
+  cam.position.set(0.0, 0.95, -2.3); cam.lookAt(0, 0.25, 0.3); shot(scene, cam, tag + ' / chase, blue');
+  cam.position.set(0.95, 0.85, -1.95); cam.lookAt(0, 0.24, 0.05); shot(scene, cam, tag + ' / rear three-quarter, blue');
+  cam.position.set(-2.35, 0.36, 0.11); cam.lookAt(0, 0.26, 0.11); shot(scene, cam, tag + ' / side, blue');
+  set(0xff7a12);
+  cam.position.set(-0.95, 0.85, -1.95); cam.lookAt(0, 0.24, 0.05); shot(scene, cam, tag + ' / rear three-quarter, orange');
+  for (const n of ['wheel_fl', 'wheel_fr']) { const o = car.getObjectByName(n); if (o) { o.rotation.order = 'YXZ'; o.rotation.y = 0.45; o.rotation.x = 0.7; } }
+  cam.position.set(1.35, 0.7, 1.95); cam.lookAt(0, 0.22, 0.1); shot(scene, cam, tag + ' / front three-quarter, orange, front wheels steered');
+  cam.position.set(0.5, 0.22, -1.25); cam.lookAt(0.1, 0.2, -0.3); shot(scene, cam, tag + ' / low rear close, orange');
+}
+window.__report = report; document.title = 'done';
+</script></body></html>

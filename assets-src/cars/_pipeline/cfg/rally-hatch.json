@@ -1,0 +1,16 @@
+{
+ "src": "sketchfab/d78bdfc34e024ac7926853f9ae863190/scene.gltf",
+ "forward": "+X",
+ "wheels": {
+  "tyres": "WheelSport",
+  "parts": "WheelSport"
+ },
+ "paint": "Bodymat",
+ "paint_set": {
+  "Metallic": 0.4,
+  "Roughness": 0.3
+ },
+ "length": 4.2,
+ "max_width": 2.3,
+ "delete": "Body_Badges"
+}

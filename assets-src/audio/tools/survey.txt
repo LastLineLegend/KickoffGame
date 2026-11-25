@@ -1,0 +1,1044 @@
+
+## 2020/SoundBits - Rc Cars - Reely Core Buggy/RC-Car_Crashing_10.wav | 4.2s | 96000,1 | pk   -2.0 rms  -22.1 cen  5457 bands  0  0 18 59 22 flat 0.422
+   events 1
+      0.05-   3.66 ( 3.61s) pk   -2.0 rms  -21.4 cen  5577 bands  0  0 17 60 23 flat 0.427
+
+## 2020/SoundBits - Rc Cars - Reely Core Buggy/RC-Car_Driving_50.wav | 4.1s | 96000,1 | pk   -5.4 rms  -23.6 cen  2346 bands  0  0 72 24  4 flat 0.133
+   events 1
+      0.07-   3.93 ( 3.86s) pk   -5.4 rms  -23.4 cen  2337 bands  0  0 72 24  4 flat 0.131
+
+## 2020/SoundBits - Rc Cars - Reely Core Buggy/RC-Car_Idling_30.wav | 3.8s | 96000,1 | pk   -2.2 rms  -24.8 cen  2624 bands  0  0 45 53  2 flat 0.092
+   events 1
+      0.06-   3.37 ( 3.31s) pk   -2.2 rms  -24.3 cen  2581 bands  0  0 46 52  2 flat 0.088
+
+## 2020/SoundBits - Rc Cars - Reely Core Buggy/RC-Car_Steering_13.wav | 1.8s | 96000,1 | pk   -6.2 rms  -24.1 cen  8078 bands  0  0  5 53 42 flat 0.324
+   events 2
+      0.00-   0.98 ( 0.98s) pk   -6.6 rms  -23.2 cen  8571 bands  0  0  4 51 45 flat 0.332
+      1.41-   1.70 ( 0.29s) pk   -6.2 rms  -20.8 cen  9611 bands  0  0  4 38 58 flat 0.276
+
+## 2018/Pole Position - Skids & Screeches Tarmac/Skids_Tarmac_t3_exterior_skidding_wet_tires_CSS5_handheld.wav | 30.8s | 96000,2 | pk    3.0 rms  -13.1 cen  1205 bands  0  0 96  4  0 flat 0.001
+   events 5
+      0.26-   2.67 ( 2.41s) pk    3.0 rms   -9.1 cen  1212 bands  0  0 95  4  0 flat 0.001
+      5.69-   7.99 ( 2.30s) pk    3.0 rms   -7.8 cen  1280 bands  0  0 90 10  0 flat 0.004
+     11.57-  14.19 ( 2.62s) pk    3.0 rms   -8.4 cen  1169 bands  0  0 96  4  0 flat 0.003
+     16.95-  20.78 ( 3.83s) pk    3.0 rms   -9.8 cen  1281 bands  0  0 88 11  0 flat 0.001
+     24.29-  29.14 ( 4.85s) pk    0.2 rms  -19.7 cen  1487 bands  5 23 51 19  2 flat 0.109
+
+## 2018/Pole Position - Skids & Screeches Tarmac/Skids_Tarmac_t4_exterior_skidding_in_circles_MKH8060_stand.wav | 133.3s | 96000,1 | pk   -0.0 rms  -15.6 cen   205 bands 44 51  4  1  0 flat 0.004
+   events 4
+      0.01-  14.17 (14.16s) pk   -3.7 rms  -15.5 cen   206 bands 44 51  4  1  0 flat 0.004
+     16.25-  42.10 (25.85s) pk   -4.9 rms  -17.5 cen   476 bands  1 65 34  0  0 flat 0.000
+     44.55-  72.10 (27.55s) pk   -0.0 rms  -15.3 cen   600 bands  8 58 32  2  0 flat 0.004
+     76.52- 133.27 (56.75s) pk   -1.5 rms  -14.5 cen   268 bands 15 80  5  0  0 flat 0.000
+
+## 2018/Pole Position - Skids & Screeches Tarmac/Skids_Tarmac_t5_exterior_rolling_with_flat_tire_RSM191_XY_handheld.wav | 36.1s | 96000,2 | pk   -9.3 rms  -33.2 cen   504 bands 14 63 19  4  0 flat 0.021
+   events 4
+      0.01-   7.91 ( 7.90s) pk   -9.3 rms  -33.3 cen   505 bands 13 63 19  4  0 flat 0.021
+     11.08-  18.55 ( 7.47s) pk   -9.3 rms  -29.5 cen   691 bands 21 43 29  8  0 flat 0.039
+     20.79-  28.51 ( 7.72s) pk  -12.4 rms  -34.1 cen   376 bands 16 68 14  2  0 flat 0.011
+     30.76-  36.10 ( 5.34s) pk  -16.9 rms  -34.1 cen   531 bands 21 55 19  6  0 flat 0.024
+
+## 2018/FLYSOUND - Toyota Chaser/TC1701 Toyota Chaser Mark 2 ENGINE various skid maneuvers.wav | 383.2s | 96000,1 | pk   -3.6 rms  -25.6 cen   164 bands  1 98  0  0  0 flat 0.000
+   events 26
+      0.05-  32.71 (32.66s) pk   -4.3 rms  -23.2 cen   165 bands  1 98  0  0  0 flat 0.000
+     33.17-  57.92 (24.75s) pk   -3.6 rms  -22.8 cen   178 bands 21 78  1  0  0 flat 0.000
+     58.55-  59.55 ( 1.00s) pk  -32.5 rms  -45.3 cen   190 bands 10 87  2  0  0 flat 0.001
+     60.37-  86.05 (25.68s) pk  -31.3 rms  -43.9 cen   173 bands 10 89  1  0  0 flat 0.001
+     86.40-  86.46 ( 0.06s) pk  -34.0 rms  -42.8 cen   166 bands  8 91  1  0  0 flat 0.001
+     86.84- 117.01 (30.17s) pk   -6.7 rms  -25.1 cen   172 bands  9 90  1  0  0 flat 0.001
+    117.37- 119.49 ( 2.12s) pk  -34.3 rms  -44.5 cen   177 bands  9 90  1  0  0 flat 0.001
+    119.91- 175.13 (55.22s) pk  -30.0 rms  -42.5 cen   176 bands 11 88  1  0  0 flat 0.001
+    175.51- 200.97 (25.46s) pk   -7.3 rms  -22.8 cen   181 bands 22 76  1  0  0 flat 0.000
+    201.61- 204.97 ( 3.36s) pk  -31.1 rms  -43.7 cen   182 bands  8 91  1  0  0 flat 0.001
+    205.36- 218.95 (13.59s) pk   -5.8 rms  -19.5 cen   178 bands 25 74  1  0  0 flat 0.000
+    220.13- 220.34 ( 0.21s) pk  -36.7 rms  -45.2 cen   164 bands  8 91  0  0  0 flat 0.000
+    220.70- 247.40 (26.70s) pk   -7.8 rms  -25.4 cen   176 bands 12 87  0  0  0 flat 0.000
+    248.76- 265.83 (17.07s) pk  -12.9 rms  -30.2 cen   174 bands  7 92  1  0  0 flat 0.000
+
+## 2016/Chupapsound -  Corvette C7/corvette turn and drift ext.wav | 61.7s | 48000,1 | pk    0.0 rms  -23.3 cen   344 bands 16 68 15  1  0 flat 0.001
+   events 10
+      3.39-   3.53 ( 0.14s) pk  -29.6 rms  -40.9 cen   497 bands  3 70 24  3  0 flat 0.001
+      4.34-   5.20 ( 0.86s) pk  -26.3 rms  -38.5 cen   401 bands  5 77 17  2  0 flat 0.001
+      5.64-   6.53 ( 0.89s) pk  -28.7 rms  -39.0 cen   405 bands 18 63 17  2  0 flat 0.002
+      7.00-   7.24 ( 0.24s) pk  -29.9 rms  -41.1 cen   664 bands 17 29 52  2  0 flat 0.002
+      7.58-  19.86 (12.28s) pk    0.0 rms  -18.8 cen   440 bands  9 61 29  1  0 flat 0.002
+     22.28-  22.64 ( 0.36s) pk  -33.7 rms  -39.7 cen    97 bands 98  2  0  0  0 flat 0.000
+     23.70-  24.38 ( 0.68s) pk  -31.6 rms  -42.8 cen   211 bands  6 89  5  0  0 flat 0.000
+     24.82-  25.44 ( 0.62s) pk  -24.2 rms  -38.6 cen   556 bands 12 51 35  2  0 flat 0.001
+     25.89-  38.92 (13.03s) pk   -1.5 rms  -22.1 cen   536 bands  7 62 29  1  0 flat 0.000
+     41.49-  57.60 (16.11s) pk   -5.6 rms  -25.9 cen   421 bands 11 62 27  1  0 flat 0.000
+
+## 2016/Chupapsound -  Megane RS Sport car/megane rs u turn.wav | 12.6s | 48000,1 | pk   -2.6 rms  -24.7 cen   380 bands  5 76 18  1  0 flat 0.003
+   events 4
+      2.00-   9.81 ( 7.81s) pk   -2.6 rms  -22.6 cen   428 bands  2 82 14  2  0 flat 0.009
+     10.25-  10.66 ( 0.41s) pk  -25.3 rms  -44.4 cen   512 bands 34 38 25  3  0 flat 0.007
+     11.16-  11.71 ( 0.55s) pk  -24.3 rms  -42.4 cen   478 bands 40 25 34  1  0 flat 0.003
+     12.18-  12.55 ( 0.37s) pk  -31.1 rms  -44.8 cen   415 bands 48 25 26  1  0 flat 0.005
+
+## 2016/Chupapsound -  Megane RS Sport car/pass by mrs drift.wav | 21.8s | 48000,1 | pk  -12.3 rms  -36.3 cen   248 bands 67 19 13  1  0 flat 0.004
+   events 1
+      1.10-  21.00 (19.90s) pk  -12.3 rms  -35.9 cen   203 bands 77 13 10  1  0 flat 0.003
+
+## 2017/Eiravaein Sound - BigBlock/BigBlock,Corvette,1967,driving,burnout,forward,squeal,6ftheight,ORTF.wav | 7.0s | 96000,2 | pk   -2.8 rms  -18.7 cen   464 bands  5 73 20  2  0 flat 0.012
+   events 1
+      0.61-   6.20 ( 5.59s) pk   -2.8 rms  -17.7 cen   384 bands 14 72 12  2  0 flat 0.014
+
+## 2018/FLYSOUND - Land Rover Defender/LD2209 Land Rover Defender WHEEL various medium passes.wav | 157.2s | 96000,1 | pk  -18.2 rms  -32.8 cen   272 bands 62 24 13  1  0 flat 0.009
+   events 1
+        0 rms  -36.1 var  3.5 cen   272
+        5 rms  -32.8 var  2.1 cen   272
+       10 rms  -31.8 var  1.4 cen   406
+       15 rms  -31.3 var  1.2 cen   425
+       20 rms  -31.1 var  1.2 cen   468
+       25 rms  -32.2 var  1.4 cen   453
+       30 rms  -33.8 var  3.4 cen   192
+       35 rms  -33.1 var  3.4 cen   119
+       40 rms  -31.7 var  1.6 cen   356
+       45 rms  -30.9 var  1.3 cen   412
+       50 rms  -32.0 var  1.4 cen   411
+       55 rms  -32.1 var  1.2 cen   410
+       60 rms  -32.0 var  1.3 cen   389
+       65 rms  -33.8 var  3.5 cen   193
+       70 rms  -40.4 var  3.6 cen   224
+       75 rms  -46.2 var  2.3 cen   478
+       80 rms  -36.2 var  2.7 cen   244
+       85 rms  -32.3 var  1.7 cen   292
+       90 rms  -32.1 var  1.4 cen   416
+       95 rms  -32.5 var  1.2 cen   429
+      100 rms  -32.4 var  1.3 cen   395
+      105 rms  -32.3 var  1.6 cen   355
+      110 rms  -33.5 var  2.5 cen   232
+      115 rms  -31.5 var  3.9 cen   102
+      120 rms  -32.5 var  1.6 cen   331
+      125 rms  -31.6 var  1.4 cen   400
+      130 rms  -32.2 var  1.4 cen   384
+      135 rms  -32.7 var  1.3 cen   379
+      140 rms  -32.7 var  1.4 cen   357
+      145 rms  -32.4 var  1.9 cen   315
+      150 rms  -34.4 var  3.6 cen   142
+
+## 2018/Soundrangers - Whooshes And Transitions/morph_whoosh_13.wav | 2.6s | 96000,2 | pk    2.4 rms  -17.5 cen  2090 bands  3 10 57 28  2 flat 0.174
+   events 1
+      0.11-   1.65 ( 1.54s) pk    2.4 rms  -15.2 cen  1779 bands  3 11 62 23  1 flat 0.124
+
+## 2018/Soundrangers - Whooshes And Transitions/texture_whoosh_02_fast_02.wav | 0.8s | 96000,2 | pk   -4.8 rms  -24.2 cen  2144 bands  4 17 40 35  4 flat 0.210
+   events 1
+      0.08-   0.72 ( 0.64s) pk   -4.8 rms  -23.1 cen  2157 bands  5 17 40 35  4 flat 0.213
+
+## 2018/Soundrangers - Whooshes And Transitions/torch_whoosh_20.wav | 1.2s | 96000,2 | pk   -1.7 rms  -17.0 cen   575 bands  0 61 37  1  0 flat 0.013
+   events 1
+      0.12-   0.93 ( 0.81s) pk   -1.7 rms  -15.4 cen   577 bands  0 61 37  1  0 flat 0.013
+
+## 2018/Soundrangers - Whooshes And Transitions/up_down_03.wav | 1.4s | 96000,1 | pk   -0.1 rms  -15.9 cen  2331 bands  1  0 43 56  0 flat 0.008
+   events 1
+      0.00-   1.19 ( 1.19s) pk   -0.1 rms  -15.3 cen  2330 bands  0  0 44 56  0 flat 0.009
+
+## 2018/Airborne Sound - Variety 1 Sound Effects/Jet,Fighter,F-22,Raptor,By,Slow,Crackle.wav | 19.7s | 96000,2 | pk   -1.4 rms  -22.7 cen   341 bands 24 60 15  1  0 flat 0.000
+   events 1
+      0.91-  19.63 (18.72s) pk   -1.4 rms  -22.5 cen   353 bands 20 65 14  1  0 flat 0.000
+
+## 2018/Airborne Sound - Variety 1 Sound Effects/Steam Blast,Tube or Pipe,Distant.wav | 4.0s | 96000,2 | pk   -9.2 rms  -24.9 cen  3048 bands  2 19 29 42  7 flat 0.286
+   events 1
+      0.18-   3.70 ( 3.52s) pk   -9.2 rms  -24.4 cen  3049 bands  2 19 29 42  7 flat 0.285
+
+## 2019/Airborne Sound - Jet Fighter Maneuvers/Jet,Fighter,CF-18,Hornet,By,Slow,Rip to Whistle.wav | 16.3s | 96000,2 | pk   -9.4 rms  -29.8 cen   483 bands 19 32 49  1  0 flat 0.000
+   events 1
+      0.40-  15.61 (15.21s) pk   -9.4 rms  -29.5 cen   493 bands 20 30 50  1  0 flat 0.000
+
+## 2019/Airborne Sound - Jet Fighter Maneuvers/Jet,Fighter,F-16,Fighting Falcon,Medium Distant,By,Whip,Buffet.wav | 12.0s | 96000,2 | pk   -3.3 rms  -33.8 cen   514 bands  9 65 22  4  0 flat 0.001
+   events 1
+      0.68-   9.78 ( 9.10s) pk   -3.3 rms  -32.6 cen   521 bands 10 62 24  4  0 flat 0.001
+
+## 2019/Airborne Sound - Attack Aircraft Maneuvers/Jet,Fighter,F-16C,Fighting Falcon,Viper,Medium Distant,By,Right to Centre,Curl Away,Fast,Breathy,191.wav | 19.6s | 96000,2 | pk   -9.8 rms  -36.2 cen   286 bands 22 63 15  0  0 flat 0.000
+   events 1
+      1.16-  18.62 (17.46s) pk   -9.8 rms  -35.7 cen   332 bands  9 85  6  0  0 flat 0.000
+
+## 2019/Airborne Sound - Attack Aircraft Maneuvers/Jet,Fighter,FA-18C,Hornet,Medium Distant,Climb,Right to High,Crest and Hold,Kill Engine,191.wav | 27.4s | 96000,2 | pk   -3.3 rms  -23.0 cen   472 bands 10 36 54  0  0 flat 0.000
+   events 1
+      1.14-  23.82 (22.68s) pk   -3.3 rms  -22.2 cen   376 bands 21 45 34  0  0 flat 0.000
+
+## 2020/Sound Ex Machina - F16 Maneuvers/F-16 Jet Fighter passing by overhead and vanishing into the horizon 03.wav | 25.4s | 96000,2 | pk   -3.8 rms  -26.9 cen   933 bands  1 20 72  7  0 flat 0.025
+   events 1
+      0.77-  22.59 (21.82s) pk   -3.8 rms  -26.2 cen  1182 bands  1 13 74 12  0 flat 0.042
+
+## 2020/Sound Ex Machina - F16 Maneuvers/F-16 pass by (Contact mic, ORTF) 03.wav | 63.9s | 96000,2 | pk   -0.8 rms  -23.0 cen   140 bands 70 27  2  0  0 flat 0.000
+   events 2
+        0 rms  -50.8 var  4.1 cen   140
+        5 rms  -33.1 var  5.0 cen   435
+       10 rms  -16.2 var  6.1 cen   500
+       15 rms  -20.0 var  6.5 cen   113
+       20 rms  -24.6 var  3.1 cen   113
+       25 rms  -29.6 var  3.4 cen   145
+       30 rms  -34.8 var  2.3 cen   348
+       35 rms  -31.3 var  3.9 cen   292
+       40 rms  -18.3 var  3.7 cen   595
+       45 rms  -21.8 var  3.1 cen   190
+       50 rms  -26.8 var  2.9 cen    94
+       55 rms  -34.0 var  5.6 cen   459
+
+## 2018/Bert Foley - MiG-15 UTI/MiG15UTI_Ext_Flyby_100m_XY.wav | 22.5s | 192000,2 | pk   -5.5 rms  -29.2 cen   445 bands 13 58 28  1  0 flat 0.001
+   events 1
+      2.93-  10.12 ( 7.19s) pk   -5.5 rms  -24.2 cen   649 bands  5 33 60  3  0 flat 0.009
+
+## 2018/Lukas Tvrdon - Distant Blast/Distant Blast 05.wav | 6.5s | 96000,2 | pk    2.4 rms  -14.2 cen    36 bands 95  4  0  0  0 flat 0.000
+   events 1
+      0.04-   3.52 ( 3.48s) pk    2.4 rms  -11.5 cen    38 bands 95  5  0  0  0 flat 0.000
+
+## 2018/Lukas Tvrdon - Distant Blast/Distant Blast 17.wav | 3.1s | 96000,2 | pk    2.4 rms  -16.4 cen   188 bands 55 35  9  0  0 flat 0.000
+   events 1
+      0.02-   1.87 ( 1.85s) pk    2.4 rms  -14.1 cen   242 bands 42 44 13  0  0 flat 0.000
+
+## 2018/Lukas Tvrdon - Distant Blast/Distant Blast 26.wav | 4.5s | 96000,2 | pk    2.5 rms  -11.9 cen   118 bands 81 16  3  0  0 flat 0.000
+   events 1
+      0.00-   2.51 ( 2.51s) pk    2.5 rms   -9.4 cen   140 bands 76 20  4  0  0 flat 0.000
+
+## 2018/Lukas Tvrdon - Distant Blast/Distant Blast 38.wav | 7.0s | 96000,2 | pk    2.6 rms  -15.4 cen   265 bands 42 42 15  0  0 flat 0.000
+   events 1
+      0.00-   3.21 ( 3.21s) pk    2.6 rms  -12.0 cen   289 bands 39 43 17  0  0 flat 0.000
+
+## 2017/Fascinated Sound - Scene Shop Tool Box/Compressed Air 06 Hiss and Spurt.wav | 1.9s | 48000,2 | pk    1.7 rms  -20.7 cen  7512 bands 21  2  4 28 45 flat 0.278
+   events 2
+      0.01-   0.44 ( 0.43s) pk   -2.8 rms  -18.2 cen 11096 bands  0  0  1 28 71 flat 0.201
+      1.34-   1.56 ( 0.22s) pk    1.7 rms  -13.8 cen  7064 bands 21  1  2 35 42 flat 0.254
+
+## 2017/Fascinated Sound - Scene Shop Tool Box/Impact Nail Gun 01 Single Shot Compressed Air and Action.wav | 0.6s | 48000,2 | pk    2.7 rms  -16.4 cen  6927 bands  3  2 10 49 36 flat 0.233
+   events 1
+      0.06-   0.47 ( 0.41s) pk    2.7 rms  -14.4 cen  7189 bands  2  1  8 50 38 flat 0.222
+
+## 2019/Airborne Sound - Tools/Air Compressor,Omega,5 hp,20 Gallon,Twin Cylinder,Air Release,x2.wav | 2.9s | 96000,4 | pk   -2.5 rms  -20.2 cen  7709 bands  0  0  3 56 41 flat 0.386
+   events 2
+      0.01-   0.54 ( 0.53s) pk   -2.5 rms  -18.1 cen  7388 bands  0  0  4 56 39 flat 0.399
+      0.98-   1.93 ( 0.95s) pk   -3.1 rms  -16.9 cen  7792 bands  0  0  3 55 42 flat 0.372
+
+## 2019/Pole Position - Supermarine Spitfire Mk IX 1943/spitfire_mk_ix_t20_var_sfx_air_release_brakes_CSS5.wav | 13.3s | 96000,2 | pk   -1.7 rms  -23.9 cen  6932 bands  1  0  8 61 30 flat 0.379
+   events 3
+      0.00-   7.18 ( 7.18s) pk   -1.7 rms  -23.3 cen  6932 bands  1  0  8 61 30 flat 0.379
+      7.83-   9.57 ( 1.74s) pk   -3.4 rms  -21.4 cen  6608 bands  0  0  7 68 24 flat 0.335
+     11.01-  12.64 ( 1.63s) pk   -2.6 rms  -23.3 cen  5416 bands  1  1 17 68 14 flat 0.275
+
+## 2020/Pole Position - The Ironwork Machinery Library/Compressed_Air_Blower_On_Run_Air_Release_Sustained_Off_CO100k.wav | 22.3s | 192000,1 | pk   -6.8 rms  -24.1 cen 16884 bands  0  0  0  4 96 flat 0.257
+   events 2
+      1.12-  11.06 ( 9.94s) pk   -6.8 rms  -22.9 cen 16869 bands  0  0  0  4 96 flat 0.251
+     12.53-  21.77 ( 9.24s) pk  -10.1 rms  -24.0 cen 16757 bands  0  0  0  4 96 flat 0.286
+
+## 2020/Pole Position - The Ironwork Machinery Library/Spring_Powered_Hammer_Impacts_Various_Speeds_MKH8060.wav | 40.4s | 192000,1 | pk   -0.1 rms  -28.0 cen  1587 bands  7 34 34 22  2 flat 0.140
+   events 5
+      1.18-   2.43 ( 1.25s) pk   -0.1 rms  -24.8 cen  1518 bands  7 35 35 21  2 flat 0.134
+      5.18-   6.31 ( 1.13s) pk   -1.7 rms  -24.6 cen  1497 bands  7 35 35 20  2 flat 0.126
+      8.85-   9.95 ( 1.10s) pk   -0.1 rms  -26.2 cen  1437 bands  7 36 36 20  2 flat 0.118
+     17.99-  30.73 (12.74s) pk   -2.2 rms  -24.1 cen  2107 bands  7 25 34 29  4 flat 0.194
+     35.34-  36.48 ( 1.14s) pk   -0.5 rms  -26.3 cen  1473 bands  7 34 36 20  2 flat 0.126
+
+## 2017/Pole Position - Hydraulics & Pneumatics Library/Machine_2_mono_02.wav | 1.8s | 96000,1 | pk   -3.9 rms  -22.2 cen  8790 bands  3  5  6 34 52 flat 0.414
+   events 1
+      0.10-   1.48 ( 1.38s) pk   -3.9 rms  -21.2 cen  9111 bands  2  3  5 35 54 flat 0.421
+
+## 2017/Pole Position - Hydraulics & Pneumatics Library/Machine_6_mono_06.wav | 12.9s | 96000,1 | pk   -5.0 rms  -25.3 cen  9604 bands  0  0  6 28 66 flat 0.408
+   events 2
+      0.06-  11.09 (11.03s) pk   -5.0 rms  -24.6 cen  9595 bands  0  0  6 28 66 flat 0.410
+     12.38-  12.48 ( 0.10s) pk  -16.6 rms  -35.7 cen  3729 bands  0  1 19 71  9 flat 0.210
+
+## 2016/SoundBits -  Just Whoosh 3 | Whoosh Essentials/Swoosh_Rope_Whip_075.wav | 1.0s | 192000,2 | pk   -0.3 rms  -26.0 cen  1934 bands 37  5 20 35  3 flat 0.172
+   events 1
+      0.09-   0.35 ( 0.26s) pk   -0.3 rms  -20.2 cen  1605 bands 47  6 19 25  3 flat 0.178
+
+## 2016/SoundBits -  Just Whoosh 3 | Whoosh Essentials/Whoosh_Cloth_Leather_Fight_174.wav | 1.3s | 192000,2 | pk    2.0 rms  -21.9 cen   555 bands 43 24 30  3  0 flat 0.029
+   events 1
+      0.13-   0.50 ( 0.37s) pk    2.0 rms  -16.6 cen   546 bands 43 23 31  3  0 flat 0.025
+
+## 2016/SoundBits -  Just Whoosh 3 | Whoosh Essentials/Whoosh_Rod_Pole_022.wav | 0.9s | 192000,2 | pk    0.7 rms  -14.6 cen   216 bands 35 58  6  0  0 flat 0.003
+   events 1
+      0.06-   0.53 ( 0.47s) pk    0.7 rms  -11.7 cen   233 bands 32 60  8  0  0 flat 0.003
+
+## 2016/SoundBits -  Just Whoosh 3 | Whoosh Essentials/Whoosh_ShaverPassBy_005.wav | 3.4s | 192000,2 | pk   -5.9 rms  -26.3 cen  4333 bands  6  4 43 26 20 flat 0.256
+   events 1
+      0.23-   2.95 ( 2.72s) pk   -5.9 rms  -25.2 cen  4449 bands  6  4 43 26 21 flat 0.258
+
+## 2017/SoundBits - Whooshes & Impacts 2/Impacts_063.wav | 5.8s | 96000,2 | pk    1.9 rms  -15.3 cen   407 bands 70 14 12  3  1 flat 0.041
+   events 2
+      0.28-   1.84 ( 1.56s) pk    1.9 rms  -12.2 cen   214 bands 81 11  6  1  0 flat 0.018
+      2.84-   5.00 ( 2.16s) pk    1.9 rms  -14.4 cen   302 bands 75 13 10  2  1 flat 0.036
+
+## 2017/SoundBits - Whooshes & Impacts 2/Impacts_082.wav | 5.3s | 96000,2 | pk    2.0 rms  -14.3 cen   350 bands 77  9 10  2  1 flat 0.036
+   events 2
+      0.24-   1.04 ( 0.80s) pk    1.9 rms  -10.3 cen   380 bands 71 10 16  3  0 flat 0.050
+      3.27-   3.98 ( 0.71s) pk    2.0 rms   -7.6 cen   105 bands 95  3  2  0  0 flat 0.005
+
+## 2017/SoundBits - Whooshes & Impacts 2/Whooshes_059.wav | 16.5s | 96000,2 | pk    1.6 rms  -19.0 cen   635 bands 60 22 12  4  2 flat 0.049
+   events 3
+      0.97-   3.01 ( 2.04s) pk    0.3 rms  -16.8 cen   681 bands 59 22 13  4  2 flat 0.054
+      5.68-   8.55 ( 2.87s) pk    0.3 rms  -17.2 cen   492 bands 69 13 13  4  1 flat 0.056
+     12.65-  14.97 ( 2.32s) pk    1.6 rms  -13.2 cen   481 bands 75 11  8  5  1 flat 0.048
+
+## 2017/SoundBits - Whooshes & Impacts 2/Whooshes_135.wav | 9.0s | 96000,2 | pk    0.2 rms  -18.6 cen   216 bands 74 16  9  1  0 flat 0.016
+   events 3
+      0.65-   2.03 ( 1.38s) pk    0.2 rms  -13.7 cen   265 bands 67 20 12  1  0 flat 0.019
+      4.02-   4.93 ( 0.91s) pk   -1.2 rms  -16.7 cen   233 bands 78 14  5  2  0 flat 0.027
+      6.40-   7.57 ( 1.17s) pk    0.1 rms  -14.2 cen   257 bands 70 17 11  1  0 flat 0.018
+
+## 2015/Coll Anderson - Sliding Whoosh By/EFX SD Sliding Whoosh By 06.wav | 3.3s | 96000,2 | pk   -4.9 rms  -23.7 cen   576 bands 57 29  5  9  1 flat 0.050
+   events 1
+      0.36-   3.06 ( 2.70s) pk   -4.9 rms  -22.8 cen   576 bands 58 28  5  9  1 flat 0.049
+
+## 2015/Coll Anderson - Sliding Whoosh By/EFX SD Sliding Whoosh By 15.wav | 4.4s | 96000,2 | pk   -3.1 rms  -24.3 cen   707 bands 56 28  3 11  1 flat 0.086
+   events 1
+      0.17-   4.05 ( 3.88s) pk   -3.1 rms  -23.8 cen   733 bands 54 30  3 11  1 flat 0.083
+
+## 2015/Coll Anderson - Sliding Whoosh By/EFX SD Sliding Whoosh By 21.wav | 7.1s | 96000,2 | pk   -4.0 rms  -22.2 cen  1241 bands 25 38 14 23  1 flat 0.089
+   events 1
+      0.33-   6.97 ( 6.64s) pk   -4.0 rms  -21.9 cen  1218 bands 27 37 14 22  1 flat 0.088
+
+## 2015/Coll Anderson - Sliding Whoosh By/EFX SD Sliding Whoosh By 34.wav | 5.5s | 96000,2 | pk   -5.8 rms  -26.5 cen  3007 bands 15 20  6 53  6 flat 0.250
+   events 1
+      0.10-   5.36 ( 5.26s) pk   -5.8 rms  -26.4 cen  3003 bands 14 20  6 53  6 flat 0.248
+
+## 2015/Mechanical Wave - Hits Whoosh/Action Swirl Whoosh_HW 04.wav | 1.1s | 96000,2 | pk    2.3 rms  -15.8 cen  1073 bands  0 33 55 12  0 flat 0.042
+   events 1
+      0.10-   0.93 ( 0.83s) pk    2.3 rms  -14.5 cen  1081 bands  0 33 55 12  0 flat 0.042
+
+## 2015/Mechanical Wave - Hits Whoosh/Action Swish_HW 02.wav | 4.4s | 96000,2 | pk    2.4 rms  -18.8 cen  1577 bands  0 17 51 32  0 flat 0.026
+   events 6
+      0.15-   0.34 ( 0.19s) pk    2.0 rms  -12.0 cen  1782 bands  0 15 41 44  0 flat 0.019
+      1.06-   1.23 ( 0.17s) pk    2.4 rms  -13.0 cen  1691 bands  0 11 58 31  0 flat 0.039
+      1.77-   1.92 ( 0.15s) pk    2.4 rms  -12.1 cen  1288 bands  0 19 60 20  0 flat 0.015
+      2.53-   2.70 ( 0.17s) pk    2.2 rms  -12.7 cen  1618 bands  0 15 56 29  0 flat 0.030
+      3.30-   3.46 ( 0.16s) pk    2.3 rms  -13.3 cen  1793 bands  0  4 67 28  0 flat 0.024
+      4.07-   4.25 ( 0.18s) pk    2.4 rms  -11.8 cen  1616 bands  0  7 58 35  0 flat 0.030
+
+## 2015/Mechanical Wave - Hits Whoosh/Fast Action Swish_HW 05.wav | 2.3s | 96000,2 | pk    2.5 rms  -18.7 cen  4480 bands  0  5 17 66 12 flat 0.394
+   events 1
+      0.10-   2.20 ( 2.10s) pk    2.5 rms  -18.3 cen  4387 bands  0  6 17 67 11 flat 0.384
+
+## 2015/Mechanical Wave - Hits Whoosh/Swirl Whoosh_HW 42.wav | 12.0s | 96000,2 | pk    0.1 rms  -17.9 cen   811 bands  0  2 96  2  0 flat 0.002
+   events 1
+      0.90-  10.80 ( 9.90s) pk    0.1 rms  -17.1 cen   804 bands  0  2 96  2  0 flat 0.003
+
+## 2018/Airborne Sound - Eclectic Whooshes/Whoosh,Sound Design,Whip By,Airy to Whine,High.wav | 1.8s | 96000,2 | pk   -6.0 rms  -25.3 cen   254 bands 72 22  4  2  0 flat 0.016
+   events 1
+      0.47-   1.18 ( 0.71s) pk   -6.0 rms  -21.3 cen   248 bands 73 22  4  2  0 flat 0.015
+
+## 2020/Pole Position - Car Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav | 31.0s | 192000,1 | pk   -3.2 rms  -31.3 cen   434 bands 35 39 24  1  0 flat 0.012
+   events 8
+      2.00-   2.60 ( 0.60s) pk  -23.3 rms  -40.6 cen   673 bands  9 14 76  1  0 flat 0.005
+      2.98-   5.41 ( 2.43s) pk   -4.0 rms  -25.3 cen   456 bands 26 50 22  2  0 flat 0.016
+     10.25-  10.90 ( 0.65s) pk  -19.6 rms  -36.8 cen   420 bands 13 66 21  1  0 flat 0.002
+     11.37-  14.29 ( 2.92s) pk   -3.6 rms  -25.7 cen   396 bands 27 53 18  2  0 flat 0.012
+     22.01-  22.44 ( 0.43s) pk  -25.5 rms  -41.1 cen   431 bands 46 40 10  4  0 flat 0.022
+     22.88-  26.23 ( 3.35s) pk   -3.2 rms  -26.6 cen   390 bands 42 40 16  2  0 flat 0.017
+     26.73-  27.19 ( 0.46s) pk  -27.0 rms  -44.1 cen   421 bands 47 31 19  2  0 flat 0.014
+     27.91-  27.94 ( 0.03s) pk  -29.9 rms  -41.9 cen   498 bands  8 57 35  0  0 flat 0.000
+
+## 2020/Pole Position - Car Destruction/Car_Destruction_Designed_t44_Impacts_Interor.wav | 55.5s | 96000,2 | pk    3.1 rms  -13.5 cen   351 bands 63 23  9  4  0 flat 0.030
+   events 14
+      0.70-   2.77 ( 2.07s) pk    3.0 rms   -9.7 cen   311 bands 66 23  7  4  0 flat 0.024
+      4.24-   4.90 ( 0.66s) pk   -8.1 rms  -29.9 cen  1252 bands  9 17 60 15  0 flat 0.036
+      7.81-  12.66 ( 4.85s) pk    3.0 rms  -10.3 cen   407 bands 76  8 10  6  0 flat 0.051
+     16.77-  23.78 ( 7.01s) pk    3.1 rms  -12.6 cen   411 bands 75  6 13  6  0 flat 0.048
+     24.24-  24.30 ( 0.06s) pk  -15.6 rms  -26.6 cen   304 bands  7 81 12  1  0 flat 0.001
+     25.13-  25.17 ( 0.04s) pk  -17.5 rms  -29.9 cen   545 bands  1 60 39  1  0 flat 0.001
+     27.42-  34.71 ( 7.29s) pk    3.0 rms  -10.5 cen   331 bands 59 24 14  3  0 flat 0.023
+     35.22-  35.25 ( 0.03s) pk  -15.4 rms  -33.1 cen  3191 bands  0  0 24 75  1 flat 0.090
+     36.67-  43.18 ( 6.51s) pk    3.1 rms  -12.7 cen   535 bands 69 10 13  8  0 flat 0.060
+     43.94-  43.99 ( 0.05s) pk  -18.5 rms  -31.6 cen   886 bands  2 68 13 17  0 flat 0.015
+     44.37-  44.41 ( 0.04s) pk  -14.6 rms  -27.1 cen  1855 bands  0  4 61 35  0 flat 0.047
+     44.95-  45.23 ( 0.28s) pk   -2.2 rms  -22.5 cen   499 bands 12 43 43  1  0 flat 0.004
+     45.77-  46.03 ( 0.26s) pk   -7.1 rms  -26.4 cen   480 bands  4 74 19  3  0 flat 0.015
+     49.30-  52.60 ( 3.30s) pk    3.0 rms   -9.1 cen   284 bands 66 19 12  2  0 flat 0.019
+
+## 2015/Coll Anderson - Car Destruction/EFX EXT Car Impacts and Scrapes 19 A.wav | 4.3s | 96000,2 | pk  -10.3 rms  -34.3 cen  3353 bands  5 20 34 30 11 flat 0.207
+   events 3
+      0.24-   1.10 ( 0.86s) pk  -19.7 rms  -39.2 cen   969 bands 26 47 17  8  2 flat 0.072
+      1.68-   2.74 ( 1.06s) pk  -10.3 rms  -29.4 cen  3775 bands  4 15 36 32 13 flat 0.197
+      3.14-   4.09 ( 0.95s) pk  -19.1 rms  -35.3 cen  3898 bands  2 12 44 29 14 flat 0.167
+
+## 2015/Coll Anderson - Car Destruction/EFX EXT Car Windshield Ripping 04 A.wav | 3.2s | 96000,2 | pk  -13.8 rms  -37.4 cen  5761 bands 22  9 14 21 34 flat 0.412
+   events 1
+      0.04-   3.23 ( 3.19s) pk  -13.8 rms  -37.3 cen  5751 bands 22  9 14 21 34 flat 0.413
+
+## 2015/Coll Anderson - Car Destruction/EFX EXT Metal Impact Drop 01 A.wav | 10.9s | 96000,2 | pk   -0.6 rms  -28.8 cen  1221 bands  4 56 22 15  2 flat 0.109
+   events 4
+      0.00-   1.28 ( 1.28s) pk   -1.0 rms  -23.2 cen  1583 bands  3 49 24 20  4 flat 0.151
+      3.69-   4.41 ( 0.72s) pk   -1.1 rms  -23.5 cen  1376 bands  4 43 34 17  2 flat 0.122
+      7.43-   8.07 ( 0.64s) pk   -0.6 rms  -21.0 cen  2543 bands  5 35 19 33  9 flat 0.249
+      8.48-   8.52 ( 0.04s) pk  -29.2 rms  -41.7 cen  2217 bands 45  6 15 25  8 flat 0.259
+
+## 2015/Coll Anderson - Car Destruction/EFX EXT Metal Impact Smash Move 07 B.M.wav | 9.7s | 96000,1 | pk   -2.0 rms  -34.1 cen  4351 bands  4 11 17 57 12 flat 0.338
+   events 2
+      0.82-   1.43 ( 0.61s) pk   -2.0 rms  -23.8 cen  1737 bands 20 26 25 25  4 flat 0.181
+      3.86-   5.30 ( 1.44s) pk   -3.5 rms  -30.8 cen  2079 bands  9 35 22 29  6 flat 0.185
+
+## 2015/Coll Anderson - Car Destruction/EFX EXT Shattered Glass Impact 10 A.wav | 4.6s | 96000,2 | pk   -9.4 rms  -35.0 cen  7563 bands  3  2 15 34 46 flat 0.521
+   events 1
+      0.46-   2.91 ( 2.45s) pk   -9.4 rms  -32.3 cen  7501 bands  2  2 15 35 46 flat 0.521
+
+## 2019/Red Libraries - Bodyfall/RL_bodyfall_Concrete_Generic_Feet_Mid_Mono_Med_Impact_02.wav | 1.1s | 96000,1 | pk   -2.4 rms  -29.1 cen  2719 bands 26 49  4  8 12 flat 0.078
+   events 1
+      0.09-   0.71 ( 0.62s) pk   -2.4 rms  -26.4 cen  1678 bands 29 55  4  5  7 flat 0.047
+
+## 2019/Red Libraries - Bodyfall/RL_bodyfall_Dirt_M4_Close_Stereo_Hard_Impact_10.wav | 1.2s | 96000,2 | pk    2.4 rms  -21.2 cen  1092 bands 13 40 36  9  2 flat 0.087
+   events 1
+      0.05-   0.53 ( 0.48s) pk    2.4 rms  -17.4 cen  1771 bands 34 21 25 12  8 flat 0.181
+
+## 2019/Red Libraries - Bodyfall/RL_bodyfall_Metal_Grid_M3_Close_Stereo_Hard_Impact_07.wav | 1.5s | 96000,2 | pk    1.7 rms  -19.0 cen   772 bands 57 25  6 11  1 flat 0.078
+   events 1
+      0.01-   0.60 ( 0.59s) pk    1.7 rms  -15.1 cen  1171 bands 37 35  8 18  2 flat 0.108
+
+## 2019/Red Libraries - Bodyfall/RL_bodyfall_Wood_Rustic_M2_Distant_Mono_Soft_Impact_07.wav | 1.0s | 96000,1 | pk  -15.0 rms  -33.5 cen   140 bands 67 30  3  0  0 flat 0.004
+   events 1
+      0.00-   0.59 ( 0.59s) pk  -15.0 rms  -31.1 cen   103 bands 80 19  1  0  0 flat 0.002
+
+## 2019/TheWorkRoom Audio Post - Ball bounces/KB005.wav | 11.2s | 48000,1 | pk   -7.1 rms  -33.7 cen   190 bands 66 25  8  0  0 flat 0.005
+   events 12
+      0.12-   0.23 ( 0.11s) pk  -21.1 rms  -31.8 cen    75 bands 91  4  5  0  0 flat 0.001
+      0.64-   1.00 ( 0.36s) pk  -17.9 rms  -35.9 cen   115 bands 86  9  5  0  0 flat 0.007
+      1.36-   1.48 ( 0.12s) pk  -23.0 rms  -35.4 cen    64 bands 92  6  2  0  0 flat 0.002
+      1.86-   3.66 ( 1.80s) pk   -7.5 rms  -32.2 cen   246 bands 58 29 12  1  0 flat 0.008
+      4.00-   4.11 ( 0.11s) pk  -14.8 rms  -27.8 cen   138 bands 80 16  3  0  0 flat 0.003
+      4.45-   4.60 ( 0.15s) pk  -12.1 rms  -27.4 cen    99 bands 85 12  3  0  0 flat 0.002
+      4.94-   5.05 ( 0.11s) pk  -13.7 rms  -26.5 cen   183 bands 73  8 19  0  0 flat 0.005
+      5.39-   8.13 ( 2.74s) pk  -12.7 rms  -34.9 cen   248 bands 57 27 15  1  0 flat 0.007
+      8.47-   8.62 ( 0.15s) pk   -9.1 rms  -25.7 cen   169 bands 77 14  8  1  0 flat 0.005
+      9.10-   9.74 ( 0.64s) pk  -12.3 rms  -30.5 cen   113 bands 88  9  3  0  0 flat 0.010
+     10.11-  10.21 ( 0.10s) pk   -7.1 rms  -22.4 cen   351 bands 25 68  6  0  0 flat 0.004
+     10.65-  10.80 ( 0.15s) pk  -10.6 rms  -26.5 cen   164 bands 74 12 14  0  0 flat 0.002
+
+## 2019/TheWorkRoom Audio Post - Ball bounces/SB011.wav | 9.5s | 48000,1 | pk   -4.2 rms  -35.8 cen   304 bands 41 45 13  1  0 flat 0.010
+   events 5
+      0.74-   0.79 ( 0.05s) pk   -8.2 rms  -20.8 cen   232 bands 39 51  8  1  0 flat 0.004
+      2.63-   2.68 ( 0.05s) pk   -9.7 rms  -21.3 cen   251 bands 32 57 10  1  0 flat 0.007
+      4.46-   4.52 ( 0.06s) pk   -4.2 rms  -20.2 cen   306 bands 41 47 10  2  0 flat 0.007
+      6.23-   6.29 ( 0.06s) pk   -6.8 rms  -20.0 cen   272 bands 49 39 11  1  0 flat 0.004
+      8.17-   8.22 ( 0.05s) pk   -5.5 rms  -19.4 cen   252 bands 26 63 10  1  0 flat 0.005
+
+## 2019/TheWorkRoom Audio Post - Ball bounces/TB003.wav | 10.2s | 48000,1 | pk   -4.7 rms  -40.1 cen   727 bands  1 66 24  9  0 flat 0.021
+   events 10
+      0.21-   0.25 ( 0.04s) pk  -11.7 rms  -29.5 cen   569 bands  1 74 17  8  0 flat 0.008
+      1.27-   1.33 ( 0.06s) pk   -8.0 rms  -29.7 cen   823 bands  2 64 20 13  0 flat 0.020
+      2.35-   2.41 ( 0.06s) pk   -9.5 rms  -28.8 cen   535 bands  2 71 23  4  0 flat 0.012
+      3.39-   3.44 ( 0.05s) pk   -9.8 rms  -28.6 cen   552 bands  1 81 12  6  0 flat 0.023
+      4.43-   4.48 ( 0.05s) pk   -8.4 rms  -28.2 cen   671 bands  1 74 15 10  0 flat 0.021
+      5.44-   5.51 ( 0.07s) pk  -10.6 rms  -28.3 cen   441 bands  2 84 12  2  0 flat 0.012
+      6.55-   6.62 ( 0.07s) pk  -11.8 rms  -28.2 cen   371 bands  3 83 11  2  0 flat 0.012
+      7.54-   7.61 ( 0.07s) pk   -8.4 rms  -27.3 cen   509 bands  3 78 15  4  0 flat 0.016
+      8.57-   8.63 ( 0.06s) pk   -7.5 rms  -27.8 cen   530 bands  3 78 15  4  0 flat 0.033
+      9.57-   9.64 ( 0.07s) pk   -4.7 rms  -25.0 cen   971 bands  1 54 32 12  0 flat 0.014
+
+## 2019/TheWorkRoom Audio Post - Ball bounces/YB012.wav | 12.8s | 48000,1 | pk   -8.9 rms  -41.8 cen   547 bands  8 66 21  5  0 flat 0.027
+   events 8
+      0.08-   0.20 ( 0.12s) pk  -12.8 rms  -30.0 cen   331 bands  5 85  8  2  0 flat 0.011
+      1.89-   2.02 ( 0.13s) pk  -11.9 rms  -31.6 cen   539 bands 10 64 21  4  0 flat 0.027
+      3.45-   3.58 ( 0.13s) pk  -12.1 rms  -29.5 cen   404 bands  7 76 14  3  0 flat 0.017
+      5.13-   5.27 ( 0.14s) pk  -11.4 rms  -30.4 cen   536 bands 14 62 19  4  0 flat 0.027
+      6.71-   6.85 ( 0.14s) pk  -14.6 rms  -32.2 cen   489 bands  8 74 13  4  0 flat 0.028
+      8.40-   8.55 ( 0.15s) pk   -8.9 rms  -31.6 cen   711 bands 18 55 16 10  1 flat 0.045
+     10.07-  10.22 ( 0.15s) pk  -16.4 rms  -32.4 cen   501 bands  4 78 14  4  1 flat 0.032
+     11.79-  11.94 ( 0.15s) pk  -12.4 rms  -31.9 cen   650 bands  9 55 31  5  1 flat 0.038
+
+## 2016/Stuart Duffield - Soccer SFX/Ball_Ad_Board_Metal.wav | 1.3s | 44100,2 | pk    2.5 rms  -17.3 cen   362 bands 41 47  9  3  0 flat 0.021
+   events 1
+      0.02-   0.86 ( 0.84s) pk    2.5 rms  -15.2 cen   415 bands 35 50 10  4  0 flat 0.024
+
+## 2016/Stuart Duffield - Soccer SFX/Ball_Net_01.wav | 1.1s | 44100,2 | pk    2.0 rms  -22.8 cen   849 bands 76  3  8 10  3 flat 0.357
+   events 1
+      0.04-   0.63 ( 0.59s) pk    2.0 rms  -20.0 cen  1031 bands 71  4 10 12  4 flat 0.360
+
+## 2016/Stuart Duffield - Soccer SFX/Ball_Pass_03.wav | 0.4s | 44100,2 | pk    2.3 rms  -21.3 cen    29 bands 96  3  0  0  0 flat 0.009
+   events 1
+      0.00-   0.27 ( 0.27s) pk    2.3 rms  -19.1 cen    63 bands 93  5  1  0  0 flat 0.014
+
+## 2016/Stuart Duffield - Soccer SFX/Keeper_Punch_01.wav | 0.4s | 44100,2 | pk    1.5 rms  -16.7 cen    29 bands 98  1  1  0  0 flat 0.011
+   events 1
+      0.02-   0.24 ( 0.22s) pk    1.5 rms  -14.1 cen    19 bands 99  0  0  0  0 flat 0.005
+
+## 2017/Sound Ex Machina -  BASKETBALL GAME ULTRA/Basketball street game - Basketball hits backboard hoop multiple times and catching it with two hands, outdoors 01.wav | 9.7s | 96000,2 | pk    2.1 rms  -22.9 cen   109 bands 91  7  2  0  0 flat 0.001
+   events 5
+      0.00-   0.60 ( 0.60s) pk   -3.0 rms  -18.7 cen   222 bands 82  8  7  3  0 flat 0.004
+      2.19-   2.77 ( 0.58s) pk    2.1 rms  -14.8 cen   143 bands 90  6  3  1  0 flat 0.003
+      4.11-   4.70 ( 0.59s) pk    2.0 rms  -17.3 cen   273 bands 68 21  9  3  0 flat 0.008
+      6.11-   6.69 ( 0.58s) pk   -5.0 rms  -21.7 cen   355 bands 62 20 14  4  0 flat 0.010
+      8.05-   8.60 ( 0.55s) pk   -2.0 rms  -18.8 cen   125 bands 89  7  4  1  0 flat 0.001
+
+## 2017/Sound Ex Machina -  BASKETBALL GAME ULTRA/Basketball street game - Multiple middle paced dribbles on cement, shoe scraps 08.wav | 14.0s | 96000,2 | pk    1.0 rms  -30.3 cen   315 bands 67 19 13  2  0 flat 0.008
+   events 8
+      0.02-   0.21 ( 0.19s) pk   -0.9 rms  -22.3 cen    80 bands 92  7  1  0  0 flat 0.001
+      0.72-   0.94 ( 0.22s) pk   -6.6 rms  -23.6 cen   143 bands 69 28  3  1  0 flat 0.001
+      1.38-   2.61 ( 1.23s) pk   -5.4 rms  -26.4 cen   411 bands 65 15 18  2  0 flat 0.009
+      3.06-   4.01 ( 0.95s) pk   -8.0 rms  -28.4 cen   189 bands 76 18  5  1  0 flat 0.004
+      4.35-   5.30 ( 0.95s) pk   -7.2 rms  -26.7 cen   271 bands 68 21  8  3  0 flat 0.005
+      5.64-   7.26 ( 1.62s) pk    1.0 rms  -27.8 cen   787 bands 35 19 40  5  0 flat 0.012
+      7.70-  10.40 ( 2.70s) pk  -10.0 rms  -30.9 cen   396 bands 64 19 10  6  0 flat 0.013
+     11.23-  11.34 ( 0.11s) pk  -30.1 rms  -40.9 cen   170 bands 78 16  5  0  0 flat 0.001
+
+## 2017/Sound Ex Machina -  BASKETBALL GAME ULTRA/International basketball game - boo, crowd clapping in unison and chanting, drum beat, shoe scraps.wav | 52.5s | 96000,2 | pk   -3.7 rms  -23.7 cen   855 bands  5 20 69  6  0 flat 0.017
+   events 1
+        0 rms  -25.3 var  3.1 cen   855
+        5 rms  -22.1 var  2.3 cen   841
+       10 rms  -25.6 var  3.0 cen   989
+       15 rms  -22.8 var  2.6 cen   685
+       20 rms  -24.5 var  2.0 cen   845
+       25 rms  -18.9 var  2.5 cen  1123
+       30 rms  -25.0 var  2.8 cen  1098
+       35 rms  -29.7 var  2.0 cen  1081
+       40 rms  -23.7 var  1.7 cen  1102
+       45 rms  -26.5 var  2.0 cen   930
+
+## 2017/Sound Ex Machina -  BASKETBALL GAME ULTRA/International basketball game - drum beat, excited crowd clapping in unison 03.wav | 14.1s | 96000,2 | pk   -1.9 rms  -21.4 cen  1142 bands  0 17 69 13  0 flat 0.026
+   events 1
+      0.00-  14.12 (14.12s) pk   -1.9 rms  -21.4 cen  1142 bands  0 17 69 13  0 flat 0.026
+
+## 2015/Secret Source - 003 Jaws Of Life/JOL_0707_GlassImpact_02_COMP.wav | 2.6s | 48000,2 | pk    0.7 rms  -19.6 cen  3353 bands  3 13 31 42 11 flat 0.354
+   events 1
+      0.00-   1.34 ( 1.34s) pk    0.7 rms  -16.7 cen  3692 bands 13  5 30 37 15 flat 0.408
+
+## 2015/Secret Source - 003 Jaws Of Life/JOL_0753_GlassImpact_07_Senn8020.wav | 2.7s | 48000,1 | pk    0.0 rms  -18.9 cen  2548 bands 36 22 11 18 13 flat 0.256
+   events 2
+      0.01-   0.32 ( 0.31s) pk    0.0 rms   -9.7 cen   300 bands 92  3  2  2  1 flat 0.050
+      0.72-   2.41 ( 1.69s) pk   -0.3 rms  -29.9 cen  2066 bands 41 23 10 16 10 flat 0.210
+
+## 2015/Robert Cordova - Base/Chain Link Fence 04.wav | 2.2s | 96000,2 | pk   -1.1 rms  -27.8 cen  5187 bands  0  0 13 68 19 flat 0.232
+   events 1
+      0.00-   2.11 ( 2.11s) pk   -1.1 rms  -27.7 cen  5208 bands  0  0 13 68 19 flat 0.231
+
+## 2019/BlueZone - Heavy Metal Impact Sound Effects/Bluezone_BC0251_heavy_metal_impact_factory_door_vibrating_02_03.wav | 5.0s | 96000,2 | pk    2.6 rms  -12.9 cen    93 bands 88  9  2  0  0 flat 0.001
+   events 1
+      0.00-   4.17 ( 4.17s) pk    2.6 rms  -12.1 cen    93 bands 88  9  2  0  0 flat 0.001
+
+## 2019/BlueZone - Heavy Metal Impact Sound Effects/Bluezone_BC0251_heavy_metal_impact_large_tank_01_03.wav | 5.0s | 96000,2 | pk    2.6 rms  -16.5 cen   241 bands 52 36 12  0  0 flat 0.000
+   events 1
+      0.00-   3.52 ( 3.52s) pk    2.6 rms  -15.0 cen   246 bands 51 36 13  0  0 flat 0.000
+
+## 2019/BlueZone - Heavy Metal Impact Sound Effects/Bluezone_BC0251_heavy_metal_impact_metal_plate_medium.wav | 2.6s | 96000,2 | pk    2.7 rms  -11.1 cen   701 bands  0 33 65  1  0 flat 0.001
+   events 1
+      0.00-   1.69 ( 1.69s) pk    2.7 rms   -9.2 cen   729 bands  0 32 66  1  0 flat 0.001
+
+## 2019/BlueZone - Heavy Metal Impact Sound Effects/Bluezone_BC0251_heavy_metal_impact_steel_barrel_01.wav | 2.5s | 96000,2 | pk    2.6 rms  -12.2 cen    70 bands 96  4  0  0  0 flat 0.000
+   events 1
+      0.00-   2.10 ( 2.10s) pk    2.6 rms  -11.5 cen    73 bands 95  4  0  0  0 flat 0.000
+
+## 2017/SoundBits - Just Impacts - Extension II/Metal_Hit_Crash_090.wav | 4.0s | 96000,2 | pk    2.0 rms  -18.4 cen   511 bands 68  2 27  3  1 flat 0.050
+   events 4
+      0.06-   1.30 ( 1.24s) pk    2.0 rms  -13.3 cen   255 bands 92  1  4  2  1 flat 0.079
+      1.81-   1.86 ( 0.05s) pk  -24.5 rms  -32.9 cen   631 bands 60  1 36  2  0 flat 0.009
+      2.30-   2.35 ( 0.05s) pk   -4.0 rms  -19.6 cen  1079 bands  1  3 94  3  0 flat 0.003
+      3.00-   3.06 ( 0.06s) pk   -7.2 rms  -28.3 cen  6769 bands  7  0  1 62 29 flat 0.305
+
+## 2017/SoundBits - Just Impacts - Extension II/Metal_Hit_Crash_199.wav | 3.5s | 96000,2 | pk    2.3 rms  -14.6 cen   182 bands 86  7  6  0  0 flat 0.000
+   events 1
+      0.01-   0.66 ( 0.65s) pk    2.3 rms   -7.3 cen   121 bands 95  2  3  0  0 flat 0.000
+
+## 2019/3maze - FINAL IMPACT/glass_bottle_smash_005.wav | 2.7s | 96000,2 | pk    4.3 rms  -12.7 cen  5989 bands  0  0  2 72 25 flat 0.229
+   events 1
+      0.00-   1.38 ( 1.38s) pk    4.3 rms   -9.8 cen  5481 bands  0  0  2 81 17 flat 0.198
+
+## 2019/3maze - FINAL IMPACT/layered_material_hit_035.wav | 1.3s | 96000,2 | pk    2.9 rms  -12.6 cen  4141 bands  1  2 30 56 10 flat 0.157
+   events 1
+      0.00-   0.55 ( 0.55s) pk    2.9 rms   -8.9 cen  3703 bands  3  3 29 56  9 flat 0.179
+
+## 2019/3maze - FINAL IMPACT/metal_hit_004.wav | 1.3s | 96000,2 | pk    2.8 rms  -15.8 cen  2502 bands 27  2 12 56  3 flat 0.072
+   events 1
+      0.00-   0.47 ( 0.47s) pk    2.8 rms  -11.4 cen  2828 bands 24  3 20 43  9 flat 0.144
+
+## 2019/3maze - FINAL IMPACT/toon_hit_022.wav | 1.4s | 96000,2 | pk   -1.1 rms  -24.0 cen  1316 bands 47  7 16 29  1 flat 0.097
+   events 1
+      0.03-   0.64 ( 0.61s) pk   -1.1 rms  -20.5 cen  1593 bands 42  7 14 34  2 flat 0.125
+
+## 2017/Gamemaster Audio -  Explosion Sound Pack/explosion_far_distant_02.wav | 3.7s | 96000,2 | pk   -0.9 rms  -13.8 cen     8 bands 100  0  0  0  0 flat 0.000
+   events 1
+      0.00-   2.80 ( 2.80s) pk   -0.9 rms  -12.7 cen     8 bands 100  0  0  0  0 flat 0.000
+
+## 2017/Gamemaster Audio -  Explosion Sound Pack/explosion_large_08.wav | 3.7s | 96000,2 | pk    3.0 rms  -10.8 cen    73 bands 88  9  3  0  0 flat 0.002
+   events 1
+      0.00-   2.97 ( 2.97s) pk    3.0 rms   -9.8 cen    83 bands 86 10  4  0  0 flat 0.003
+
+## 2017/Gamemaster Audio -  Explosion Sound Pack/explosion_large_no_tail_03.wav | 1.3s | 96000,2 | pk    3.1 rms   -7.6 cen   147 bands 68 26  6  0  0 flat 0.004
+   events 1
+      0.00-   0.83 ( 0.83s) pk    3.1 rms   -5.7 cen   162 bands 66 27  6  0  0 flat 0.004
+
+## 2017/Gamemaster Audio -  Explosion Sound Pack/explosion_med_long_tail_01.wav | 3.1s | 96000,2 | pk    2.7 rms  -10.5 cen   275 bands 39 44 16  1  0 flat 0.001
+   events 1
+      0.00-   1.73 ( 1.73s) pk    2.7 rms   -8.0 cen   208 bands 56 31 12  0  0 flat 0.002
+
+## 2018/Gamemaster Audio - Guns, Bullets and Explosions/explosion_large_07.wav | 2.6s | 96000,2 | pk    2.6 rms   -9.4 cen   112 bands 74 23  4  0  0 flat 0.001
+   events 1
+      0.01-   2.02 ( 2.01s) pk    2.6 rms   -8.3 cen   114 bands 75 21  4  0  0 flat 0.002
+
+## 2018/Olivier Girardot - Guns & Explosions/Explosion 8.wav | 12.0s | 48000,2 | pk    3.0 rms  -12.7 cen   182 bands 61 33  5  0  0 flat 0.003
+   events 1
+      0.00-   8.96 ( 8.96s) pk    3.0 rms  -11.4 cen   182 bands 61 33  5  0  0 flat 0.003
+
+## 2015/Coll Anderson - Guns/EFX EXT Mortar Explosion 08.wav | 9.8s | 96000,2 | pk   -4.5 rms  -26.9 cen  1911 bands 15 26 27 29  3 flat 0.207
+   events 2
+      0.27-   0.89 ( 0.62s) pk   -4.5 rms  -20.5 cen  1088 bands 39 15 25 21  0 flat 0.030
+      2.61-   4.06 ( 1.45s) pk   -4.9 rms  -20.0 cen  1042 bands  3 30 53 13  0 flat 0.036
+
+## 2016/SoundMorph - INTERVENTION/Explosives - Sweetners_07.wav | 4.7s | 48000,2 | pk    0.1 rms  -21.1 cen   119 bands 89  8  3  0  0 flat 0.007
+   events 1
+      0.00-   3.14 ( 3.14s) pk    0.1 rms  -19.3 cen   101 bands 91  6  2  0  0 flat 0.004
+
+## 2016/Bombay Sonic - Fireworks/06_FIREWORKS_Stanley Park_Neumann KMR 81+SD 702.wav | 44.1s | 96000,1 | pk   -2.3 rms  -31.4 cen   160 bands 46 51  3  0  0 flat 0.000
+   events 10
+      1.67-   3.68 ( 2.01s) pk   -2.9 rms  -26.2 cen   170 bands 37 60  3  0  0 flat 0.000
+      6.50-   8.68 ( 2.18s) pk   -4.7 rms  -28.6 cen   172 bands 29 68  3  0  0 flat 0.000
+     11.95-  13.88 ( 1.93s) pk   -6.3 rms  -28.3 cen   160 bands 46 51  3  0  0 flat 0.000
+     17.06-  18.80 ( 1.74s) pk   -5.2 rms  -27.5 cen   190 bands 26 69  4  0  0 flat 0.000
+     22.03-  23.95 ( 1.92s) pk   -5.1 rms  -27.5 cen   187 bands 40 54  5  0  0 flat 0.000
+     26.68-  28.48 ( 1.80s) pk   -3.5 rms  -26.6 cen   181 bands 32 63  4  0  0 flat 0.000
+     31.76-  33.74 ( 1.98s) pk   -2.3 rms  -26.4 cen   171 bands 46 50  4  0  0 flat 0.000
+     35.04-  35.17 ( 0.13s) pk  -28.3 rms  -38.9 cen    80 bands 77 22  0  0  0 flat 0.000
+     36.95-  38.23 ( 1.28s) pk   -4.8 rms  -26.7 cen   221 bands 23 70  7  0  0 flat 0.000
+     39.83-  41.39 ( 1.56s) pk   -6.1 rms  -27.1 cen   172 bands 41 55  4  0  0 flat 0.000
+
+## 2016/Bombay Sonic - Fireworks/FIREWORKS_DR05_01.wav | 4.6s | 96000,2 | pk    2.4 rms  -22.6 cen   645 bands 11 58 22  9  0 flat 0.011
+   events 1
+      0.00-   3.93 ( 3.93s) pk    2.4 rms  -22.0 cen   647 bands 10 58 22  9  0 flat 0.012
+
+## 2016/Bombay Sonic - Fireworks/FIREWORKS_Neumann KMR81+SD702+DR40_03.wav | 60.3s | 96000,2 | pk   -4.9 rms  -34.7 cen   205 bands 38 55  7  0  0 flat 0.000
+   events 20
+      1.94-   5.39 ( 3.45s) pk   -4.9 rms  -26.8 cen   226 bands 30 61  9  0  0 flat 0.000
+      5.79-   5.92 ( 0.13s) pk  -35.8 rms  -46.2 cen   168 bands 37 61  2  0  0 flat 0.000
+      6.83-   6.91 ( 0.08s) pk  -28.2 rms  -41.5 cen   319 bands 14 66 20  0  0 flat 0.000
+      7.32-   7.75 ( 0.43s) pk  -23.6 rms  -42.0 cen   320 bands 12 77 11  0  0 flat 0.000
+      8.53-   8.56 ( 0.03s) pk  -31.0 rms  -41.3 cen   293 bands  9 84  7  0  0 flat 0.000
+     12.39-  12.81 ( 0.42s) pk  -25.8 rms  -43.9 cen   376 bands  8 72 20  0  0 flat 0.000
+     17.10-  17.55 ( 0.45s) pk  -21.4 rms  -40.7 cen   418 bands  5 73 22  0  0 flat 0.000
+     22.12-  25.67 ( 3.55s) pk   -8.3 rms  -27.6 cen   224 bands 34 58  8  0  0 flat 0.000
+     27.08-  27.69 ( 0.61s) pk  -24.3 rms  -41.7 cen   359 bands  6 79 15  0  0 flat 0.000
+     31.58-  31.82 ( 0.24s) pk  -24.1 rms  -41.0 cen   392 bands  6 74 20  0  0 flat 0.000
+     32.74-  32.78 ( 0.04s) pk  -30.8 rms  -41.1 cen   287 bands 12 81  7  0  0 flat 0.000
+     35.98-  36.05 ( 0.07s) pk  -26.6 rms  -40.8 cen   381 bands  9 69 22  0  0 flat 0.000
+     41.12-  41.15 ( 0.03s) pk  -26.0 rms  -37.6 cen   360 bands  7 67 27  0  0 flat 0.000
+     41.64-  45.44 ( 3.80s) pk   -5.2 rms  -27.5 cen   220 bands 35 57  8  0  0 flat 0.000
+
+## 2016/Bombay Sonic - Fireworks/FIREWORKS_Neumann KMR81+SD702_Slapbacks_13.wav | 23.5s | 96000,1 | pk   -4.4 rms  -27.2 cen   105 bands 81 17  2  0  0 flat 0.000
+   events 3
+      0.43-   9.86 ( 9.43s) pk   -5.4 rms  -27.5 cen   110 bands 77 21  2  0  0 flat 0.000
+     10.24-  18.43 ( 8.19s) pk   -4.4 rms  -24.6 cen    88 bands 86 13  1  0  0 flat 0.000
+     19.71-  20.20 ( 0.49s) pk  -31.4 rms  -42.1 cen   182 bands 30 67  3  0  0 flat 0.000
+
+## 2019/344 Audio - Low Frequency Elements/Explosive Hit 10 Filtered, Low End.wav | 1.5s | 96000,2 | pk   -1.1 rms  -14.6 cen    21 bands 100  0  0  0  0 flat 0.000
+   events 1
+      0.02-   1.10 ( 1.08s) pk   -1.1 rms  -13.1 cen    21 bands 100  0  0  0  0 flat 0.000
+
+## 2019/344 Audio - Low Frequency Elements/Trailer Hit Cavernous 10 Filtered, Low End.wav | 6.4s | 96000,2 | pk   -5.4 rms  -32.3 cen   106 bands 68 32  0  0  0 flat 0.000
+   events 1
+      0.07-   3.96 ( 3.89s) pk   -5.4 rms  -30.2 cen   105 bands 69 31  0  0  0 flat 0.000
+
+## 2019/Airborne Sound - Battlefield Howitzers/Howitzer,M101,C1,105 mm,Distant,Right Side,Shot,Pound,Thick.wav | 4.4s | 96000,2 | pk    2.2 rms  -16.8 cen    87 bands 89 10  1  0  0 flat 0.000
+   events 1
+      0.00-   2.57 ( 2.57s) pk    2.2 rms  -14.5 cen    92 bands 87 12  1  0  0 flat 0.000
+
+## 2019/Airborne Sound - Battlefield Howitzers/Howitzer,M101,C3,105 mm,Distant,Right Side,Shot,Explode,Crack,Sweetener.wav | 2.8s | 96000,2 | pk    1.4 rms  -18.9 cen    89 bands 87 13  0  0  0 flat 0.000
+   events 1
+      0.00-   1.39 ( 1.39s) pk    1.4 rms  -15.9 cen   105 bands 81 18  1  0  0 flat 0.001
+
+## 2019/Airborne Sound - Battlefield Howitzers/Howitzer,M101,C3,105 mm,Medium Distant,Right Side,Shot,Firm,Heavy,EQ Version,Soft Attack.wav | 3.2s | 96000,2 | pk   -1.5 rms  -19.2 cen    93 bands 82 18  0  0  0 flat 0.000
+   events 1
+      0.01-   2.38 ( 2.37s) pk   -1.5 rms  -18.0 cen    96 bands 80 20  0  0  0 flat 0.000
+
+## 2017/Pole Position - Volvo A30E dump truck/Volvo_dump_truck_t7_ext_horn_idle_shutdown_Schoeps.wav | 32.8s | 96000,2 | pk   -3.7 rms  -25.4 cen    85 bands 94  3  3  0  0 flat 0.001
+   events 2
+      0.00-  20.54 (20.54s) pk   -3.7 rms  -23.5 cen    85 bands 94  3  3  0  0 flat 0.001
+     20.91-  32.74 (11.83s) pk  -31.2 rms  -41.5 cen    63 bands 99  1  0  0  0 flat 0.000
+
+## 2017/Pole Position - Ural 4320/Ural_4320_t15_ext_horn_passby_XY.wav | 23.2s | 48000,2 | pk   -2.7 rms  -28.2 cen   436 bands 13 62 23  2  0 flat 0.006
+   events 2
+      4.66-   4.71 ( 0.05s) pk  -36.9 rms  -45.0 cen   356 bands 12 70 16  2  0 flat 0.004
+      5.50-  14.79 ( 9.29s) pk   -2.7 rms  -24.3 cen   873 bands 12 27 55  6  0 flat 0.022
+
+## 2017/SoundHolder -  Excavator MF 860/excavator MF 860 exterior horn stereo M10.wav | 3.8s | 96000,1 | pk   -6.0 rms  -17.6 cen  3383 bands  0  0  0 94  6 flat 0.002
+   events 3
+      0.12-   0.45 ( 0.33s) pk   -6.0 rms  -15.4 cen  3579 bands  0  0  0 92  8 flat 0.001
+      1.34-   2.27 ( 0.93s) pk   -6.0 rms  -15.8 cen  3351 bands  0  0  0 94  5 flat 0.002
+      2.62-   3.42 ( 0.80s) pk   -6.1 rms  -14.0 cen  3527 bands  0  0  0 93  7 flat 0.000
+
+## 2019/Pole Position - Narrowboat Gardner 4LW 1960/narrowboat_t23_var_sfx_horn_various_XY_RSM191.wav | 25.3s | 96000,2 | pk  -13.4 rms  -33.5 cen  1059 bands  0 33 65  2  0 flat 0.000
+   events 6
+      0.01-   2.63 ( 2.62s) pk  -13.4 rms  -26.0 cen  1103 bands  0 31 66  2  0 flat 0.000
+      5.42-  14.48 ( 9.06s) pk  -16.4 rms  -33.5 cen  1280 bands  0 24 71  4  1 flat 0.002
+     16.90-  17.08 ( 0.18s) pk  -44.3 rms  -53.7 cen   380 bands 32 44 23  1  0 flat 0.008
+     17.81-  21.75 ( 3.94s) pk  -25.4 rms  -39.9 cen   819 bands  0 54 41  4  1 flat 0.006
+     22.12-  23.47 ( 1.35s) pk  -27.9 rms  -39.3 cen   633 bands  0 69 28  1  1 flat 0.006
+     24.21-  24.65 ( 0.44s) pk  -40.1 rms  -52.8 cen   532 bands  5 50 44  0  0 flat 0.004
+
+## 2019/Pole Position - Case Puma CVX 2001/Case_Puma_180_t14_Var_SFX_Horn_Various_Wide_AB_MKH8060.wav | 42.4s | 96000,2 | pk  -19.1 rms  -32.3 cen   600 bands  1 89  2  8  0 flat 0.001
+   events 9
+      0.34-   0.68 ( 0.34s) pk  -20.6 rms  -30.9 cen   605 bands  0 90  2  8  0 flat 0.000
+      4.16-   4.50 ( 0.34s) pk  -20.1 rms  -30.4 cen   762 bands  0 84  2 14  0 flat 0.000
+      6.84-   7.56 ( 0.72s) pk  -19.3 rms  -28.5 cen   689 bands  0 85  3 12  0 flat 0.000
+      9.46-  10.09 ( 0.63s) pk  -20.1 rms  -31.3 cen   581 bands  0 89  2  8  0 flat 0.000
+     11.86-  12.44 ( 0.58s) pk  -19.1 rms  -33.2 cen   505 bands  0 93  1  6  0 flat 0.001
+     13.87-  14.88 ( 1.01s) pk  -19.2 rms  -27.9 cen   868 bands  0 79  2 18  0 flat 0.000
+     17.11-  18.24 ( 1.13s) pk  -19.7 rms  -29.4 cen   872 bands  0 79  2 18  0 flat 0.000
+     21.09-  22.51 ( 1.42s) pk  -19.3 rms  -28.5 cen   779 bands  0 82  3 15  0 flat 0.000
+     28.36-  37.83 ( 9.47s) pk  -19.9 rms  -27.3 cen   893 bands  0 79  3 17  0 flat 0.000
+
+## 2018/Pole Position - Chevrolet Silverado 2012 Tow Truck/chevrolet_silverado_tow_truck_t24_onbrd_var_sfx_horn_various_engine_right_PZM.wav | 28.5s | 96000,1 | pk   -4.3 rms  -17.0 cen  1218 bands  0  0 88 11  0 flat 0.000
+   events 4
+      0.05-   0.56 ( 0.51s) pk   -5.3 rms  -13.5 cen  1220 bands  0  0 88 11  0 flat 0.000
+      4.45-   5.34 ( 0.89s) pk   -5.3 rms  -14.0 cen  1188 bands  0  1 90  9  0 flat 0.000
+     10.16-  10.92 ( 0.76s) pk   -5.1 rms  -14.8 cen  1162 bands  0  1 92  7  0 flat 0.000
+     15.38-  26.04 (10.66s) pk   -4.3 rms  -13.4 cen  1176 bands  0  0 92  7  0 flat 0.000
+
+## 2020/Pole Position - Dodge Ram 1500 HEMI SUV 2014/Dodge_Ram_t11_Var_SFX_Horn_Honk_Various_Exhaust_Right_RE50.wav | 29.2s | 96000,1 | pk  -17.8 rms  -33.5 cen  1299 bands  0 19 67 14  0 flat 0.000
+   events 5
+      0.67-   1.20 ( 0.53s) pk  -19.8 rms  -30.5 cen  1307 bands  0 19 67 14  0 flat 0.000
+      4.99-   6.07 ( 1.08s) pk  -18.5 rms  -28.7 cen  1512 bands  0 13 43 44  0 flat 0.000
+      6.83-   6.86 ( 0.03s) pk  -47.2 rms  -59.0 cen  5875 bands  1  4  7 86  3 flat 0.123
+      9.63-  12.24 ( 2.61s) pk  -17.8 rms  -31.0 cen  1476 bands  0 17 41 41  0 flat 0.000
+     16.99-  26.67 ( 9.68s) pk  -19.0 rms  -30.3 cen  1507 bands  0 12 38 49  0 flat 0.000
+
+## 2018/Pole Position - Sherman M4A1 Medium Tank/Sherman_M4A1_t11_foley_siren_long_CMC6.wav | 13.7s | 96000,1 | pk   -4.6 rms  -19.9 cen  1648 bands  0  0 88 10  2 flat 0.019
+   events 1
+      0.25-   9.00 ( 8.75s) pk   -4.6 rms  -18.0 cen  1672 bands  0  0 89 10  2 flat 0.012
+
+## 2018/TheWorkRoom Audio Post - Vuvuzela/Vuvu_M 01.wav | 4.2s | 96000,1 | pk   -2.5 rms  -21.0 cen   768 bands  0 32 67  1  0 flat 0.001
+   events 1
+      0.49-   3.24 ( 2.75s) pk   -2.5 rms  -19.1 cen   755 bands  0 32 67  1  0 flat 0.001
+
+## 2018/TheWorkRoom Audio Post - Vuvuzela/Vuvu_M 22.wav | 2.2s | 96000,1 | pk  -14.8 rms  -31.3 cen   974 bands  0 22 75  3  0 flat 0.001
+   events 1
+      0.08-   2.03 ( 1.95s) pk  -14.8 rms  -30.8 cen   976 bands  0 23 74  3  0 flat 0.001
+
+## 2018/TheWorkRoom Audio Post - Vuvuzela/Vuvu_ST 03.wav | 2.3s | 96000,2 | pk  -13.8 rms  -28.6 cen   850 bands  0 42 55  3  0 flat 0.006
+   events 1
+      0.17-   2.12 ( 1.95s) pk  -13.8 rms  -27.9 cen   831 bands  0 43 55  2  0 flat 0.006
+
+## 2018/TheWorkRoom Audio Post - Vuvuzela/Vuvu_ST 11.wav | 2.3s | 96000,2 | pk  -11.7 rms  -30.9 cen   530 bands  0 70 29  1  0 flat 0.000
+   events 1
+      0.17-   1.68 ( 1.51s) pk  -11.7 rms  -29.0 cen   548 bands  0 70 29  1  0 flat 0.000
+
+## 2018/TheWorkRoom Audio Post - South African Sirens/Siren_M 16.wav | 12.3s | 96000,1 | pk   -4.7 rms  -18.7 cen   955 bands  0  0 100  0  0 flat 0.000
+   events 1
+      0.36-  11.92 (11.56s) pk   -4.7 rms  -18.4 cen   955 bands  0  0 100  0  0 flat 0.000
+
+## 2018/TheWorkRoom Audio Post - South African Sirens/Siren_ST 03.wav | 8.7s | 96000,2 | pk   -4.7 rms  -18.7 cen  1189 bands  0  0 99  1  0 flat 0.000
+   events 1
+      0.03-   8.68 ( 8.65s) pk   -4.7 rms  -18.6 cen  1189 bands  0  0 99  1  0 flat 0.000
+
+## 2018/TheWorkRoom Audio Post - South African Sirens/Siren_ST 10.wav | 12.6s | 96000,2 | pk  -12.4 rms  -24.3 cen  1455 bands  0  0 100  0  0 flat 0.000
+   events 1
+      0.30-  11.99 (11.69s) pk  -12.4 rms  -24.0 cen  1471 bands  0  0 100  0  0 flat 0.000
+
+## 2018/TheWorkRoom Audio Post - South African Sirens/Siren_ST 17.wav | 1.3s | 96000,2 | pk   -7.0 rms  -28.3 cen   807 bands  0  0 100  0  0 flat 0.000
+   events 1
+      0.11-   0.59 ( 0.48s) pk   -7.0 rms  -24.0 cen   830 bands  0  0 100  0  0 flat 0.000
+
+## 2015/Coll Anderson - Traditional Sirens/EFX EXT Emergency Siren 02 A.wav | 2.9s | 96000,2 | pk   -7.3 rms  -22.4 cen  1362 bands  0  0 95  5  0 flat 0.001
+   events 1
+      0.00-   0.93 ( 0.93s) pk   -7.3 rms  -17.5 cen  1363 bands  0  0 95  5  0 flat 0.001
+
+## 2015/Coll Anderson - Traditional Sirens/EFX EXT Emergency Siren 10 B.wav | 3.7s | 96000,2 | pk  -11.3 rms  -24.2 cen  1129 bands  0  0 99  1  0 flat 0.000
+   events 1
+      0.00-   3.25 ( 3.25s) pk  -11.3 rms  -23.7 cen  1128 bands  0  0 99  1  0 flat 0.000
+
+## 2019/2496SoundEffects - Surround At The Show 1 5.1 - 2/Crowd Cheering Exterior, Big Surge, Rose Bowl Stadium, Applause _5.1 LCRLsRsLf.wav | 10.9s | 96000,6 | pk   -3.4 rms  -19.1 cen  1119 bands  0  0 94  6  0 flat 0.003
+   events 1
+      0.44-  10.54 (10.10s) pk   -3.4 rms  -18.8 cen  1088 bands  0  0 95  4  0 flat 0.002
+
+## 2019/2496SoundEffects - Surround At The Show 1 5.1 - 2/Crowd Cheering Exterior, Close Cheers, Encore Call, Rose Bowl Stadium, Applause _5.1 LCRLsRsLf.wav | 160.1s | 96000,6 | pk   -4.6 rms  -24.5 cen   873 bands  0  0 97  2  0 flat 0.007
+   events 1
+        0 rms  -20.4 var 24.7 cen   873
+        5 rms  -25.7 var  2.5 cen   919
+       10 rms  -25.9 var  1.1 cen   757
+       15 rms  -25.1 var  2.4 cen   826
+       20 rms  -23.1 var  4.4 cen   996
+       25 rms  -24.0 var  2.6 cen   959
+       30 rms  -27.0 var  1.8 cen   999
+       35 rms  -27.8 var  2.5 cen   843
+       40 rms  -26.1 var  3.1 cen   934
+       45 rms  -28.3 var  2.1 cen  1145
+       50 rms  -28.0 var  1.6 cen  1100
+       55 rms  -25.1 var  3.1 cen   953
+       60 rms  -25.1 var  2.3 cen  1048
+       65 rms  -28.1 var  2.4 cen   987
+       70 rms  -25.1 var  4.1 cen   826
+       75 rms  -29.0 var  2.4 cen  1045
+       80 rms  -30.6 var  1.5 cen  1086
+       85 rms  -30.1 var  2.1 cen   949
+       90 rms  -29.7 var  1.5 cen   879
+       95 rms  -27.0 var  2.9 cen   987
+      100 rms  -30.4 var  1.4 cen   912
+      105 rms  -29.5 var  1.6 cen   913
+      110 rms  -28.5 var  2.1 cen   887
+      115 rms  -28.8 var  2.3 cen   851
+      120 rms  -31.5 var  1.7 cen   887
+      125 rms  -25.5 var  4.9 cen   995
+      130 rms  -18.8 var  6.3 cen   809
+      135 rms  -19.7 var  4.4 cen  1022
+      140 rms  -26.1 var  3.2 cen   981
+      145 rms  -18.7 var  4.8 cen  1106
+      150 rms  -26.9 var  3.0 cen  1035
+      155 rms  -20.2 var 55.0 cen   968
+
+## 2019/2496SoundEffects - Surround At The Show 1 5.1 - 2/Crowd Cheering Interior Short Swell 2, The Forum Stadium, Applause _STEREO.wav | 6.3s | 96000,2 | pk   -9.9 rms  -26.2 cen  1308 bands  0  3 81 16  0 flat 0.035
+   events 1
+      0.01-   6.24 ( 6.23s) pk   -9.9 rms  -26.1 cen  1309 bands  0  3 81 16  0 flat 0.035
+
+## 2019/2496SoundEffects - Surround at the Show 2 5.1 - Stereo/Crowd Cheering Exterior, Political Rally Large, Medium Surge 1 _5.1 LCRLsRsLf.wav | 9.5s | 96000,6 | pk   -0.6 rms  -17.1 cen   866 bands  0  0 98  2  0 flat 0.004
+   events 1
+      0.44-   8.76 ( 8.32s) pk   -0.6 rms  -16.5 cen   884 bands  0  1 97  2  0 flat 0.005
+
+## 2019/2496SoundEffects - Surround at the Show 2 5.1 - Stereo/Crowd Cheering Interior, Female Crowd, Short Swell 24, Staples Arena Los Angeles  _5.1 LCRLsRsLf.wav | 5.5s | 96000,6 | pk   -2.0 rms  -18.2 cen  1164 bands  0  0 92  7  0 flat 0.005
+   events 1
+      0.10-   4.29 ( 4.19s) pk   -2.0 rms  -17.0 cen  1163 bands  0  0 92  7  0 flat 0.006
+
+## 2020/Sonic Bat - Soccer Stadium Ambience/SBssa_Crowd Booing 002.wav | 25.2s | 96000,2 | pk   -2.5 rms  -25.5 cen   947 bands  1 13 83  2  0 flat 0.019
+   events 1
+      0.04-  25.21 (25.17s) pk   -2.5 rms  -25.5 cen   951 bands  1 14 83  2  0 flat 0.019
+
+## 2020/Sonic Bat - Soccer Stadium Ambience/SBssa_Crowd Chanting 019.wav | 67.0s | 96000,2 | pk   -8.6 rms  -26.7 cen   794 bands  0 22 76  2  0 flat 0.002
+   events 1
+        0 rms  -24.3 var  3.8 cen   794
+        5 rms  -24.3 var  3.4 cen   706
+       10 rms  -25.0 var  3.3 cen   760
+       15 rms  -25.1 var  3.4 cen   773
+       20 rms  -27.0 var  3.4 cen   791
+       25 rms  -26.2 var  2.6 cen   738
+       30 rms  -28.3 var  2.6 cen   757
+       35 rms  -27.0 var  3.6 cen   708
+       40 rms  -28.4 var  2.6 cen   794
+       45 rms  -28.5 var  2.6 cen   730
+       50 rms  -29.1 var  2.2 cen   718
+       55 rms  -30.8 var  2.7 cen   748
+       60 rms  -26.4 var  3.5 cen   848
+
+## 2020/Sonic Bat - Soccer Stadium Ambience/SBssa_Crowd Talking 010.wav | 128.0s | 96000,2 | pk  -14.4 rms  -42.5 cen   743 bands  1 28 69  2  0 flat 0.006
+   events 1
+        0 rms  -48.1 var  1.4 cen   743
+        5 rms  -46.7 var  2.0 cen   708
+       10 rms  -48.8 var  1.8 cen   695
+       15 rms  -47.8 var  2.1 cen   723
+       20 rms  -38.5 var  4.5 cen   859
+       25 rms  -35.2 var  2.0 cen  1141
+       30 rms  -41.3 var  2.0 cen   944
+       35 rms  -44.6 var  1.7 cen   775
+       40 rms  -46.0 var  2.0 cen   751
+       45 rms  -43.6 var  1.8 cen   990
+       50 rms  -42.6 var  3.1 cen   850
+       55 rms  -42.3 var  4.1 cen   805
+       60 rms  -39.2 var  1.4 cen  1192
+       65 rms  -45.1 var  2.3 cen   916
+       70 rms  -45.3 var  2.0 cen   847
+       75 rms  -42.9 var  1.8 cen  1531
+       80 rms  -45.1 var  3.1 cen   872
+       85 rms  -45.8 var  1.9 cen   854
+       90 rms  -43.8 var  2.5 cen  1390
+       95 rms  -47.9 var  2.0 cen   744
+      100 rms  -46.6 var  2.1 cen   923
+      105 rms  -47.5 var  2.3 cen   783
+      110 rms  -38.7 var  4.4 cen   910
+      115 rms  -42.3 var  1.9 cen   868
+      120 rms  -45.3 var  1.9 cen   711
+
+## 2020/Sonic Bat - Soccer Stadium Ambience/SBssa_Goal Miss 002.wav | 16.0s | 96000,2 | pk   -5.1 rms  -26.8 cen   808 bands  0 17 81  1  0 flat 0.003
+   events 1
+      0.01-  15.97 (15.96s) pk   -5.1 rms  -26.8 cen   808 bands  0 17 81  1  0 flat 0.003
+
+## 2015/Sound Ex Machina - Basketball Game Pro/Crowd Applause 4 - Light Applause, Cheer.wav | 11.5s | 96000,2 | pk   -5.5 rms  -27.3 cen  1799 bands  2  2 68 28  1 flat 0.084
+   events 1
+      0.29-  10.56 (10.27s) pk   -5.5 rms  -26.8 cen  1845 bands  2  2 65 30  1 flat 0.091
+
+## 2015/Sound Ex Machina - Basketball Game Pro/Lost Opportunities 3 - Lost Opportunity, Dribbles, Clap, Tense.wav | 19.0s | 96000,2 | pk   -6.5 rms  -25.4 cen  1859 bands 32 21 16 31  1 flat 0.075
+   events 1
+      0.86-  18.37 (17.51s) pk   -6.5 rms  -25.1 cen  1015 bands 31 37 17 15  1 flat 0.058
+
+## 2015/Sound Ex Machina - Basketball Game Pro/Referee Whistles - Game Ambience, Dribbles, Referee Whistle, Crowd, Applause (total).wav | 78.5s | 96000,2 | pk    0.2 rms  -23.0 cen   372 bands 70 18  8  4  0 flat 0.018
+   events 1
+        0 rms  -33.1 var 20.9 cen   372
+        5 rms  -25.2 var  4.3 cen  2274
+       10 rms  -24.1 var  4.2 cen  1563
+       15 rms  -22.1 var  4.8 cen  2127
+       20 rms  -22.4 var  4.0 cen   306
+       25 rms  -23.4 var  4.9 cen  3183
+       30 rms  -25.3 var  4.8 cen   337
+       35 rms  -21.6 var  2.8 cen  2065
+       40 rms  -22.2 var  3.1 cen  2437
+       45 rms  -22.5 var  3.0 cen   891
+       50 rms  -21.6 var  4.5 cen   879
+       55 rms  -25.3 var  4.5 cen   423
+       60 rms  -21.0 var  5.2 cen   666
+       65 rms  -22.7 var  3.7 cen  2910
+       70 rms  -20.2 var  6.2 cen  1851
+
+## 2015/Sound Ex Machina - Basketball Game Pro/Referee Whistles 11 - Referee Whistle, Crowd Ambience  2.wav | 7.8s | 96000,2 | pk   -4.2 rms  -23.8 cen  3234 bands  3  4 11 81  0 flat 0.019
+   events 1
+      0.00-   7.12 ( 7.12s) pk   -4.2 rms  -23.4 cen  3234 bands  3  4 11 81  0 flat 0.019
+
+## 2015/Sound Ex Machina - Basketball Game Pro/Score 4 - Score, Applause, Cheers, Yells, Whistlings.wav | 11.0s | 96000,2 | pk   -3.2 rms  -23.7 cen  1802 bands  7  2 58 32  0 flat 0.058
+   events 1
+      0.40-  10.22 ( 9.82s) pk   -3.2 rms  -23.2 cen  1930 bands  6  2 53 39  0 flat 0.054
+
+## 2018/Soundrangers - Audience Reactions/audience_cheers_13.wav | 4.8s | 96000,2 | pk   -1.7 rms  -17.2 cen  1033 bands  0  3 92  5  0 flat 0.016
+   events 1
+      0.12-   4.50 ( 4.38s) pk   -1.7 rms  -16.8 cen  1045 bands  0  3 91  6  0 flat 0.016
+
+## 2018/Soundrangers - Audience Reactions/nightclub_audience_applause_cheers_07.wav | 12.9s | 96000,2 | pk    0.3 rms  -14.9 cen  1132 bands  1  3 88  8  0 flat 0.026
+   events 1
+      0.00-  12.65 (12.65s) pk    0.3 rms  -14.8 cen  1132 bands  1  3 88  8  0 flat 0.026
+
+## 2018/GainWalkers - Spanish Crowd Ambiences/SPANISH CROWD_Beach_20-25 People_Playing Football.wav | 63.4s | 48000,2 | pk  -11.9 rms  -34.5 cen   475 bands 19 67 10  4  1 flat 0.035
+   events 1
+        0 rms  -35.2 var  6.2 cen   475
+        5 rms  -36.4 var  2.6 cen   457
+       10 rms  -35.0 var  2.3 cen   593
+       15 rms  -32.3 var  3.4 cen   334
+       20 rms  -34.7 var  3.4 cen   426
+       25 rms  -33.2 var  4.0 cen   329
+       30 rms  -34.1 var  3.9 cen   419
+       35 rms  -35.4 var  2.4 cen   445
+       40 rms  -32.7 var  3.8 cen   282
+       45 rms  -36.3 var  2.5 cen   494
+       50 rms  -34.6 var  3.4 cen   368
+       55 rms  -36.2 var  2.7 cen   515
+
+## 2016/Game Audio Factory - GAFSFX03 - Small Crowds Outdoors/GAF SFX03 - Audience Reactions - Small Crowd Men, Cheer Applause, Long, Decrescendo, Crescendo, EN - ORTF.wav | 25.2s | 96000,2 | pk   -6.2 rms  -24.4 cen   994 bands  0  5 93  2  0 flat 0.006
+   events 1
+      0.03-  23.90 (23.87s) pk   -6.2 rms  -24.1 cen   995 bands  0  5 93  2  0 flat 0.006
+
+## 2019/Airborne Sound - Power Accents/Whoosh,Sound Design,Blast,Energy,Crispy,Very Slow,Crackling Approach.wav | 4.7s | 96000,2 | pk   -6.0 rms  -30.0 cen   472 bands 57 26 11  5  1 flat 0.046
+   events 1
+      1.58-   3.30 ( 1.72s) pk   -6.0 rms  -25.6 cen   471 bands 60 26  8  5  1 flat 0.050
+
+## 2019/Airborne Sound - Power Accents/Whoosh,Sound Design,Blast,Tonal,Dissonant,Medium.wav | 6.3s | 96000,2 | pk   -4.0 rms  -21.5 cen   132 bands 82 15  1  1  0 flat 0.005
+   events 1
+      0.05-   5.39 ( 5.34s) pk   -4.0 rms  -20.8 cen   131 bands 83 15  1  1  0 flat 0.005
+
+## 2019/Airborne Sound - Power Accents/Whoosh,Sound Design,Whip By,Airy,Thick,Release to Choppy,Very Slow.wav | 8.9s | 96000,2 | pk   -6.2 rms  -28.1 cen  1479 bands  1 15 59 24  0 flat 0.051
+   events 1
+      2.86-   6.61 ( 3.75s) pk   -6.2 rms  -24.4 cen   141 bands 94  3  1  1  0 flat 0.014
+
+## 2018/Gamemaster Audio - Magic and Spell Sounds/electric_surge_blast_04.wav | 1.9s | 96000,2 | pk    3.2 rms  -11.0 cen  2108 bands 34 22 17 19  9 flat 0.243
+   events 1
+      0.00-   1.43 ( 1.43s) pk    3.2 rms   -9.7 cen  1941 bands 36 23 17 16  8 flat 0.218
+
+## 2017/SoundMorph - ENERGY/Energy - electric_fuse-08.wav | 5.9s | 96000,2 | pk    2.6 rms  -16.8 cen  3069 bands 18 25 29 13 14 flat 0.170
+   events 1
+      0.01-   3.26 ( 3.25s) pk    2.6 rms  -14.2 cen  1922 bands 26 27 28 12  7 flat 0.130
+
+## 2017/SoundMorph - ENERGY/Energy - handheld generators 6.wav | 4.4s | 96000,2 | pk   -0.4 rms  -30.5 cen  7778 bands  1  3  8 46 41 flat 0.186
+   events 1
+      0.04-   4.30 ( 4.26s) pk   -0.4 rms  -30.3 cen  7811 bands  1  3  8 46 42 flat 0.194
+
+## 2018/Gregor Quendel ? Designed Fire/Designed Fire - Swooshes - Burst, evolving 34.wav | 10.3s | 96000,2 | pk    1.1 rms  -13.8 cen   547 bands 84  8  2  4  2 flat 0.052
+   events 2
+      1.66-   9.32 ( 7.66s) pk    1.1 rms  -12.5 cen   385 bands 88  5  2  3  1 flat 0.037
+      9.69-   9.75 ( 0.06s) pk  -18.8 rms  -28.4 cen   217 bands 50 44  6  0  0 flat 0.001
+
+## 2019/2496SoundEffects - Whoosh Pack 1/Whoosh Electronic Short Beep.wav | 1.4s | 48000,2 | pk    1.6 rms  -26.2 cen 10055 bands  0  2 17 19 62 flat 0.428
+   events 1
+      0.16-   0.94 ( 0.78s) pk    1.6 rms  -23.5 cen  9078 bands  1  3 24 18 55 flat 0.394
+
+## 2018/Airborne Sound - Beeps and Buzzers/Beep,Buzz,Clean,Tight,Mid,x3.wav | 1.3s | 96000,2 | pk   -3.3 rms  -16.1 cen  5370 bands  0  0  3 90  7 flat 0.001
+   events 1
+      0.00-   0.53 ( 0.53s) pk   -3.3 rms  -12.3 cen  5372 bands  0  0  3 90  7 flat 0.001
+
+## 2018/Airborne Sound - Beeps and Buzzers/Beep,Clean,Pure,Simple,High,x4,Fast.wav | 0.7s | 96000,2 | pk   -2.9 rms  -16.1 cen  2847 bands  0  0 88  5  7 flat 0.000
+   events 1
+      0.00-   0.32 ( 0.32s) pk   -2.9 rms  -12.9 cen  2849 bands  0  0 88  5  7 flat 0.000
+
+## 2018/Airborne Sound - Beeps and Buzzers/Beep,Cyber,Buzz,Thin,Tight,Low.wav | 0.3s | 96000,2 | pk   -3.4 rms  -11.6 cen  5993 bands  0  0 13 81  6 flat 0.004
+   events 1
+      0.00-   0.26 ( 0.26s) pk   -3.4 rms  -11.6 cen  5993 bands  0  0 13 81  6 flat 0.004
+
+## 2018/Airborne Sound - Beeps and Buzzers/Beeps,Buzz,Coarse,Tight,Muted,Very High,x4,Loop - faint background beeps.wav | 3.5s | 96000,2 | pk   -0.8 rms  -15.4 cen  3808 bands  0  0  1 87 12 flat 0.006
+   events 4
+      0.00-   0.47 ( 0.47s) pk   -0.9 rms  -12.8 cen  3835 bands  0  0  0 87 12 flat 0.000
+      0.86-   1.35 ( 0.49s) pk   -0.8 rms  -12.8 cen  3835 bands  0  0  0 87 12 flat 0.000
+      1.75-   2.24 ( 0.49s) pk   -0.8 rms  -12.9 cen  3835 bands  0  0  0 87 12 flat 0.000
+      2.63-   3.13 ( 0.50s) pk   -0.8 rms  -12.9 cen  3835 bands  0  0  0 87 12 flat 0.000
+
+## 2016/3maze -  Buttons and Switches/button_on_off_064.wav | 0.4s | 96000,2 | pk    1.7 rms  -32.5 cen  6054 bands  1  3 15 52 28 flat 0.487
+   events 1
+      0.00-   0.11 ( 0.11s) pk    1.7 rms  -27.4 cen  6193 bands  1  3 15 51 30 flat 0.505
+
+## 2016/3maze -  Buttons and Switches/light_switch_019.wav | 0.2s | 96000,2 | pk    2.8 rms  -24.6 cen  4901 bands  0  2 26 52 20 flat 0.396
+   events 1
+      0.01-   0.06 ( 0.05s) pk    2.8 rms  -17.9 cen  4999 bands  0  1 25 53 21 flat 0.397
+
+## 2016/3maze -  Buttons and Switches/switch_on_042.wav | 0.7s | 96000,2 | pk    1.8 rms  -27.6 cen  5346 bands  7  3 28 37 26 flat 0.368
+   events 1
+      0.00-   0.39 ( 0.39s) pk    1.8 rms  -25.2 cen  6762 bands  1  1 21 43 35 flat 0.410
+
+## 2016/3maze -  Buttons and Switches/vintage_radio_button_006.wav | 0.3s | 96000,2 | pk    1.9 rms  -25.3 cen  8200 bands  2  7 10 28 53 flat 0.528
+   events 1
+      0.01-   0.15 ( 0.14s) pk    1.9 rms  -22.1 cen  8380 bands  1  6  9 29 54 flat 0.540
+
+## 2019/2496SoundEffects - Developer Toolkit Pack 1/App Button Beep Friendly.wav | 18.3s | 96000,2 | pk   -0.1 rms  -24.7 cen   909 bands  0  2 91  7  0 flat 0.000
+   events 12
+      0.10-   0.54 ( 0.44s) pk   -0.1 rms  -17.7 cen   917 bands  0  0 97  2  0 flat 0.000
+      1.42-   2.02 ( 0.60s) pk   -0.4 rms  -18.2 cen   840 bands  0  1 96  3  0 flat 0.000
+      3.03-   3.45 ( 0.42s) pk   -3.6 rms  -19.6 cen   978 bands  0  0 95  5  0 flat 0.000
+      4.71-   5.28 ( 0.57s) pk   -3.7 rms  -20.6 cen   551 bands  0 89  8  3  0 flat 0.000
+      6.38-   6.84 ( 0.46s) pk   -3.4 rms  -19.3 cen   474 bands  0 90 10  0  0 flat 0.000
+      7.96-   9.10 ( 1.14s) pk  -11.5 rms  -23.5 cen   987 bands  0  0 93  7  0 flat 0.001
+      9.78-  10.19 ( 0.41s) pk   -6.4 rms  -22.0 cen   662 bands  0  1 96  3  0 flat 0.000
+     10.57-  11.27 ( 0.70s) pk  -10.2 rms  -21.8 cen  1012 bands  0  0 98  2  0 flat 0.002
+     12.23-  13.01 ( 0.78s) pk   -6.4 rms  -23.2 cen  1057 bands  0  0 99  1  0 flat 0.001
+     13.80-  14.53 ( 0.73s) pk   -6.4 rms  -21.6 cen   880 bands  0 14 79  8  0 flat 0.002
+     15.41-  16.20 ( 0.79s) pk   -6.4 rms  -22.3 cen   577 bands  0 84 13  2  0 flat 0.001
+     16.96-  17.90 ( 0.94s) pk   -6.6 rms  -23.1 cen   688 bands  0  1 96  3  0 flat 0.001
+
+## 2019/2496SoundEffects - Developer Toolkit Pack 1/App Button Clicks Shing Sound Effect.wav | 9.6s | 96000,2 | pk    1.4 rms  -31.1 cen  3100 bands  1  0 15 82  2 flat 0.035
+   events 9
+      0.11-   0.61 ( 0.50s) pk   -5.7 rms  -26.7 cen  3099 bands  1  0 24 71  4 flat 0.053
+      0.97-   1.82 ( 0.85s) pk   -3.0 rms  -26.2 cen  2984 bands  1  0 13 84  2 flat 0.030
+      3.26-   3.32 ( 0.06s) pk   -3.3 rms  -23.8 cen  3470 bands  0  0  8 88  4 flat 0.035
+      3.79-   4.36 ( 0.57s) pk   -2.7 rms  -27.7 cen  2781 bands  6  2 15 76  1 flat 0.030
+      4.81-   5.48 ( 0.67s) pk    1.4 rms  -27.5 cen  3058 bands  0  0 10 88  1 flat 0.026
+      6.04-   6.13 ( 0.09s) pk   -1.5 rms  -20.4 cen  2732 bands  0  0 15 84  1 flat 0.019
+      7.08-   7.34 ( 0.26s) pk  -11.8 rms  -34.1 cen  3141 bands  7  7  3 80  3 flat 0.042
+      8.02-   8.19 ( 0.17s) pk   -3.9 rms  -26.5 cen  2812 bands  0  1 28 69  2 flat 0.035
+      9.06-   9.17 ( 0.11s) pk   -3.8 rms  -22.7 cen  2922 bands  0  1  9 88  1 flat 0.028
+
+## 2019/2496SoundEffects - Developer Toolkit Pack 1/App Button Radio Bloops.wav | 16.7s | 96000,2 | pk   -0.7 rms  -30.0 cen  1563 bands 18  9 13 60  0 flat 0.000
+   events 18
+      0.30-   0.44 ( 0.14s) pk   -1.3 rms  -21.1 cen  1260 bands 25  2 73  0  0 flat 0.000
+      0.99-   1.12 ( 0.13s) pk   -1.3 rms  -20.7 cen  1261 bands 20  4 76  0  0 flat 0.000
+      1.62-   1.90 ( 0.28s) pk   -3.0 rms  -22.5 cen  2177 bands  1  0  0 99  0 flat 0.000
+      2.50-   2.81 ( 0.31s) pk   -5.8 rms  -26.1 cen  2514 bands  2  1  1 97  0 flat 0.001
+      3.31-   3.61 ( 0.30s) pk   -2.8 rms  -25.4 cen  2619 bands  6  1  1 92  0 flat 0.001
+      4.19-   4.48 ( 0.29s) pk   -7.1 rms  -29.3 cen  2951 bands  3  1  0 96  0 flat 0.001
+      5.01-   5.27 ( 0.26s) pk   -5.0 rms  -27.7 cen  2795 bands  9  1  0 90  0 flat 0.001
+      5.96-   6.22 ( 0.26s) pk   -7.6 rms  -29.1 cen  2604 bands  8  2  1 89  0 flat 0.001
+      6.84-   7.16 ( 0.32s) pk  -12.3 rms  -29.0 cen  2604 bands  1  1  2 96  0 flat 0.001
+      8.03-   8.17 ( 0.14s) pk   -7.9 rms  -27.5 cen  2711 bands  7  1  0 92  0 flat 0.000
+      8.61-   9.48 ( 0.87s) pk  -15.4 rms  -33.0 cen  2576 bands  2  5 15 78  0 flat 0.002
+      9.93-  10.30 ( 0.37s) pk  -13.6 rms  -33.1 cen  2426 bands  8  3 17 73  0 flat 0.001
+     11.16-  11.53 ( 0.37s) pk  -14.9 rms  -29.9 cen  1232 bands  0  0 99  1  0 flat 0.000
+     12.18-  12.49 ( 0.31s) pk  -11.2 rms  -24.3 cen  1004 bands  0  0 97  3  0 flat 0.000
+
+## 2020/Sonic Bat - Sci-Fi Interface Construction Kit Vol. I/SBsfi1_Arcade Single 005.wav | 1.2s | 96000,1 | pk   -4.1 rms  -24.4 cen  4049 bands 13 25 14 31 18 flat 0.264
+   events 1
+      0.00-   1.02 ( 1.02s) pk   -4.1 rms  -23.6 cen  4322 bands 11 24 16 29 20 flat 0.266
+
+## 2020/Sonic Bat - Sci-Fi Interface Construction Kit Vol. I/SBsfi1_Select Click 014.wav | 0.7s | 96000,1 | pk   -0.2 rms  -25.6 cen 19753 bands  0  0  0  0 100 flat 0.105
+   events 1
+      0.09-   0.26 ( 0.17s) pk   -0.2 rms  -19.6 cen 19463 bands  0  0  0  1 99 flat 0.141
+
+## 2019/Sound Ex Machina - UI SOUNDS - FUTURISTIC/Notification_futuristic_beep_05.wav | 2.1s | 96000,2 | pk  -12.0 rms  -28.0 cen  4439 bands  0 12 40 32 17 flat 0.014
+   events 1
+      0.00-   0.63 ( 0.63s) pk  -12.0 rms  -22.8 cen  4108 bands  0 13 28 43 15 flat 0.009
+
+## 2019/Sound Ex Machina - UI SOUNDS - FUTURISTIC/Select_heavy_complex_hi-tech_tone_01.wav | 2.5s | 96000,2 | pk    0.9 rms  -20.6 cen  5260 bands  0 52  2 11 35 flat 0.052
+   events 1
+      0.13-   1.22 ( 1.09s) pk    0.9 rms  -17.0 cen  5458 bands  0 52  0 11 36 flat 0.048
+
+## 2019/BlueZone - Sci-Fi Interface Sound Effects/Bluezone_BC0241_interface_beep_029.wav | 1.5s | 96000,2 | pk    2.8 rms  -15.8 cen 10728 bands  0  0  1 22 76 flat 0.123
+   events 1
+      0.00-   1.41 ( 1.41s) pk    2.8 rms  -15.6 cen 10717 bands  0  0  1 23 75 flat 0.129
+
+## 2019/BlueZone - Sci-Fi Interface Sound Effects/Bluezone_BC0241_interface_beep_053.wav | 1.6s | 96000,2 | pk    2.6 rms  -15.1 cen  4100 bands  1  2 23 64  9 flat 0.145
+   events 1
+      0.03-   1.43 ( 1.40s) pk    2.6 rms  -14.5 cen  3989 bands  1  2 22 67  8 flat 0.131
+
+## 2018/The Chris Alan - Musical Oddities - Bells, Whistles, Horns, Percussion and More/WHISTLE SAMABA SINGLE LONG NOTES VARIOUS STRENGTHS LENGTHS 02.wav | 13.7s | 44100,1 | pk   -0.0 rms  -11.6 cen  2747 bands  0  0  0 100  0 flat 0.001
+   events 5
+      0.15-   1.69 ( 1.54s) pk   -2.8 rms  -10.4 cen  2705 bands  0  0  0 100  0 flat 0.001
+      2.81-   4.15 ( 1.34s) pk   -0.0 rms   -7.7 cen  2774 bands  0  0  0 100  0 flat 0.001
+      5.45-   6.94 ( 1.49s) pk   -0.6 rms   -9.9 cen  2735 bands  0  0  0 100  0 flat 0.001
+      8.13-   9.61 ( 1.48s) pk   -0.9 rms   -9.7 cen  2736 bands  0  0  0 100  0 flat 0.001
+     11.25-  13.32 ( 2.07s) pk   -1.0 rms   -8.9 cen  2753 bands  0  0  0 100  0 flat 0.001
+
+## 2019/InspectorJ - 44.1 General Library/Whistle_Finger_Moderate_02.wav | 1.8s | 44100,2 | pk   -0.4 rms  -16.3 cen  1700 bands  0  0 98  2  0 flat 0.002
+   events 1
+      0.08-   0.87 ( 0.79s) pk   -0.4 rms  -12.6 cen  1725 bands  0  0 98  2  0 flat 0.003

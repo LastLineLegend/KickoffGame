@@ -1,0 +1,57 @@
+{
+ "src": "sketchfab/b0b5ae9b33b34048a255c46828ade07f/scene.gltf",
+ "forward": "-Y",
+ "wheels": {
+  "tyres": "^Wheel",
+  "parts": "^Wheel"
+ },
+ "length": 4.2,
+ "max_width": 2.3,
+ "paint_from_texture": [
+  {
+   "material": "Body_gameasset_Mat_1",
+   "colors": [
+    [
+     0,
+     70,
+     110
+    ]
+   ],
+   "hue": [
+    192,
+    212
+   ],
+   "min_sat": 0.6,
+   "min_val": 0.1,
+   "set": {
+    "Metallic": 0.5,
+    "Roughness": 0.35
+   }
+  }
+ ],
+ "material_set": {
+  "Body_gameasset_Mat_1": {
+   "Metallic": 0.5,
+   "rename": "body_atlas"
+  },
+  "GL_basic_Glass_material": {
+   "rename": "glass"
+  },
+  "Wheel_FL_gameasset_Mat_1": {
+   "Metallic": 0.2,
+   "rename": "wheel_fl_mat"
+  },
+  "Wheel_FR_gameasset_Mat_1": {
+   "Metallic": 0.2,
+   "rename": "wheel_fr_mat"
+  },
+  "Wheel_RL_gameasset_Mat_1": {
+   "Metallic": 0.2,
+   "rename": "wheel_rl_mat"
+  },
+  "Wheel_RR_gameasset_Mat_1": {
+   "Metallic": 0.2,
+   "rename": "wheel_rr_mat"
+  }
+ }
+}

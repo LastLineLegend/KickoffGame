@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#1d1d1f;color:#fff;font:14px Arial}#g{display:grid;grid-template-columns:repeat(3,640px)}.c{position:relative}.c span{position:absolute;left:8px;top:6px}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script></head><body><div id="g"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const slugs = new URLSearchParams(location.search).get('cars').split(',');
+const dir = new URLSearchParams(location.search).get('dir') || 'final';
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(800, 520); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true;
+const pm = new THREE.PMREMGenerator(renderer); const env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+const report = {}; window.__shots = [];
+function shot(scene, cam, label) {
+  renderer.render(scene, cam);
+  window.__shots.push({ label, data: renderer.domElement.toDataURL('image/png') });
+  const d = document.createElement('div'); d.className = 'c'; const i = new Image(); i.src = renderer.domElement.toDataURL('image/png'); d.appendChild(i);
+  const s = document.createElement('span'); s.textContent = label; d.appendChild(s); document.getElementById('g').appendChild(d);
+}
+for (const slug of slugs) {
+  const gltf = await loader.loadAsync(`/${dir}/${slug}.glb`);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x9aa3ad); scene.environment = env;
+  const sun = new THREE.DirectionalLight(0xffffff, 2.5); sun.position.set(4, 8, -3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); scene.add(sun);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x6f757c, roughness: 0.9 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const car = gltf.scene; scene.add(car);
+  let tris = 0; const paints = new Set(); const names = [];
+  car.traverse(o => { if (o.isMesh) { o.castShadow = true; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; for (const m of [].concat(o.material)) if (m.name === 'paint' || m.name.startsWith('paint.')) paints.add(m); } });
+  for (const n of ['body', 'wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr']) { const o = car.getObjectByName(n); names.push(n + ':' + (o ? `${o.type} pos=${o.position.toArray().map(v => +v.toFixed(3))} scale=${o.scale.x}` : 'MISSING')); }
+  const box = new THREE.Box3().setFromObject(car);
+  report[slug] = { tris, paints: [...paints].map(m => m.name), nodes: names, box: [box.min.toArray().map(v => +v.toFixed(3)), box.max.toArray().map(v => +v.toFixed(3))] };
+  const cam = new THREE.PerspectiveCamera(32, 800 / 520, 0.1, 100);
+  // chase camera: behind (-Z) and above, looking forward
+  cam.position.set(1.6, 2.9, -7.2); cam.lookAt(0, 0.7, 0.4); shot(scene, cam, slug + ' / chase, as delivered');
+  for (const m of paints) m.color.set(0xff6a00);
+  for (const n of ['wheel_fl', 'wheel_fr']) { const o = car.getObjectByName(n); if (o) { o.rotation.order = 'YXZ'; o.rotation.y = 0.45; o.rotation.x = 0.7; } }
+  cam.position.set(4.6, 2.2, 6.0); cam.lookAt(0, 0.7, 0); shot(scene, cam, slug + ' / front, paint set to orange, front wheels steered');
+  for (const m of paints) m.color.set(0x0a5cff);
+  cam.position.set(-7.6, 1.2, 0.0); cam.lookAt(0, 0.75, 0); shot(scene, cam, slug + ' / side, paint set to blue');
+}
+window.__report = report; document.title = 'done';
+</script></body></html>

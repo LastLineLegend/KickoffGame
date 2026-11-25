@@ -1,0 +1,46 @@
+{
+ "src": "sketchfab/bd149c9a899d46bfa97326934dfa769c/scene.gltf",
+ "forward": "-Y",
+ "split": "wheel",
+ "wheels": {
+  "tyres": "wheel_tire",
+  "parts": "wheel"
+ },
+ "paint": "^Body$",
+ "paint_set": {
+  "Metallic": 0.0,
+  "Roughness": 0.25
+ },
+ "material_set": {
+  "light": {
+   "Emission Color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "Emission Strength": 1.0
+  },
+  "Material.002": {
+   "Emission Color": [
+    1,
+    0.03,
+    0.01,
+    1
+   ],
+   "Emission Strength": 0.6,
+   "rename": "tail_light"
+  },
+  "Exeost": {
+   "rename": "exhaust"
+  },
+  "tampers": {
+   "rename": "spoiler"
+  },
+  "Material.004": {
+   "rename": "trim_black"
+  }
+ },
+ "length": 4.2,
+ "max_width": 2.3
+}

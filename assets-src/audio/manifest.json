@@ -1,0 +1,4635 @@
+{
+ "game": "car-ball",
+ "made": "2026-11-22",
+ "how": "Every sound was picked and cut by measuring (levels, envelopes, spectra, pitch), not by ear: nobody has listened to these yet. Processing was local only (ffmpeg, numpy).",
+ "format": {
+  "final": "Opus in an Ogg container (.opus), 48 kHz; 96 kbit/s for sounds, 128 kbit/s for music",
+  "wav": "24-bit PCM, 48 kHz, the same cut before encoding",
+  "levels": "Sounds: peak-normalised to -3 dBFS in the WAV (the Opus decode can land up to about 1 dB either side; both are listed). Music: -16 LUFS integrated, by plain gain.",
+  "measured": "peak_dbfs, rms_dbfs, lufs_i and true_peak_dbtp are measured on the decoded final .opus. Integrated loudness needs 400 ms blocks, so clips under 3 s were measured repeated back to back (lufs_method says so).",
+  "loops": "Loops are cut so the end runs into the start; seam_wav and seam_opus hold the measured join (file played twice). Play them with a Web Audio buffer source with loop = true: an <audio> element leaves a gap."
+ },
+ "rebuild": "From audio/tools: python -I build.py (cuts and encodes every sound from spec.py), python -I music.py, then python -I manifest.py. The Sonniss files come back with: node sonniss/fetch-carball.mjs",
+ "licence_notes": [
+  "Sonniss GDC bundle sounds: royalty-free in the game, no credit needed, but never passed on as sound files and never sent to an AI tool. A game that uses them cannot call its art CC0 or CC BY: set art_license to LicenseRef-Proprietary, or say in CREDITS.md that the Sonniss-derived sounds are outside the open licence. Do not put audio/wav or audio/final in a public repo as loose files.",
+  "Freesound sounds here are all CC0 1.0 (checked on each sound's own page on 2026-11-22).",
+  "Music is all CC0 1.0 from OpenGameArt (checked on each track's own page on 2026-11-22; a copy of each page is in music/licence-proof). Credit is not required; the authors would like it."
+ ],
+ "counts": {
+  "sounds": 98,
+  "by_category": {
+   "engine": 10,
+   "tyre": 5,
+   "boost": 4,
+   "jump": 13,
+   "ball": 21,
+   "car": 9,
+   "goal": 12,
+   "crowd": 8,
+   "pad": 4,
+   "ui": 12
+  },
+  "loops": 15,
+  "music": 5,
+  "not_field_recordings": [
+   "pad_small_2",
+   "pad_big_1",
+   "pad_big_2",
+   "countdown_beep",
+   "countdown_go",
+   "ui_hover",
+   "ui_select",
+   "ui_back",
+   "buzzer_electronic"
+  ]
+ },
+ "sounds": [
+  {
+   "name": "engine_idle",
+   "file": "final/engine_idle.opus",
+   "wav": "wav/engine_idle.wav",
+   "category": "engine",
+   "purpose": "Engine at idle. Engine-bay microphone, in neutral. Set A (idle/low/mid/high): crossfade by speed and pitch-shift between neighbours.",
+   "loop": true,
+   "duration_s": 3.403,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.8,
+   "true_peak_dbtp": -2.8,
+   "rms_dbfs": -15.54,
+   "lufs_i": -15.9,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 44451,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.055124,
+    "p999_inner_step": 0.233906,
+    "max_inner_step": 0.393415,
+    "seam_step_percentile": 81.024297,
+    "seam_d2": 0.05216,
+    "p999_inner_d2": 0.305954,
+    "max_inner_d2": 0.479107,
+    "rms_50ms_before_db": -16.716184,
+    "rms_50ms_after_db": -14.855681,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.048368,
+    "p999_inner_step": 0.234132,
+    "max_inner_step": 0.393624,
+    "seam_step_percentile": 75.652429,
+    "seam_d2": 0.050231,
+    "p999_inner_d2": 0.303584,
+    "max_inner_d2": 0.491758,
+    "rms_50ms_before_db": -16.68607,
+    "rms_50ms_after_db": -14.826246,
+    "ok": true
+   },
+   "loop_join_match": 0.492,
+   "ref_hz": 19.1,
+   "ref_hz_strength": 0.56,
+   "ref_hz_first_second": 19.1,
+   "ref_hz_last_second": 19.0,
+   "ref_hz_note": "strongest repeat rate found by autocorrelation between 15 and 400 Hz (for engines this is the engine cycle or a low multiple of it); use the ratios between loops of one set to map RPM to playback rate",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Pole Position - Alfa Romeo 4C 2016",
+     "file": "Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Pole%20Position%20-%20Alfa%20Romeo%204C%202016/Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+     "local": "sonniss/2017/Pole Position - Alfa Romeo 4C 2016/Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+     "region_s": [
+      25.1,
+      29.5
+     ]
+    }
+   ],
+   "engine_set": "A (engine bay, neutral)",
+   "pitch_ratio_note": "Idle. Its RPM relative to engine_low could not be measured reliably (the two methods disagree); crossfade it out as the car moves off rather than pitching it up far."
+  },
+  {
+   "name": "engine_low",
+   "file": "final/engine_low.opus",
+   "wav": "wav/engine_low.wav",
+   "category": "engine",
+   "purpose": "Engine held at a low steady RPM, in neutral. Set A.",
+   "loop": true,
+   "duration_s": 3.995,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.78,
+   "true_peak_dbtp": -2.8,
+   "rms_dbfs": -16.52,
+   "lufs_i": -15.2,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 44569,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.024184,
+    "p999_inner_step": 0.182863,
+    "max_inner_step": 0.297812,
+    "seam_step_percentile": 35.897677,
+    "seam_d2": 0.017542,
+    "p999_inner_d2": 0.177778,
+    "max_inner_d2": 0.288653,
+    "rms_50ms_before_db": -16.675439,
+    "rms_50ms_after_db": -16.429042,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.023042,
+    "p999_inner_step": 0.181471,
+    "max_inner_step": 0.287412,
+    "seam_step_percentile": 34.220971,
+    "seam_d2": 0.06052,
+    "p999_inner_d2": 0.174643,
+    "max_inner_d2": 0.26985,
+    "rms_50ms_before_db": -16.648011,
+    "rms_50ms_after_db": -16.357911,
+    "ok": true
+   },
+   "loop_join_match": 0.191,
+   "ref_hz": 20.5,
+   "ref_hz_strength": 0.4,
+   "ref_hz_first_second": 20.5,
+   "ref_hz_last_second": 20.2,
+   "ref_hz_note": "strongest repeat rate found by autocorrelation between 15 and 400 Hz (for engines this is the engine cycle or a low multiple of it); use the ratios between loops of one set to map RPM to playback rate",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Pole Position - Alfa Romeo 4C 2016",
+     "file": "Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Pole%20Position%20-%20Alfa%20Romeo%204C%202016/Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+     "local": "sonniss/2017/Pole Position - Alfa Romeo 4C 2016/Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+     "region_s": [
+      100.3,
+      107.3
+     ]
+    }
+   ],
+   "engine_set": "A (engine bay, neutral)",
+   "pitch_ratio_in_set": 1.0,
+   "pitch_ratio_note": "RPM of this loop relative to the lowest loop of its set (measured two ways; see pitch_ratio_step). To play a target RPM ratio r from this loop, set playbackRate = r / pitch_ratio_in_set. Absolute RPM is not known."
+  },
+  {
+   "name": "engine_mid",
+   "file": "final/engine_mid.opus",
+   "wav": "wav/engine_mid.wav",
+   "category": "engine",
+   "purpose": "Engine held at a middle steady RPM, in neutral. Set A.",
+   "loop": true,
+   "duration_s": 4.055,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.83,
+   "true_peak_dbtp": -2.8,
+   "rms_dbfs": -17.91,
+   "lufs_i": -16.5,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 46353,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.12764,
+    "p999_inner_step": 0.159137,
+    "max_inner_step": 0.230732,
+    "seam_step_percentile": 99.245269,
+    "seam_d2": 0.106784,
+    "p999_inner_d2": 0.166518,
+    "max_inner_d2": 0.230317,
+    "rms_50ms_before_db": -18.935207,
+    "rms_50ms_after_db": -17.851116,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.133674,
+    "p999_inner_step": 0.158462,
+    "max_inner_step": 0.229311,
+    "seam_step_percentile": 99.507293,
+    "seam_d2": 0.118517,
+    "p999_inner_d2": 0.162017,
+    "max_inner_d2": 0.236007,
+    "rms_50ms_before_db": -18.944748,
+    "rms_50ms_after_db": -17.851957,
+    "ok": true
+   },
+   "loop_join_match": 0.139,
+   "ref_hz": 34.2,
+   "ref_hz_strength": 0.45,
+   "ref_hz_first_second": 34.2,
+   "ref_hz_last_second": 34.8,
+   "ref_hz_note": "strongest repeat rate found by autocorrelation between 15 and 400 Hz (for engines this is the engine cycle or a low multiple of it); use the ratios between loops of one set to map RPM to playback rate",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Pole Position - Alfa Romeo 4C 2016",
+     "file": "Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Pole%20Position%20-%20Alfa%20Romeo%204C%202016/Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+     "local": "sonniss/2017/Pole Position - Alfa Romeo 4C 2016/Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+     "region_s": [
+      142.0,
+      150.3
+     ]
+    }
+   ],
+   "engine_set": "A (engine bay, neutral)",
+   "pitch_ratio_in_set": 1.689,
+   "pitch_ratio_step": {
+    "from_loop": "engine_low",
+    "by_spectrum_slide": 1.71,
+    "by_ref_hz": 1.668,
+    "two_methods_agree": true
+   },
+   "pitch_ratio_note": "RPM of this loop relative to the lowest loop of its set (measured two ways; see pitch_ratio_step). To play a target RPM ratio r from this loop, set playbackRate = r / pitch_ratio_in_set. Absolute RPM is not known."
+  },
+  {
+   "name": "engine_high",
+   "file": "final/engine_high.opus",
+   "wav": "wav/engine_high.wav",
+   "category": "engine",
+   "purpose": "Engine held at the highest steady RPM in the take, in neutral. Set A.",
+   "loop": true,
+   "duration_s": 4.047,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.27,
+   "true_peak_dbtp": -3.2,
+   "rms_dbfs": -16.01,
+   "lufs_i": -14.7,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 46006,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.042047,
+    "p999_inner_step": 0.175847,
+    "max_inner_step": 0.254421,
+    "seam_step_percentile": 57.052691,
+    "seam_d2": 0.034799,
+    "p999_inner_d2": 0.159007,
+    "max_inner_d2": 0.220171,
+    "rms_50ms_before_db": -16.110988,
+    "rms_50ms_after_db": -16.092266,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.044826,
+    "p999_inner_step": 0.175116,
+    "max_inner_step": 0.25349,
+    "seam_step_percentile": 60.049422,
+    "seam_d2": 0.023442,
+    "p999_inner_d2": 0.157886,
+    "max_inner_d2": 0.213591,
+    "rms_50ms_before_db": -16.090141,
+    "rms_50ms_after_db": -16.059737,
+    "ok": true
+   },
+   "loop_join_match": 0.693,
+   "ref_hz": 54.1,
+   "ref_hz_strength": 0.74,
+   "ref_hz_first_second": 54.1,
+   "ref_hz_last_second": 54.1,
+   "ref_hz_note": "strongest repeat rate found by autocorrelation between 15 and 400 Hz (for engines this is the engine cycle or a low multiple of it); use the ratios between loops of one set to map RPM to playback rate",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Pole Position - Alfa Romeo 4C 2016",
+     "file": "Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Pole%20Position%20-%20Alfa%20Romeo%204C%202016/Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+     "local": "sonniss/2017/Pole Position - Alfa Romeo 4C 2016/Alfa_Romeo_159_SW_t1_onboard_startup_idle_blip_steadies_shutdown_Engine_1.wav",
+     "region_s": [
+      180.0,
+      188.8
+     ]
+    }
+   ],
+   "engine_set": "A (engine bay, neutral)",
+   "pitch_ratio_in_set": 2.657,
+   "pitch_ratio_step": {
+    "from_loop": "engine_mid",
+    "by_spectrum_slide": 1.565,
+    "by_ref_hz": 1.582,
+    "two_methods_agree": true
+   },
+   "pitch_ratio_note": "RPM of this loop relative to the lowest loop of its set (measured two ways; see pitch_ratio_step). To play a target RPM ratio r from this loop, set playbackRate = r / pitch_ratio_in_set. Absolute RPM is not known."
+  },
+  {
+   "name": "engine_load_low",
+   "file": "final/engine_load_low.opus",
+   "wav": "wav/engine_load_low.wav",
+   "category": "engine",
+   "purpose": "Same car driving at a steady low RPM under load, intake microphone. Set B (load): fuller than set A, layer or swap in while accelerating.",
+   "loop": true,
+   "duration_s": 4.03,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.21,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -15.86,
+   "lufs_i": -14.5,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 44868,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.045793,
+    "p999_inner_step": 0.255485,
+    "max_inner_step": 0.352249,
+    "seam_step_percentile": 46.25581,
+    "seam_d2": 0.145882,
+    "p999_inner_d2": 0.267118,
+    "max_inner_d2": 0.349095,
+    "rms_50ms_before_db": -16.054479,
+    "rms_50ms_after_db": -15.884732,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.042724,
+    "p999_inner_step": 0.253319,
+    "max_inner_step": 0.354239,
+    "seam_step_percentile": 43.404693,
+    "seam_d2": 0.083652,
+    "p999_inner_d2": 0.264907,
+    "max_inner_d2": 0.357402,
+    "rms_50ms_before_db": -16.064931,
+    "rms_50ms_after_db": -15.883512,
+    "ok": true
+   },
+   "loop_join_match": 0.123,
+   "ref_hz": 31.0,
+   "ref_hz_strength": 0.61,
+   "ref_hz_first_second": 31.0,
+   "ref_hz_last_second": 30.5,
+   "ref_hz_note": "strongest repeat rate found by autocorrelation between 15 and 400 Hz (for engines this is the engine cycle or a low multiple of it); use the ratios between loops of one set to map RPM to playback rate",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Pole Position Production - Alfa Romeo 159 Sportwagon 2010",
+     "file": "Alfa_Romeo_159_SW_t2_onboard_driving_steady_rpms_Engine_Intake.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Pole%20Position%20Production%20-%20Alfa%20Romeo%20159%20Sportwagon%202010/Alfa_Romeo_159_SW_t2_onboard_driving_steady_rpms_Engine_Intake.wav",
+     "local": "sonniss/2016/Pole Position Production - Alfa Romeo 159 Sportwagon 2010/Alfa_Romeo_159_SW_t2_onboard_driving_steady_rpms_Engine_Intake.wav",
+     "region_s": [
+      306.0,
+      316.0
+     ]
+    }
+   ],
+   "engine_set": "B (intake, under load)",
+   "pitch_ratio_in_set": 1.0,
+   "pitch_ratio_note": "RPM of this loop relative to the lowest loop of its set (measured two ways; see pitch_ratio_step). To play a target RPM ratio r from this loop, set playbackRate = r / pitch_ratio_in_set. Absolute RPM is not known."
+  },
+  {
+   "name": "engine_load_mid",
+   "file": "final/engine_load_mid.opus",
+   "wav": "wav/engine_load_mid.wav",
+   "category": "engine",
+   "purpose": "Driving at a steady middle RPM under load, intake microphone. Set B.",
+   "loop": true,
+   "duration_s": 3.996,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.02,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -16.01,
+   "lufs_i": -15.0,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 44699,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.002529,
+    "p999_inner_step": 0.219321,
+    "max_inner_step": 0.345918,
+    "seam_step_percentile": 3.134433,
+    "seam_d2": 0.023909,
+    "p999_inner_d2": 0.228102,
+    "max_inner_d2": 0.338445,
+    "rms_50ms_before_db": -16.092468,
+    "rms_50ms_after_db": -15.522691,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.008035,
+    "p999_inner_step": 0.216934,
+    "max_inner_step": 0.339979,
+    "seam_step_percentile": 10.035713,
+    "seam_d2": 0.052957,
+    "p999_inner_d2": 0.227355,
+    "max_inner_d2": 0.35433,
+    "rms_50ms_before_db": -16.16961,
+    "rms_50ms_after_db": -15.426812,
+    "ok": true
+   },
+   "loop_join_match": 0.125,
+   "ref_hz": 36.7,
+   "ref_hz_strength": 0.48,
+   "ref_hz_first_second": 36.7,
+   "ref_hz_last_second": 38.5,
+   "ref_hz_note": "strongest repeat rate found by autocorrelation between 15 and 400 Hz (for engines this is the engine cycle or a low multiple of it); use the ratios between loops of one set to map RPM to playback rate",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Pole Position Production - Alfa Romeo 159 Sportwagon 2010",
+     "file": "Alfa_Romeo_159_SW_t2_onboard_driving_steady_rpms_Engine_Intake.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Pole%20Position%20Production%20-%20Alfa%20Romeo%20159%20Sportwagon%202010/Alfa_Romeo_159_SW_t2_onboard_driving_steady_rpms_Engine_Intake.wav",
+     "local": "sonniss/2016/Pole Position Production - Alfa Romeo 159 Sportwagon 2010/Alfa_Romeo_159_SW_t2_onboard_driving_steady_rpms_Engine_Intake.wav",
+     "region_s": [
+      523.0,
+      533.0
+     ]
+    }
+   ],
+   "engine_set": "B (intake, under load)",
+   "pitch_ratio_in_set": 1.204,
+   "pitch_ratio_step": {
+    "from_loop": "engine_load_low",
+    "by_spectrum_slide": 1.225,
+    "by_ref_hz": 1.184,
+    "two_methods_agree": true
+   },
+   "pitch_ratio_note": "RPM of this loop relative to the lowest loop of its set (measured two ways; see pitch_ratio_step). To play a target RPM ratio r from this loop, set playbackRate = r / pitch_ratio_in_set. Absolute RPM is not known."
+  },
+  {
+   "name": "engine_load_high",
+   "file": "final/engine_load_high.opus",
+   "wav": "wav/engine_load_high.wav",
+   "category": "engine",
+   "purpose": "Driving at a steady high RPM under load, intake microphone. Set B.",
+   "loop": true,
+   "duration_s": 3.561,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.74,
+   "true_peak_dbtp": -2.7,
+   "rms_dbfs": -16.24,
+   "lufs_i": -15.0,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 39634,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.018033,
+    "p999_inner_step": 0.240896,
+    "max_inner_step": 0.35905,
+    "seam_step_percentile": 22.458686,
+    "seam_d2": 0.143129,
+    "p999_inner_d2": 0.240876,
+    "max_inner_d2": 0.38034,
+    "rms_50ms_before_db": -16.801709,
+    "rms_50ms_after_db": -14.56191,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.01747,
+    "p999_inner_step": 0.242319,
+    "max_inner_step": 0.358043,
+    "seam_step_percentile": 21.800579,
+    "seam_d2": 0.151205,
+    "p999_inner_d2": 0.23929,
+    "max_inner_d2": 0.35807,
+    "rms_50ms_before_db": -16.785277,
+    "rms_50ms_after_db": -14.579007,
+    "ok": true
+   },
+   "loop_join_match": 0.074,
+   "ref_hz": 51.3,
+   "ref_hz_strength": 0.55,
+   "ref_hz_first_second": 51.3,
+   "ref_hz_last_second": 52.6,
+   "ref_hz_note": "strongest repeat rate found by autocorrelation between 15 and 400 Hz (for engines this is the engine cycle or a low multiple of it); use the ratios between loops of one set to map RPM to playback rate",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Pole Position Production - Alfa Romeo 159 Sportwagon 2010",
+     "file": "Alfa_Romeo_159_SW_t2_onboard_driving_steady_rpms_Engine_Intake.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Pole%20Position%20Production%20-%20Alfa%20Romeo%20159%20Sportwagon%202010/Alfa_Romeo_159_SW_t2_onboard_driving_steady_rpms_Engine_Intake.wav",
+     "local": "sonniss/2016/Pole Position Production - Alfa Romeo 159 Sportwagon 2010/Alfa_Romeo_159_SW_t2_onboard_driving_steady_rpms_Engine_Intake.wav",
+     "region_s": [
+      642.0,
+      646.5
+     ]
+    }
+   ],
+   "engine_set": "B (intake, under load)",
+   "pitch_ratio_in_set": 1.673,
+   "pitch_ratio_step": {
+    "from_loop": "engine_load_mid",
+    "by_spectrum_slide": 1.38,
+    "by_ref_hz": 1.398,
+    "two_methods_agree": true
+   },
+   "pitch_ratio_note": "RPM of this loop relative to the lowest loop of its set (measured two ways; see pitch_ratio_step). To play a target RPM ratio r from this loop, set playbackRate = r / pitch_ratio_in_set. Absolute RPM is not known."
+  },
+  {
+   "name": "engine_exhaust_low",
+   "file": "final/engine_exhaust_low.opus",
+   "wav": "wav/engine_exhaust_low.wav",
+   "category": "engine",
+   "purpose": "Flat-six exhaust at a steady low RPM while driving, exhaust microphones. Set C (exhaust): deep, layer under set A or B.",
+   "loop": true,
+   "duration_s": 3.933,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.96,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -11.13,
+   "lufs_i": -12.7,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 43632,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.00574,
+    "p999_inner_step": 0.019233,
+    "max_inner_step": 0.026254,
+    "seam_step_percentile": 65.465968,
+    "seam_d2": 0.003746,
+    "p999_inner_d2": 0.010959,
+    "max_inner_d2": 0.017224,
+    "rms_50ms_before_db": -11.238771,
+    "rms_50ms_after_db": -11.144786,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.000808,
+    "p999_inner_step": 0.019188,
+    "max_inner_step": 0.025063,
+    "seam_step_percentile": 10.335895,
+    "seam_d2": 0.024319,
+    "p999_inner_d2": 0.010869,
+    "max_inner_d2": 0.026784,
+    "rms_50ms_before_db": -11.261184,
+    "rms_50ms_after_db": -11.226412,
+    "ok": true
+   },
+   "loop_join_match": 0.754,
+   "ref_hz": 20.7,
+   "ref_hz_strength": 0.93,
+   "ref_hz_first_second": 20.7,
+   "ref_hz_last_second": 20.3,
+   "ref_hz_note": "strongest repeat rate found by autocorrelation between 15 and 400 Hz (for engines this is the engine cycle or a low multiple of it); use the ratios between loops of one set to map RPM to playback rate",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Pole Position Production - Porsche 911 SC 1981",
+     "file": "Porsche_911_SC_-81_t5_onboard_driving_constant_rpms_exhausts.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Pole%20Position%20Production%20-%20Porsche%20911%20SC%201981/Porsche_911_SC_-81_t5_onboard_driving_constant_rpms_exhausts.wav",
+     "local": "sonniss/2016/Pole Position Production - Porsche 911 SC 1981/Porsche_911_SC_-81_t5_onboard_driving_constant_rpms_exhausts.wav",
+     "region_s": [
+      69.0,
+      80.0
+     ]
+    }
+   ],
+   "engine_set": "C (exhaust, under load)",
+   "pitch_ratio_in_set": 1.0,
+   "pitch_ratio_note": "RPM of this loop relative to the lowest loop of its set (measured two ways; see pitch_ratio_step). To play a target RPM ratio r from this loop, set playbackRate = r / pitch_ratio_in_set. Absolute RPM is not known."
+  },
+  {
+   "name": "engine_exhaust_mid",
+   "file": "final/engine_exhaust_mid.opus",
+   "wav": "wav/engine_exhaust_mid.wav",
+   "category": "engine",
+   "purpose": "Flat-six exhaust at a steady middle RPM while driving. Set C.",
+   "loop": true,
+   "duration_s": 3.987,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.24,
+   "true_peak_dbtp": -3.2,
+   "rms_dbfs": -10.72,
+   "lufs_i": -12.5,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 44579,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.011217,
+    "p999_inner_step": 0.030019,
+    "max_inner_step": 0.047672,
+    "seam_step_percentile": 78.380214,
+    "seam_d2": 0.006705,
+    "p999_inner_d2": 0.022102,
+    "max_inner_d2": 0.035817,
+    "rms_50ms_before_db": -11.136887,
+    "rms_50ms_after_db": -10.786131,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.002578,
+    "p999_inner_step": 0.030158,
+    "max_inner_step": 0.04637,
+    "seam_step_percentile": 22.092689,
+    "seam_d2": 0.021197,
+    "p999_inner_d2": 0.022125,
+    "max_inner_d2": 0.033803,
+    "rms_50ms_before_db": -11.112381,
+    "rms_50ms_after_db": -10.884657,
+    "ok": true
+   },
+   "loop_join_match": 0.951,
+   "ref_hz": 27.2,
+   "ref_hz_strength": 0.94,
+   "ref_hz_first_second": 27.2,
+   "ref_hz_last_second": 27.6,
+   "ref_hz_note": "strongest repeat rate found by autocorrelation between 15 and 400 Hz (for engines this is the engine cycle or a low multiple of it); use the ratios between loops of one set to map RPM to playback rate",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Pole Position Production - Porsche 911 SC 1981",
+     "file": "Porsche_911_SC_-81_t5_onboard_driving_constant_rpms_exhausts.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Pole%20Position%20Production%20-%20Porsche%20911%20SC%201981/Porsche_911_SC_-81_t5_onboard_driving_constant_rpms_exhausts.wav",
+     "local": "sonniss/2016/Pole Position Production - Porsche 911 SC 1981/Porsche_911_SC_-81_t5_onboard_driving_constant_rpms_exhausts.wav",
+     "region_s": [
+      249.0,
+      260.0
+     ]
+    }
+   ],
+   "engine_set": "C (exhaust, under load)",
+   "pitch_ratio_in_set": 1.318,
+   "pitch_ratio_step": {
+    "from_loop": "engine_exhaust_low",
+    "by_spectrum_slide": 1.323,
+    "by_ref_hz": 1.314,
+    "two_methods_agree": true
+   },
+   "pitch_ratio_note": "RPM of this loop relative to the lowest loop of its set (measured two ways; see pitch_ratio_step). To play a target RPM ratio r from this loop, set playbackRate = r / pitch_ratio_in_set. Absolute RPM is not known."
+  },
+  {
+   "name": "engine_exhaust_high",
+   "file": "final/engine_exhaust_high.opus",
+   "wav": "wav/engine_exhaust_high.wav",
+   "category": "engine",
+   "purpose": "Flat-six exhaust at the highest steady RPM in the take while driving. Set C.",
+   "loop": true,
+   "duration_s": 3.989,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.15,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -14.18,
+   "lufs_i": -14.7,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 43587,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.019081,
+    "p999_inner_step": 0.14025,
+    "max_inner_step": 0.219511,
+    "seam_step_percentile": 38.239365,
+    "seam_d2": 0.043876,
+    "p999_inner_d2": 0.118834,
+    "max_inner_d2": 0.177152,
+    "rms_50ms_before_db": -14.118713,
+    "rms_50ms_after_db": -12.646424,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.014801,
+    "p999_inner_step": 0.139585,
+    "max_inner_step": 0.2038,
+    "seam_step_percentile": 29.975714,
+    "seam_d2": 0.051695,
+    "p999_inner_d2": 0.118904,
+    "max_inner_d2": 0.166804,
+    "rms_50ms_before_db": -14.152966,
+    "rms_50ms_after_db": -12.700565,
+    "ok": true
+   },
+   "loop_join_match": 0.552,
+   "ref_hz": 41.7,
+   "ref_hz_strength": 0.8,
+   "ref_hz_first_second": 41.7,
+   "ref_hz_last_second": 41.7,
+   "ref_hz_note": "strongest repeat rate found by autocorrelation between 15 and 400 Hz (for engines this is the engine cycle or a low multiple of it); use the ratios between loops of one set to map RPM to playback rate",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Pole Position Production - Porsche 911 SC 1981",
+     "file": "Porsche_911_SC_-81_t5_onboard_driving_constant_rpms_exhausts.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Pole%20Position%20Production%20-%20Porsche%20911%20SC%201981/Porsche_911_SC_-81_t5_onboard_driving_constant_rpms_exhausts.wav",
+     "local": "sonniss/2016/Pole Position Production - Porsche 911 SC 1981/Porsche_911_SC_-81_t5_onboard_driving_constant_rpms_exhausts.wav",
+     "region_s": [
+      393.0,
+      401.5
+     ]
+    }
+   ],
+   "engine_set": "C (exhaust, under load)",
+   "pitch_ratio_in_set": 2.016,
+   "pitch_ratio_step": {
+    "from_loop": "engine_exhaust_mid",
+    "by_spectrum_slide": 1.525,
+    "by_ref_hz": 1.533,
+    "two_methods_agree": true
+   },
+   "pitch_ratio_note": "RPM of this loop relative to the lowest loop of its set (measured two ways; see pitch_ratio_step). To play a target RPM ratio r from this loop, set playbackRate = r / pitch_ratio_in_set. Absolute RPM is not known."
+  },
+  {
+   "name": "tyre_skid_loop",
+   "file": "final/tyre_skid_loop.opus",
+   "wav": "wav/tyre_skid_loop.wav",
+   "category": "tyre",
+   "purpose": "Powerslide / skid: tyres squealing on tarmac while the car circles. Fade in with slip.",
+   "loop": true,
+   "duration_s": 4.97,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.99,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -13.88,
+   "lufs_i": -14.2,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 55620,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.02803,
+    "p999_inner_step": 0.106978,
+    "max_inner_step": 0.217832,
+    "seam_step_percentile": 81.349161,
+    "seam_d2": 0.00464,
+    "p999_inner_d2": 0.042338,
+    "max_inner_d2": 0.092652,
+    "rms_50ms_before_db": -13.609673,
+    "rms_50ms_after_db": -13.48443,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.017943,
+    "p999_inner_step": 0.105341,
+    "max_inner_step": 0.216876,
+    "seam_step_percentile": 62.930127,
+    "seam_d2": 0.039896,
+    "p999_inner_d2": 0.0416,
+    "max_inner_d2": 0.089951,
+    "rms_50ms_before_db": -13.591347,
+    "rms_50ms_after_db": -13.429974,
+    "ok": true
+   },
+   "loop_join_match": 0.122,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Pole Position - Skids & Screeches Tarmac",
+     "file": "Skids_Tarmac_t4_exterior_skidding_in_circles_MKH8060_stand.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Pole%20Position%20-%20Skids%20%26%20Screeches%20Tarmac/Skids_Tarmac_t4_exterior_skidding_in_circles_MKH8060_stand.wav",
+     "local": "sonniss/2018/Pole Position - Skids & Screeches Tarmac/Skids_Tarmac_t4_exterior_skidding_in_circles_MKH8060_stand.wav",
+     "region_s": [
+      104.0,
+      110.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tyre_roll_loop",
+   "file": "final/tyre_roll_loop.opus",
+   "wav": "wav/tyre_roll_loop.wav",
+   "category": "tyre",
+   "purpose": "Tyre and road roll, wheel-arch microphone at a steady medium speed. Pitch and gain by speed.",
+   "loop": true,
+   "duration_s": 5.976,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.95,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -15.79,
+   "lufs_i": -16.7,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 65181,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.024253,
+    "p999_inner_step": 0.053242,
+    "max_inner_step": 0.091544,
+    "seam_step_percentile": 88.949433,
+    "seam_d2": 0.014408,
+    "p999_inner_d2": 0.03069,
+    "max_inner_d2": 0.054648,
+    "rms_50ms_before_db": -15.928063,
+    "rms_50ms_after_db": -17.258344,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.024234,
+    "p999_inner_step": 0.053544,
+    "max_inner_step": 0.089326,
+    "seam_step_percentile": 88.956405,
+    "seam_d2": 0.030088,
+    "p999_inner_d2": 0.0305,
+    "max_inner_d2": 0.052571,
+    "rms_50ms_before_db": -15.939659,
+    "rms_50ms_after_db": -17.286504,
+    "ok": true
+   },
+   "loop_join_match": 0.164,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "FLYSOUND - Land Rover Defender",
+     "file": "LD2209 Land Rover Defender WHEEL various medium passes.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/FLYSOUND%20-%20Land%20Rover%20Defender/LD2209%20Land%20Rover%20Defender%20WHEEL%20various%20medium%20passes.wav",
+     "local": "sonniss/2018/FLYSOUND - Land Rover Defender/LD2209 Land Rover Defender WHEEL various medium passes.wav",
+     "region_s": [
+      12.5,
+      20.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tyre_squeal_1",
+   "file": "final/tyre_squeal_1.opus",
+   "wav": "wav/tyre_squeal_1.wav",
+   "category": "tyre",
+   "purpose": "Short tyre squeal for the start of a powerslide or a hard turn (wet tarmac).",
+   "loop": false,
+   "duration_s": 1.05,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.37,
+   "true_peak_dbtp": -2.3,
+   "rms_dbfs": -11.53,
+   "lufs_i": -10.7,
+   "lufs_method": "repeated x3 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 12408,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Pole Position - Skids & Screeches Tarmac",
+     "file": "Skids_Tarmac_t3_exterior_skidding_wet_tires_CSS5_handheld.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Pole%20Position%20-%20Skids%20%26%20Screeches%20Tarmac/Skids_Tarmac_t3_exterior_skidding_wet_tires_CSS5_handheld.wav",
+     "local": "sonniss/2018/Pole Position - Skids & Screeches Tarmac/Skids_Tarmac_t3_exterior_skidding_wet_tires_CSS5_handheld.wav",
+     "region_s": [
+      0.95,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tyre_squeal_2",
+   "file": "final/tyre_squeal_2.opus",
+   "wav": "wav/tyre_squeal_2.wav",
+   "category": "tyre",
+   "purpose": "Short tyre squeal, variation.",
+   "loop": false,
+   "duration_s": 1.45,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.28,
+   "true_peak_dbtp": -2.3,
+   "rms_dbfs": -11.9,
+   "lufs_i": -10.8,
+   "lufs_method": "repeated x3 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 16598,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Pole Position - Skids & Screeches Tarmac",
+     "file": "Skids_Tarmac_t3_exterior_skidding_wet_tires_CSS5_handheld.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Pole%20Position%20-%20Skids%20%26%20Screeches%20Tarmac/Skids_Tarmac_t3_exterior_skidding_wet_tires_CSS5_handheld.wav",
+     "local": "sonniss/2018/Pole Position - Skids & Screeches Tarmac/Skids_Tarmac_t3_exterior_skidding_wet_tires_CSS5_handheld.wav",
+     "region_s": [
+      6.45,
+      7.9
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tyre_squeal_3",
+   "file": "final/tyre_squeal_3.opus",
+   "wav": "wav/tyre_squeal_3.wav",
+   "category": "tyre",
+   "purpose": "Short tyre squeal, variation.",
+   "loop": false,
+   "duration_s": 1.25,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.58,
+   "true_peak_dbtp": -2.6,
+   "rms_dbfs": -11.31,
+   "lufs_i": -10.6,
+   "lufs_method": "repeated x3 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 14449,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Pole Position - Skids & Screeches Tarmac",
+     "file": "Skids_Tarmac_t3_exterior_skidding_wet_tires_CSS5_handheld.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Pole%20Position%20-%20Skids%20%26%20Screeches%20Tarmac/Skids_Tarmac_t3_exterior_skidding_wet_tires_CSS5_handheld.wav",
+     "local": "sonniss/2018/Pole Position - Skids & Screeches Tarmac/Skids_Tarmac_t3_exterior_skidding_wet_tires_CSS5_handheld.wav",
+     "region_s": [
+      12.5,
+      13.75
+     ]
+    }
+   ]
+  },
+  {
+   "name": "boost_loop",
+   "file": "final/boost_loop.opus",
+   "wav": "wav/boost_loop.wav",
+   "category": "boost",
+   "purpose": "Rocket boost while held: gas burner roar, model jet engine at full blast and a pulse jet underneath.",
+   "loop": true,
+   "duration_s": 4.489,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.92,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -18.13,
+   "lufs_i": -18.5,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 48776,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.051655,
+    "p999_inner_step": 0.132625,
+    "max_inner_step": 0.204852,
+    "seam_step_percentile": 82.675967,
+    "seam_d2": 0.044164,
+    "p999_inner_d2": 0.1549,
+    "max_inner_d2": 0.22236,
+    "rms_50ms_before_db": -17.993445,
+    "rms_50ms_after_db": -18.177126,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.044441,
+    "p999_inner_step": 0.130369,
+    "max_inner_step": 0.200245,
+    "seam_step_percentile": 76.015983,
+    "seam_d2": 0.048629,
+    "p999_inner_d2": 0.152434,
+    "max_inner_d2": 0.234281,
+    "rms_50ms_before_db": -17.978724,
+    "rms_50ms_after_db": -18.151713,
+    "ok": true
+   },
+   "loop_join_match": 0.218,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Digital Rain Lab - Driving Forces",
+     "file": "Gas Burner Stereo 4.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Digital%20Rain%20Lab%20-%20Driving%20Forces/Gas%20Burner%20Stereo%204.wav",
+     "local": "sonniss/2017/Digital Rain Lab - Driving Forces/Gas Burner Stereo 4.wav",
+     "region_s": [
+      10.0,
+      15.7
+     ],
+     "rms": -18
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "Pole Position - RC Jet",
+     "file": "RC_Jet_Viggen_AJ36_t1_Ext_Start_Ignition_Idle_Blast_Static_on_Ground_Off_Bursts_Right_DPA4062.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Pole%20Position%20-%20RC%20Jet/RC_Jet_Viggen_AJ36_t1_Ext_Start_Ignition_Idle_Blast_Static_on_Ground_Off_Bursts_Right_DPA4062.wav",
+     "local": "sonniss/2019/Pole Position - RC Jet/RC_Jet_Viggen_AJ36_t1_Ext_Start_Ignition_Idle_Blast_Static_on_Ground_Off_Bursts_Right_DPA4062.wav",
+     "region_s": [
+      55.2,
+      60.9
+     ],
+     "rms": -23
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2020",
+     "pack": "Pole Position - The Pulse Jet Snowmobile",
+     "file": "Pulse Jet Snowmobile, t1, Onbrd, Start, Fast, Drive, Off, Glide, Stop, Onboard, Behind Driver, Right, DPA4062.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Pole%20Position%20-%20The%20Pulse%20Jet%20Snowmobile/Pulse%20Jet%20Snowmobile%2C%20t1%2C%20Onbrd%2C%20Start%2C%20Fast%2C%20Drive%2C%20Off%2C%20Glide%2C%20Stop%2C%20Onboard%2C%20Behind%20Driver%2C%20Right%2C%20DPA4062.wav",
+     "local": "sonniss/2020/Pole Position - The Pulse Jet Snowmobile/Pulse Jet Snowmobile, t1, Onbrd, Start, Fast, Drive, Off, Glide, Stop, Onboard, Behind Driver, Right, DPA4062.wav",
+     "region_s": [
+      44.0,
+      49.7
+     ],
+     "lp": 220,
+     "rms": -25
+    }
+   ]
+  },
+  {
+   "name": "boost_start",
+   "file": "final/boost_start.opus",
+   "wav": "wav/boost_start.wav",
+   "category": "boost",
+   "purpose": "Boost ignition, played once as the loop starts: a torch whoosh and the burner lighting.",
+   "loop": false,
+   "duration_s": 0.85,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.92,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -16.79,
+   "lufs_i": -17.1,
+   "lufs_method": "repeated x4 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 9691,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Soundrangers - Whooshes And Transitions",
+     "file": "torch_whoosh_20.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Soundrangers%20-%20Whooshes%20And%20Transitions/torch_whoosh_20.wav",
+     "local": "sonniss/2018/Soundrangers - Whooshes And Transitions/torch_whoosh_20.wav",
+     "region_s": [
+      0.1,
+      0.95
+     ],
+     "peak": -3
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Digital Rain Lab - Driving Forces",
+     "file": "Gas Burner Stereo 4.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Digital%20Rain%20Lab%20-%20Driving%20Forces/Gas%20Burner%20Stereo%204.wav",
+     "local": "sonniss/2017/Digital Rain Lab - Driving Forces/Gas Burner Stereo 4.wav",
+     "region_s": [
+      0.05,
+      0.9
+     ],
+     "peak": -8
+    }
+   ]
+  },
+  {
+   "name": "boost_end",
+   "file": "final/boost_end.opus",
+   "wav": "wav/boost_end.wav",
+   "category": "boost",
+   "purpose": "Boost tail, played once on release: the burner shutting off and the jet winding down.",
+   "loop": false,
+   "duration_s": 1.4,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.78,
+   "true_peak_dbtp": -2.8,
+   "rms_dbfs": -19.03,
+   "lufs_i": -18.6,
+   "lufs_method": "repeated x3 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 15393,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Digital Rain Lab - Driving Forces",
+     "file": "Gas Burner Stereo 4.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Digital%20Rain%20Lab%20-%20Driving%20Forces/Gas%20Burner%20Stereo%204.wav",
+     "local": "sonniss/2017/Digital Rain Lab - Driving Forces/Gas Burner Stereo 4.wav",
+     "region_s": [
+      24.6,
+      26.0
+     ],
+     "peak": -4
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "Pole Position - RC Jet",
+     "file": "RC_Jet_Viggen_AJ36_t1_Ext_Start_Ignition_Idle_Blast_Static_on_Ground_Off_Bursts_Right_DPA4062.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Pole%20Position%20-%20RC%20Jet/RC_Jet_Viggen_AJ36_t1_Ext_Start_Ignition_Idle_Blast_Static_on_Ground_Off_Bursts_Right_DPA4062.wav",
+     "local": "sonniss/2019/Pole Position - RC Jet/RC_Jet_Viggen_AJ36_t1_Ext_Start_Ignition_Idle_Blast_Static_on_Ground_Off_Bursts_Right_DPA4062.wav",
+     "region_s": [
+      61.6,
+      62.9
+     ],
+     "peak": -10
+    }
+   ]
+  },
+  {
+   "name": "supersonic_boom",
+   "file": "final/supersonic_boom.opus",
+   "wav": "wav/supersonic_boom.wav",
+   "category": "boost",
+   "purpose": "Hit played on reaching top speed: a distant blast with a fighter jet whipping by.",
+   "loop": false,
+   "duration_s": 2.12,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.98,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -19.94,
+   "lufs_i": -19.7,
+   "lufs_method": "repeated x2 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 23665,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Lukas Tvrdon - Distant Blast",
+     "file": "Distant Blast 17.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Lukas%20Tvrdon%20-%20Distant%20Blast/Distant%20Blast%2017.wav",
+     "local": "sonniss/2018/Lukas Tvrdon - Distant Blast/Distant Blast 17.wav",
+     "region_s": [
+      0.0,
+      2.0
+     ],
+     "peak": -3,
+     "at": 0.12
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "Airborne Sound - Jet Fighter Maneuvers",
+     "file": "Jet,Fighter,F-16,Fighting Falcon,Medium Distant,By,Whip,Buffet.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Airborne%20Sound%20-%20Jet%20Fighter%20Maneuvers/Jet%2CFighter%2CF-16%2CFighting%20Falcon%2CMedium%20Distant%2CBy%2CWhip%2CBuffet.wav",
+     "local": "sonniss/2019/Airborne Sound - Jet Fighter Maneuvers/Jet,Fighter,F-16,Fighting Falcon,Medium Distant,By,Whip,Buffet.wav",
+     "region_s": [
+      1.9,
+      3.7
+     ],
+     "peak": -7
+    }
+   ]
+  },
+  {
+   "name": "jump_1",
+   "file": "final/jump_1.opus",
+   "wav": "wav/jump_1.wav",
+   "category": "jump",
+   "purpose": "Jump: compressed-air shot over a deep thump.",
+   "loop": false,
+   "duration_s": 0.433,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.05,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -24.66,
+   "lufs_i": -24.9,
+   "lufs_method": "repeated x7 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 5939,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Fascinated Sound - Scene Shop Tool Box",
+     "file": "Impact Nail Gun 01 Single Shot Compressed Air and Action.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Fascinated%20Sound%20-%20Scene%20Shop%20Tool%20Box/Impact%20Nail%20Gun%2001%20Single%20Shot%20Compressed%20Air%20and%20Action.wav",
+     "local": "sonniss/2017/Fascinated Sound - Scene Shop Tool Box/Impact Nail Gun 01 Single Shot Compressed Air and Action.wav",
+     "region_s": [
+      0.04,
+      0.5
+     ],
+     "lp": 7000,
+     "peak": -12
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Stuart Duffield - Soccer SFX",
+     "file": "Ball_Pass_03.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Stuart%20Duffield%20-%20Soccer%20SFX/Ball_Pass_03.wav",
+     "local": "sonniss/2016/Stuart Duffield - Soccer SFX/Ball_Pass_03.wav",
+     "region_s": [
+      0.0,
+      0.32
+     ],
+     "peak": -3
+    }
+   ]
+  },
+  {
+   "name": "jump_2",
+   "file": "final/jump_2.opus",
+   "wav": "wav/jump_2.wav",
+   "category": "jump",
+   "purpose": "Jump, variation: air release over a deep thump.",
+   "loop": false,
+   "duration_s": 0.536,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.25,
+   "true_peak_dbtp": -3.2,
+   "rms_dbfs": -20.9,
+   "lufs_i": -22.4,
+   "lufs_method": "repeated x6 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 6616,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "Airborne Sound - Tools",
+     "file": "Air Compressor,Omega,5 hp,20 Gallon,Twin Cylinder,Air Release,x2.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Airborne%20Sound%20-%20Tools/Air%20Compressor%2COmega%2C5%20hp%2C20%20Gallon%2CTwin%20Cylinder%2CAir%20Release%2Cx2.wav",
+     "local": "sonniss/2019/Airborne Sound - Tools/Air Compressor,Omega,5 hp,20 Gallon,Twin Cylinder,Air Release,x2.wav",
+     "region_s": [
+      0.0,
+      0.56
+     ],
+     "lp": 7000,
+     "peak": -12
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Stuart Duffield - Soccer SFX",
+     "file": "Keeper_Punch_01.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Stuart%20Duffield%20-%20Soccer%20SFX/Keeper_Punch_01.wav",
+     "local": "sonniss/2016/Stuart Duffield - Soccer SFX/Keeper_Punch_01.wav",
+     "region_s": [
+      0.0,
+      0.32
+     ],
+     "peak": -3
+    }
+   ]
+  },
+  {
+   "name": "jump_3",
+   "file": "final/jump_3.opus",
+   "wav": "wav/jump_3.wav",
+   "category": "jump",
+   "purpose": "Jump, variation: air spurt over a ball thump.",
+   "loop": false,
+   "duration_s": 0.334,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.05,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -20.63,
+   "lufs_i": -23.7,
+   "lufs_method": "repeated x9 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 4769,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Fascinated Sound - Scene Shop Tool Box",
+     "file": "Compressed Air 06 Hiss and Spurt.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Fascinated%20Sound%20-%20Scene%20Shop%20Tool%20Box/Compressed%20Air%2006%20Hiss%20and%20Spurt.wav",
+     "local": "sonniss/2017/Fascinated Sound - Scene Shop Tool Box/Compressed Air 06 Hiss and Spurt.wav",
+     "region_s": [
+      1.32,
+      1.6
+     ],
+     "lp": 7000,
+     "peak": -12
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "TheWorkRoom Audio Post - Ball bounces",
+     "file": "KB005.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/TheWorkRoom%20Audio%20Post%20-%20Ball%20bounces/KB005.wav",
+     "local": "sonniss/2019/TheWorkRoom Audio Post - Ball bounces/KB005.wav",
+     "region_s": [
+      1.83,
+      2.2
+     ],
+     "peak": -3
+    }
+   ]
+  },
+  {
+   "name": "flip_whoosh_1",
+   "file": "final/flip_whoosh_1.opus",
+   "wav": "wav/flip_whoosh_1.wav",
+   "category": "jump",
+   "purpose": "Double jump / flip whoosh.",
+   "loop": false,
+   "duration_s": 0.49,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.83,
+   "true_peak_dbtp": -2.8,
+   "rms_dbfs": -22.87,
+   "lufs_i": -23.9,
+   "lufs_method": "repeated x7 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 6075,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "SoundBits -  Just Whoosh 3 - Whoosh Essentials",
+     "file": "Whoosh_Cloth_Leather_Fight_174.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/SoundBits%20-%20%20Just%20Whoosh%203%20%7C%20Whoosh%20Essentials/Whoosh_Cloth_Leather_Fight_174.wav",
+     "local": "sonniss/2016/SoundBits -  Just Whoosh 3 - Whoosh Essentials/Whoosh_Cloth_Leather_Fight_174.wav",
+     "region_s": [
+      0.13,
+      0.62
+     ]
+    }
+   ]
+  },
+  {
+   "name": "flip_whoosh_2",
+   "file": "final/flip_whoosh_2.opus",
+   "wav": "wav/flip_whoosh_2.wav",
+   "category": "jump",
+   "purpose": "Double jump / flip whoosh, variation.",
+   "loop": false,
+   "duration_s": 0.74,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.64,
+   "true_peak_dbtp": -3.5,
+   "rms_dbfs": -21.94,
+   "lufs_i": -19.8,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 8881,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Soundrangers - Whooshes And Transitions",
+     "file": "texture_whoosh_02_fast_02.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Soundrangers%20-%20Whooshes%20And%20Transitions/texture_whoosh_02_fast_02.wav",
+     "local": "sonniss/2018/Soundrangers - Whooshes And Transitions/texture_whoosh_02_fast_02.wav",
+     "region_s": [
+      0.04,
+      0.78
+     ]
+    }
+   ]
+  },
+  {
+   "name": "flip_whoosh_3",
+   "file": "final/flip_whoosh_3.opus",
+   "wav": "wav/flip_whoosh_3.wav",
+   "category": "jump",
+   "purpose": "Double jump / flip whoosh, variation (lower).",
+   "loop": false,
+   "duration_s": 0.6,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.68,
+   "true_peak_dbtp": -2.7,
+   "rms_dbfs": -16.46,
+   "lufs_i": -17.5,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 7516,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "SoundBits -  Just Whoosh 3 - Whoosh Essentials",
+     "file": "Whoosh_Rod_Pole_022.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/SoundBits%20-%20%20Just%20Whoosh%203%20%7C%20Whoosh%20Essentials/Whoosh_Rod_Pole_022.wav",
+     "local": "sonniss/2016/SoundBits -  Just Whoosh 3 - Whoosh Essentials/Whoosh_Rod_Pole_022.wav",
+     "region_s": [
+      0.02,
+      0.62
+     ]
+    }
+   ]
+  },
+  {
+   "name": "flip_whoosh_4",
+   "file": "final/flip_whoosh_4.opus",
+   "wav": "wav/flip_whoosh_4.wav",
+   "category": "jump",
+   "purpose": "Double jump / flip whoosh, variation (longer swirl).",
+   "loop": false,
+   "duration_s": 0.94,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.1,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -20.4,
+   "lufs_i": -19.5,
+   "lufs_method": "repeated x4 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 11745,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Mechanical Wave - Hits Whoosh",
+     "file": "Action Swirl Whoosh_HW 04.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Mechanical%20Wave%20-%20Hits%20Whoosh/Action%20Swirl%20Whoosh_HW%2004.wav",
+     "local": "sonniss/2015/Mechanical Wave - Hits Whoosh/Action Swirl Whoosh_HW 04.wav",
+     "region_s": [
+      0.06,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "land_light_1",
+   "file": "final/land_light_1.opus",
+   "wav": "wav/land_light_1.wav",
+   "category": "jump",
+   "purpose": "Light landing thud.",
+   "loop": false,
+   "duration_s": 0.561,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.17,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -23.44,
+   "lufs_i": -24.2,
+   "lufs_method": "repeated x6 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 8112,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "Red Libraries - Bodyfall",
+     "file": "RL_bodyfall_Dirt_M4_Close_Stereo_Hard_Impact_10.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Red%20Libraries%20-%20Bodyfall/RL_bodyfall_Dirt_M4_Close_Stereo_Hard_Impact_10.wav",
+     "local": "sonniss/2019/Red Libraries - Bodyfall/RL_bodyfall_Dirt_M4_Close_Stereo_Hard_Impact_10.wav",
+     "region_s": [
+      0.02,
+      0.62
+     ]
+    }
+   ]
+  },
+  {
+   "name": "land_light_2",
+   "file": "final/land_light_2.opus",
+   "wav": "wav/land_light_2.wav",
+   "category": "jump",
+   "purpose": "Light landing thud, variation (soft).",
+   "loop": false,
+   "duration_s": 0.64,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.02,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -19.53,
+   "lufs_i": -21.3,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 7562,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "Red Libraries - Bodyfall",
+     "file": "RL_bodyfall_Wood_Rustic_M2_Distant_Mono_Soft_Impact_07.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Red%20Libraries%20-%20Bodyfall/RL_bodyfall_Wood_Rustic_M2_Distant_Mono_Soft_Impact_07.wav",
+     "local": "sonniss/2019/Red Libraries - Bodyfall/RL_bodyfall_Wood_Rustic_M2_Distant_Mono_Soft_Impact_07.wav",
+     "region_s": [
+      0.0,
+      0.64
+     ]
+    }
+   ]
+  },
+  {
+   "name": "land_light_3",
+   "file": "final/land_light_3.opus",
+   "wav": "wav/land_light_3.wav",
+   "category": "jump",
+   "purpose": "Light landing thud, variation (car chassis settling).",
+   "loop": false,
+   "duration_s": 0.55,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.99,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -20.92,
+   "lufs_i": -22.1,
+   "lufs_method": "repeated x6 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 7184,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2020",
+     "pack": "Pole Position - Car Destruction",
+     "file": "Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Pole%20Position%20-%20Car%20Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+     "local": "sonniss/2020/Pole Position - Car Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+     "region_s": [
+      10.2,
+      10.75
+     ]
+    }
+   ]
+  },
+  {
+   "name": "land_heavy_1",
+   "file": "final/land_heavy_1.opus",
+   "wav": "wav/land_heavy_1.wav",
+   "category": "jump",
+   "purpose": "Heavy landing: a car chassis dropped on the ground.",
+   "loop": false,
+   "duration_s": 1.006,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.96,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -22.24,
+   "lufs_i": -23.6,
+   "lufs_method": "repeated x3 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 13437,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2020",
+     "pack": "Pole Position - Car Destruction",
+     "file": "Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Pole%20Position%20-%20Car%20Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+     "local": "sonniss/2020/Pole Position - Car Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+     "region_s": [
+      2.94,
+      4.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "land_heavy_2",
+   "file": "final/land_heavy_2.opus",
+   "wav": "wav/land_heavy_2.wav",
+   "category": "jump",
+   "purpose": "Heavy landing, variation.",
+   "loop": false,
+   "duration_s": 1.01,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.01,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -21.25,
+   "lufs_i": -22.5,
+   "lufs_method": "repeated x3 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 12192,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2020",
+     "pack": "Pole Position - Car Destruction",
+     "file": "Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Pole%20Position%20-%20Car%20Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+     "local": "sonniss/2020/Pole Position - Car Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+     "region_s": [
+      11.59,
+      12.6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "land_heavy_3",
+   "file": "final/land_heavy_3.opus",
+   "wav": "wav/land_heavy_3.wav",
+   "category": "jump",
+   "purpose": "Heavy landing, variation.",
+   "loop": false,
+   "duration_s": 0.894,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.85,
+   "true_peak_dbtp": -2.8,
+   "rms_dbfs": -22.05,
+   "lufs_i": -23.2,
+   "lufs_method": "repeated x4 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 11049,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2020",
+     "pack": "Pole Position - Car Destruction",
+     "file": "Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Pole%20Position%20-%20Car%20Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+     "local": "sonniss/2020/Pole Position - Car Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+     "region_s": [
+      23.68,
+      24.6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_hit_light_1",
+   "file": "final/ball_hit_light_1.opus",
+   "wav": "wav/ball_hit_light_1.wav",
+   "category": "ball",
+   "purpose": "Car touches the ball lightly: a rubber ball hit.",
+   "loop": false,
+   "duration_s": 0.423,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.02,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -21.96,
+   "lufs_i": -22.8,
+   "lufs_method": "repeated x8 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 5868,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "hit ball rubber.WAV",
+     "author": "cupido-1",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/cupido-1/sounds/456318",
+     "url": "https://freesound.org/people/cupido-1/sounds/456318",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/456318/456318_1030167-hq.mp3",
+     "region_s": [
+      1.4,
+      1.86
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_hit_light_2",
+   "file": "final/ball_hit_light_2.opus",
+   "wav": "wav/ball_hit_light_2.wav",
+   "category": "ball",
+   "purpose": "Light ball touch, variation.",
+   "loop": false,
+   "duration_s": 0.424,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.07,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -20.28,
+   "lufs_i": -21.3,
+   "lufs_method": "repeated x8 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 5664,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "hit ball rubber.WAV",
+     "author": "cupido-1",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/cupido-1/sounds/456318",
+     "url": "https://freesound.org/people/cupido-1/sounds/456318",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/456318/456318_1030167-hq.mp3",
+     "region_s": [
+      6.71,
+      7.16
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_hit_light_3",
+   "file": "final/ball_hit_light_3.opus",
+   "wav": "wav/ball_hit_light_3.wav",
+   "category": "ball",
+   "purpose": "Light ball touch, variation.",
+   "loop": false,
+   "duration_s": 0.397,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.87,
+   "true_peak_dbtp": -2.6,
+   "rms_dbfs": -19.47,
+   "lufs_i": -20.7,
+   "lufs_method": "repeated x8 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 5323,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "hit ball rubber.WAV",
+     "author": "cupido-1",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/cupido-1/sounds/456318",
+     "url": "https://freesound.org/people/cupido-1/sounds/456318",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/456318/456318_1030167-hq.mp3",
+     "region_s": [
+      33.18,
+      33.62
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_hit_light_4",
+   "file": "final/ball_hit_light_4.opus",
+   "wav": "wav/ball_hit_light_4.wav",
+   "category": "ball",
+   "purpose": "Light ball touch, variation.",
+   "loop": false,
+   "duration_s": 0.509,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.15,
+   "true_peak_dbtp": -3.2,
+   "rms_dbfs": -20.85,
+   "lufs_i": -21.9,
+   "lufs_method": "repeated x6 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 6762,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "hit ball rubber.WAV",
+     "author": "cupido-1",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/cupido-1/sounds/456318",
+     "url": "https://freesound.org/people/cupido-1/sounds/456318",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/456318/456318_1030167-hq.mp3",
+     "region_s": [
+      17.08,
+      17.62
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_hit_medium_1",
+   "file": "final/ball_hit_medium_1.opus",
+   "wav": "wav/ball_hit_medium_1.wav",
+   "category": "ball",
+   "purpose": "Medium hit on the ball: a large ball bouncing with its ring.",
+   "loop": false,
+   "duration_s": 0.645,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.1,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -21.09,
+   "lufs_i": -21.4,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 7856,
+   "notes": "The loudest hits in this Freesound recording clip (its MP3 peaks pass full scale), so only its quieter hits are used.",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "large ball bounce.wav",
+     "author": "impulse94",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/impulse94/sounds/264127",
+     "url": "https://freesound.org/people/impulse94/sounds/264127",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/264127/264127_4462414-hq.mp3",
+     "region_s": [
+      3.42,
+      4.08
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_hit_medium_2",
+   "file": "final/ball_hit_medium_2.opus",
+   "wav": "wav/ball_hit_medium_2.wav",
+   "category": "ball",
+   "purpose": "Medium ball hit, variation.",
+   "loop": false,
+   "duration_s": 0.659,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.91,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -22.43,
+   "lufs_i": -22.5,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 7886,
+   "notes": "This hit peaks right at full scale in the source: it may be slightly clipped.",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "large ball bounce.wav",
+     "author": "impulse94",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/impulse94/sounds/264127",
+     "url": "https://freesound.org/people/impulse94/sounds/264127",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/264127/264127_4462414-hq.mp3",
+     "region_s": [
+      2.7,
+      3.4
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_hit_medium_3",
+   "file": "final/ball_hit_medium_3.opus",
+   "wav": "wav/ball_hit_medium_3.wav",
+   "category": "ball",
+   "purpose": "Medium ball hit, variation.",
+   "loop": false,
+   "duration_s": 0.689,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.16,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -22.07,
+   "lufs_i": -22.1,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 7874,
+   "notes": "This hit peaks right at full scale in the source: it may be slightly clipped.",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "large ball bounce.wav",
+     "author": "impulse94",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/impulse94/sounds/264127",
+     "url": "https://freesound.org/people/impulse94/sounds/264127",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/264127/264127_4462414-hq.mp3",
+     "region_s": [
+      1.93,
+      2.66
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_hit_medium_4",
+   "file": "final/ball_hit_medium_4.opus",
+   "wav": "wav/ball_hit_medium_4.wav",
+   "category": "ball",
+   "purpose": "Medium ball hit, variation (rubber ball).",
+   "loop": false,
+   "duration_s": 0.399,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.02,
+   "true_peak_dbtp": -2.4,
+   "rms_dbfs": -20.49,
+   "lufs_i": -21.5,
+   "lufs_method": "repeated x8 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 5376,
+   "notes": "The loudest hits in this Freesound recording clip (its MP3 peaks pass full scale), so only its quieter hits are used.",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "hit ball rubber.WAV",
+     "author": "cupido-1",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/cupido-1/sounds/456318",
+     "url": "https://freesound.org/people/cupido-1/sounds/456318",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/456318/456318_1030167-hq.mp3",
+     "region_s": [
+      34.61,
+      35.05
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_hit_heavy_1",
+   "file": "final/ball_hit_heavy_1.opus",
+   "wav": "wav/ball_hit_heavy_1.wav",
+   "category": "ball",
+   "purpose": "Hard hit on the ball: the large ball played slower and deeper, over an exercise ball thump.",
+   "loop": false,
+   "duration_s": 0.895,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.04,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -21.54,
+   "lufs_i": -21.9,
+   "lufs_method": "repeated x4 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 10350,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "large ball bounce.wav",
+     "author": "impulse94",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/impulse94/sounds/264127",
+     "url": "https://freesound.org/people/impulse94/sounds/264127",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/264127/264127_4462414-hq.mp3",
+     "region_s": [
+      3.42,
+      4.08
+     ],
+     "rate": 0.72,
+     "peak": -3
+    },
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "200088_RossJuterbock_Exercise Ball Bounce MSH-6.wav",
+     "author": "RossJuterbock",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/543466/543466_11181745-hq.mp3",
+     "region_s": [
+      3.43,
+      3.86
+     ],
+     "peak": -5
+    }
+   ]
+  },
+  {
+   "name": "ball_hit_heavy_2",
+   "file": "final/ball_hit_heavy_2.opus",
+   "wav": "wav/ball_hit_heavy_2.wav",
+   "category": "ball",
+   "purpose": "Hard ball hit, variation: the large ball slowed, with two ball thumps under it.",
+   "loop": false,
+   "duration_s": 0.824,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.83,
+   "true_peak_dbtp": -2.8,
+   "rms_dbfs": -23.92,
+   "lufs_i": -24.2,
+   "lufs_method": "repeated x4 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 9485,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "large ball bounce.wav",
+     "author": "impulse94",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/impulse94/sounds/264127",
+     "url": "https://freesound.org/people/impulse94/sounds/264127",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/264127/264127_4462414-hq.mp3",
+     "region_s": [
+      2.7,
+      3.4
+     ],
+     "rate": 0.8,
+     "peak": -3
+    },
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "200088_RossJuterbock_Exercise Ball Bounce MSH-6.wav",
+     "author": "RossJuterbock",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/543466/543466_11181745-hq.mp3",
+     "region_s": [
+      6.24,
+      6.7
+     ],
+     "peak": -5
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "TheWorkRoom Audio Post - Ball bounces",
+     "file": "KB005.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/TheWorkRoom%20Audio%20Post%20-%20Ball%20bounces/KB005.wav",
+     "local": "sonniss/2019/TheWorkRoom Audio Post - Ball bounces/KB005.wav",
+     "region_s": [
+      8.44,
+      8.9
+     ],
+     "peak": -8
+    }
+   ]
+  },
+  {
+   "name": "ball_hit_heavy_3",
+   "file": "final/ball_hit_heavy_3.opus",
+   "wav": "wav/ball_hit_heavy_3.wav",
+   "category": "ball",
+   "purpose": "Hard ball hit, variation: a rubber ball played slower and deeper over two ball thumps.",
+   "loop": false,
+   "duration_s": 0.57,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.02,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -23.98,
+   "lufs_i": -25.0,
+   "lufs_method": "repeated x6 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 6545,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "hit ball rubber.WAV",
+     "author": "cupido-1",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/cupido-1/sounds/456318",
+     "url": "https://freesound.org/people/cupido-1/sounds/456318",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/456318/456318_1030167-hq.mp3",
+     "region_s": [
+      34.61,
+      35.05
+     ],
+     "rate": 0.7,
+     "peak": -3
+    },
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "200088_RossJuterbock_Exercise Ball Bounce MSH-6.wav",
+     "author": "RossJuterbock",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/543466/543466_11181745-hq.mp3",
+     "region_s": [
+      7.0,
+      7.46
+     ],
+     "peak": -6
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "TheWorkRoom Audio Post - Ball bounces",
+     "file": "KB005.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/TheWorkRoom%20Audio%20Post%20-%20Ball%20bounces/KB005.wav",
+     "local": "sonniss/2019/TheWorkRoom Audio Post - Ball bounces/KB005.wav",
+     "region_s": [
+      3.48,
+      3.92
+     ],
+     "peak": -6
+    }
+   ]
+  },
+  {
+   "name": "ball_bounce_1",
+   "file": "final/ball_bounce_1.opus",
+   "wav": "wav/ball_bounce_1.wav",
+   "category": "ball",
+   "purpose": "Ball bouncing on the pitch: an exercise ball bounce.",
+   "loop": false,
+   "duration_s": 0.385,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.07,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -28.51,
+   "lufs_i": -31.0,
+   "lufs_method": "repeated x8 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 5314,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "200088_RossJuterbock_Exercise Ball Bounce MSH-6.wav",
+     "author": "RossJuterbock",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/543466/543466_11181745-hq.mp3",
+     "region_s": [
+      1.19,
+      1.62
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_bounce_2",
+   "file": "final/ball_bounce_2.opus",
+   "wav": "wav/ball_bounce_2.wav",
+   "category": "ball",
+   "purpose": "Ball bounce, variation.",
+   "loop": false,
+   "duration_s": 0.383,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.08,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -28.61,
+   "lufs_i": -30.2,
+   "lufs_method": "repeated x8 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 5137,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "200088_RossJuterbock_Exercise Ball Bounce MSH-6.wav",
+     "author": "RossJuterbock",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/543466/543466_11181745-hq.mp3",
+     "region_s": [
+      2.7,
+      3.12
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_bounce_3",
+   "file": "final/ball_bounce_3.opus",
+   "wav": "wav/ball_bounce_3.wav",
+   "category": "ball",
+   "purpose": "Ball bounce, variation.",
+   "loop": false,
+   "duration_s": 0.417,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.05,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -28.25,
+   "lufs_i": -29.7,
+   "lufs_method": "repeated x8 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 5614,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "200088_RossJuterbock_Exercise Ball Bounce MSH-6.wav",
+     "author": "RossJuterbock",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/543466/543466_11181745-hq.mp3",
+     "region_s": [
+      5.46,
+      5.92
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_bounce_4",
+   "file": "final/ball_bounce_4.opus",
+   "wav": "wav/ball_bounce_4.wav",
+   "category": "ball",
+   "purpose": "Ball bounce, variation.",
+   "loop": false,
+   "duration_s": 0.401,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.08,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -29.56,
+   "lufs_i": -30.9,
+   "lufs_method": "repeated x8 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 5243,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "200088_RossJuterbock_Exercise Ball Bounce MSH-6.wav",
+     "author": "RossJuterbock",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "url": "https://freesound.org/people/RossJuterbock/sounds/543466",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/543466/543466_11181745-hq.mp3",
+     "region_s": [
+      9.28,
+      9.72
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_wall_1",
+   "file": "final/ball_wall_1.opus",
+   "wav": "wav/ball_wall_1.wav",
+   "category": "ball",
+   "purpose": "Ball hitting the wall: a basketball on a backboard.",
+   "loop": false,
+   "duration_s": 0.64,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.03,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -18.9,
+   "lufs_i": -21.7,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 7864,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Sound Ex Machina -  BASKETBALL GAME ULTRA",
+     "file": "Basketball street game - Basketball hits backboard hoop multiple times and catching it with two hands, outdoors 01.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Sound%20Ex%20Machina%20-%20%20BASKETBALL%20GAME%20ULTRA/Basketball%20street%20game%20-%20Basketball%20hits%20backboard%20hoop%20multiple%20times%20and%20catching%20it%20with%20two%20hands%2C%20outdoors%2001.wav",
+     "local": "sonniss/2017/Sound Ex Machina -  BASKETBALL GAME ULTRA/Basketball street game - Basketball hits backboard hoop multiple times and catching it with two hands, outdoors 01.wav",
+     "region_s": [
+      0.0,
+      0.64
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_wall_2",
+   "file": "final/ball_wall_2.opus",
+   "wav": "wav/ball_wall_2.wav",
+   "category": "ball",
+   "purpose": "Ball on wall, variation.",
+   "loop": false,
+   "duration_s": 0.615,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.79,
+   "true_peak_dbtp": -2.8,
+   "rms_dbfs": -20.02,
+   "lufs_i": -22.7,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 7654,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Sound Ex Machina -  BASKETBALL GAME ULTRA",
+     "file": "Basketball street game - Basketball hits backboard hoop multiple times and catching it with two hands, outdoors 01.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Sound%20Ex%20Machina%20-%20%20BASKETBALL%20GAME%20ULTRA/Basketball%20street%20game%20-%20Basketball%20hits%20backboard%20hoop%20multiple%20times%20and%20catching%20it%20with%20two%20hands%2C%20outdoors%2001.wav",
+     "local": "sonniss/2017/Sound Ex Machina -  BASKETBALL GAME ULTRA/Basketball street game - Basketball hits backboard hoop multiple times and catching it with two hands, outdoors 01.wav",
+     "region_s": [
+      2.15,
+      2.82
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_wall_3",
+   "file": "final/ball_wall_3.opus",
+   "wav": "wav/ball_wall_3.wav",
+   "category": "ball",
+   "purpose": "Ball on wall, variation.",
+   "loop": false,
+   "duration_s": 0.62,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.1,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -22.45,
+   "lufs_i": -25.2,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 7778,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Sound Ex Machina -  BASKETBALL GAME ULTRA",
+     "file": "Basketball street game - Basketball hits backboard hoop multiple times and catching it with two hands, outdoors 01.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Sound%20Ex%20Machina%20-%20%20BASKETBALL%20GAME%20ULTRA/Basketball%20street%20game%20-%20Basketball%20hits%20backboard%20hoop%20multiple%20times%20and%20catching%20it%20with%20two%20hands%2C%20outdoors%2001.wav",
+     "local": "sonniss/2017/Sound Ex Machina -  BASKETBALL GAME ULTRA/Basketball street game - Basketball hits backboard hoop multiple times and catching it with two hands, outdoors 01.wav",
+     "region_s": [
+      4.07,
+      4.74
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_wall_4",
+   "file": "final/ball_wall_4.opus",
+   "wav": "wav/ball_wall_4.wav",
+   "category": "ball",
+   "purpose": "Ball on wall, variation.",
+   "loop": false,
+   "duration_s": 0.584,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.13,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -20.1,
+   "lufs_i": -23.1,
+   "lufs_method": "repeated x6 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 7836,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Sound Ex Machina -  BASKETBALL GAME ULTRA",
+     "file": "Basketball street game - Basketball hits backboard hoop multiple times and catching it with two hands, outdoors 01.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Sound%20Ex%20Machina%20-%20%20BASKETBALL%20GAME%20ULTRA/Basketball%20street%20game%20-%20Basketball%20hits%20backboard%20hoop%20multiple%20times%20and%20catching%20it%20with%20two%20hands%2C%20outdoors%2001.wav",
+     "local": "sonniss/2017/Sound Ex Machina -  BASKETBALL GAME ULTRA/Basketball street game - Basketball hits backboard hoop multiple times and catching it with two hands, outdoors 01.wav",
+     "region_s": [
+      8.01,
+      8.64
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_wall_metal_1",
+   "file": "final/ball_wall_metal_1.opus",
+   "wav": "wav/ball_wall_metal_1.wav",
+   "category": "ball",
+   "purpose": "Ball hitting a metal board (advertising hoarding): for posts, crossbar or metal trim.",
+   "loop": false,
+   "duration_s": 0.92,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.05,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -21.13,
+   "lufs_i": -21.1,
+   "lufs_method": "repeated x4 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 12206,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Stuart Duffield - Soccer SFX",
+     "file": "Ball_Ad_Board_Metal.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Stuart%20Duffield%20-%20Soccer%20SFX/Ball_Ad_Board_Metal.wav",
+     "local": "sonniss/2016/Stuart Duffield - Soccer SFX/Ball_Ad_Board_Metal.wav",
+     "region_s": [
+      0.0,
+      0.92
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ball_net_1",
+   "file": "final/ball_net_1.opus",
+   "wav": "wav/ball_net_1.wav",
+   "category": "ball",
+   "purpose": "Ball into the net.",
+   "loop": false,
+   "duration_s": 0.7,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.62,
+   "true_peak_dbtp": -1.5,
+   "rms_dbfs": -26.61,
+   "lufs_i": -25.1,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 9457,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Stuart Duffield - Soccer SFX",
+     "file": "Ball_Net_01.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Stuart%20Duffield%20-%20Soccer%20SFX/Ball_Net_01.wav",
+     "local": "sonniss/2016/Stuart Duffield - Soccer SFX/Ball_Net_01.wav",
+     "region_s": [
+      0.02,
+      0.72
+     ]
+    }
+   ]
+  },
+  {
+   "name": "car_bump_1",
+   "file": "final/car_bump_1.opus",
+   "wav": "wav/car_bump_1.wav",
+   "category": "car",
+   "purpose": "Car bumps another car: metal impact.",
+   "loop": false,
+   "duration_s": 0.287,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.97,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -21.13,
+   "lufs_i": -21.1,
+   "lufs_method": "repeated x11 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 4674,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Coll Anderson - Car Destruction",
+     "file": "EFX EXT Metal Impact Drop 01 A.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Car%20Destruction/EFX%20EXT%20Metal%20Impact%20Drop%2001%20A.wav",
+     "local": "sonniss/2015/Coll Anderson - Car Destruction/EFX EXT Metal Impact Drop 01 A.wav",
+     "region_s": [
+      0.0,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "car_bump_2",
+   "file": "final/car_bump_2.opus",
+   "wav": "wav/car_bump_2.wav",
+   "category": "car",
+   "purpose": "Car-to-car bump, variation.",
+   "loop": false,
+   "duration_s": 0.685,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.72,
+   "true_peak_dbtp": -2.4,
+   "rms_dbfs": -25.28,
+   "lufs_i": -21.0,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 9271,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Coll Anderson - Car Destruction",
+     "file": "EFX EXT Metal Impact Smash Move 07 B.M.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Car%20Destruction/EFX%20EXT%20Metal%20Impact%20Smash%20Move%2007%20B.M.wav",
+     "local": "sonniss/2015/Coll Anderson - Car Destruction/EFX EXT Metal Impact Smash Move 07 B.M.wav",
+     "region_s": [
+      0.78,
+      1.52
+     ]
+    }
+   ]
+  },
+  {
+   "name": "car_bump_3",
+   "file": "final/car_bump_3.opus",
+   "wav": "wav/car_bump_3.wav",
+   "category": "car",
+   "purpose": "Car-to-car bump, variation.",
+   "loop": false,
+   "duration_s": 0.78,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.04,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -25.72,
+   "lufs_i": -24.1,
+   "lufs_method": "repeated x4 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 11709,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Coll Anderson - Car Destruction",
+     "file": "EFX EXT Metal Impact Drop 01 A.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Car%20Destruction/EFX%20EXT%20Metal%20Impact%20Drop%2001%20A.wav",
+     "local": "sonniss/2015/Coll Anderson - Car Destruction/EFX EXT Metal Impact Drop 01 A.wav",
+     "region_s": [
+      3.66,
+      4.48
+     ]
+    }
+   ]
+  },
+  {
+   "name": "car_bump_4",
+   "file": "final/car_bump_4.opus",
+   "wav": "wav/car_bump_4.wav",
+   "category": "car",
+   "purpose": "Car-to-car bump, variation (short, hard).",
+   "loop": false,
+   "duration_s": 0.52,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.16,
+   "true_peak_dbtp": -2.1,
+   "rms_dbfs": -17.74,
+   "lufs_i": -15.7,
+   "lufs_method": "repeated x6 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 7232,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "3maze - FINAL IMPACT",
+     "file": "metal_hit_004.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/3maze%20-%20FINAL%20IMPACT/metal_hit_004.wav",
+     "local": "sonniss/2019/3maze - FINAL IMPACT/metal_hit_004.wav",
+     "region_s": [
+      0.0,
+      0.52
+     ]
+    }
+   ]
+  },
+  {
+   "name": "car_wall_1",
+   "file": "final/car_wall_1.opus",
+   "wav": "wav/car_wall_1.wav",
+   "category": "car",
+   "purpose": "Car hits the wall: heavy metal hit with a scrape.",
+   "loop": false,
+   "duration_s": 0.909,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.11,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -14.91,
+   "lufs_i": -15.8,
+   "lufs_method": "repeated x4 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 10625,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "SoundBits - Just Impacts - Extension II",
+     "file": "Metal_Hit_Crash_199.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/SoundBits%20-%20Just%20Impacts%20-%20Extension%20II/Metal_Hit_Crash_199.wav",
+     "local": "sonniss/2017/SoundBits - Just Impacts - Extension II/Metal_Hit_Crash_199.wav",
+     "region_s": [
+      0.0,
+      0.78
+     ],
+     "peak": -3
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Coll Anderson - Car Destruction",
+     "file": "EFX EXT Car Impacts and Scrapes 19 A.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Car%20Destruction/EFX%20EXT%20Car%20Impacts%20and%20Scrapes%2019%20A.wav",
+     "local": "sonniss/2015/Coll Anderson - Car Destruction/EFX EXT Car Impacts and Scrapes 19 A.wav",
+     "region_s": [
+      1.65,
+      2.6
+     ],
+     "peak": -10
+    }
+   ]
+  },
+  {
+   "name": "car_wall_2",
+   "file": "final/car_wall_2.opus",
+   "wav": "wav/car_wall_2.wav",
+   "category": "car",
+   "purpose": "Car hits the wall, variation.",
+   "loop": false,
+   "duration_s": 0.894,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.34,
+   "true_peak_dbtp": -2.3,
+   "rms_dbfs": -17.01,
+   "lufs_i": -20.0,
+   "lufs_method": "repeated x4 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 10860,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "SoundBits - Just Impacts - Extension II",
+     "file": "Metal_Hit_Crash_090.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/SoundBits%20-%20Just%20Impacts%20-%20Extension%20II/Metal_Hit_Crash_090.wav",
+     "local": "sonniss/2017/SoundBits - Just Impacts - Extension II/Metal_Hit_Crash_090.wav",
+     "region_s": [
+      0.3,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "car_wall_3",
+   "file": "final/car_wall_3.opus",
+   "wav": "wav/car_wall_3.wav",
+   "category": "car",
+   "purpose": "Car hits the wall, variation.",
+   "loop": false,
+   "duration_s": 0.675,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.98,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -23.72,
+   "lufs_i": -22.9,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 9986,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Coll Anderson - Car Destruction",
+     "file": "EFX EXT Metal Impact Drop 01 A.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Car%20Destruction/EFX%20EXT%20Metal%20Impact%20Drop%2001%20A.wav",
+     "local": "sonniss/2015/Coll Anderson - Car Destruction/EFX EXT Metal Impact Drop 01 A.wav",
+     "region_s": [
+      7.4,
+      8.12
+     ]
+    }
+   ]
+  },
+  {
+   "name": "demo_explosion_1",
+   "file": "final/demo_explosion_1.opus",
+   "wav": "wav/demo_explosion_1.wav",
+   "category": "car",
+   "purpose": "Demolition: a car blown up. Explosion, crashing metal and glass.",
+   "loop": false,
+   "duration_s": 1.901,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.07,
+   "true_peak_dbtp": -2.1,
+   "rms_dbfs": -17.82,
+   "lufs_i": -17.2,
+   "lufs_method": "repeated x2 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 19954,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Gamemaster Audio -  Explosion Sound Pack",
+     "file": "explosion_large_no_tail_03.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Gamemaster%20Audio%20-%20%20Explosion%20Sound%20Pack/explosion_large_no_tail_03.wav",
+     "local": "sonniss/2017/Gamemaster Audio -  Explosion Sound Pack/explosion_large_no_tail_03.wav",
+     "region_s": [
+      0.0,
+      1.0
+     ],
+     "peak": -3
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2020",
+     "pack": "Pole Position - Car Destruction",
+     "file": "Car_Destruction_Designed_t44_Impacts_Interor.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Pole%20Position%20-%20Car%20Destruction/Car_Destruction_Designed_t44_Impacts_Interor.wav",
+     "local": "sonniss/2020/Pole Position - Car Destruction/Car_Destruction_Designed_t44_Impacts_Interor.wav",
+     "region_s": [
+      0.68,
+      2.3
+     ],
+     "peak": -9
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Coll Anderson - Car Destruction",
+     "file": "EFX EXT Shattered Glass Impact 10 A.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Car%20Destruction/EFX%20EXT%20Shattered%20Glass%20Impact%2010%20A.wav",
+     "local": "sonniss/2015/Coll Anderson - Car Destruction/EFX EXT Shattered Glass Impact 10 A.wav",
+     "region_s": [
+      0.44,
+      2.3
+     ],
+     "peak": -13,
+     "at": 0.08
+    }
+   ]
+  },
+  {
+   "name": "demo_explosion_2",
+   "file": "final/demo_explosion_2.opus",
+   "wav": "wav/demo_explosion_2.wav",
+   "category": "car",
+   "purpose": "Demolition, variation.",
+   "loop": false,
+   "duration_s": 2.0,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.22,
+   "true_peak_dbtp": -2.2,
+   "rms_dbfs": -16.88,
+   "lufs_i": -18.0,
+   "lufs_method": "repeated x2 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 22611,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Gamemaster Audio -  Explosion Sound Pack",
+     "file": "explosion_med_long_tail_01.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Gamemaster%20Audio%20-%20%20Explosion%20Sound%20Pack/explosion_med_long_tail_01.wav",
+     "local": "sonniss/2017/Gamemaster Audio -  Explosion Sound Pack/explosion_med_long_tail_01.wav",
+     "region_s": [
+      0.0,
+      2.0
+     ],
+     "peak": -3
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Coll Anderson - Car Destruction",
+     "file": "EFX EXT Metal Impact Smash Move 07 B.M.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Car%20Destruction/EFX%20EXT%20Metal%20Impact%20Smash%20Move%2007%20B.M.wav",
+     "local": "sonniss/2015/Coll Anderson - Car Destruction/EFX EXT Metal Impact Smash Move 07 B.M.wav",
+     "region_s": [
+      3.83,
+      5.3
+     ],
+     "peak": -10,
+     "at": 0.05
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "3maze - FINAL IMPACT",
+     "file": "glass_bottle_smash_005.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/3maze%20-%20FINAL%20IMPACT/glass_bottle_smash_005.wav",
+     "local": "sonniss/2019/3maze - FINAL IMPACT/glass_bottle_smash_005.wav",
+     "region_s": [
+      0.0,
+      1.3
+     ],
+     "peak": -14,
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "name": "goal_explosion",
+   "file": "final/goal_explosion.opus",
+   "wav": "wav/goal_explosion.wav",
+   "category": "goal",
+   "purpose": "Goal explosion, all three layers mixed: crack, body and sub.",
+   "loop": false,
+   "duration_s": 5.2,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.04,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -22.05,
+   "lufs_i": -20.3,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 50588,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Bombay Sonic - Fireworks",
+     "file": "FIREWORKS_DR05_01.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Bombay%20Sonic%20-%20Fireworks/FIREWORKS_DR05_01.wav",
+     "local": "sonniss/2016/Bombay Sonic - Fireworks/FIREWORKS_DR05_01.wav",
+     "region_s": [
+      0.0,
+      3.2
+     ],
+     "peak": -5
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Coll Anderson - Guns",
+     "file": "EFX EXT Mortar Explosion 08.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Guns/EFX%20EXT%20Mortar%20Explosion%2008.wav",
+     "local": "sonniss/2015/Coll Anderson - Guns/EFX EXT Mortar Explosion 08.wav",
+     "region_s": [
+      0.25,
+      0.98
+     ],
+     "peak": -7
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Gamemaster Audio -  Explosion Sound Pack",
+     "file": "explosion_large_08.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Gamemaster%20Audio%20-%20%20Explosion%20Sound%20Pack/explosion_large_08.wav",
+     "local": "sonniss/2017/Gamemaster Audio -  Explosion Sound Pack/explosion_large_08.wav",
+     "region_s": [
+      0.0,
+      3.3
+     ],
+     "peak": -3
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Olivier Girardot - Guns & Explosions",
+     "file": "Explosion 8.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Olivier%20Girardot%20-%20Guns%20%26%20Explosions/Explosion%208.wav",
+     "local": "sonniss/2018/Olivier Girardot - Guns & Explosions/Explosion 8.wav",
+     "region_s": [
+      0.0,
+      5.2
+     ],
+     "peak": -7
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "344 Audio - Low Frequency Elements",
+     "file": "Explosive Hit 10 Filtered, Low End.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/344%20Audio%20-%20Low%20Frequency%20Elements/Explosive%20Hit%2010%20Filtered%2C%20Low%20End.wav",
+     "local": "sonniss/2019/344 Audio - Low Frequency Elements/Explosive Hit 10 Filtered, Low End.wav",
+     "region_s": [
+      0.0,
+      1.25
+     ],
+     "peak": -6
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Lukas Tvrdon - Distant Blast",
+     "file": "Distant Blast 26.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Lukas%20Tvrdon%20-%20Distant%20Blast/Distant%20Blast%2026.wav",
+     "local": "sonniss/2018/Lukas Tvrdon - Distant Blast/Distant Blast 26.wav",
+     "region_s": [
+      0.0,
+      2.7
+     ],
+     "lp": 160,
+     "peak": -8
+    }
+   ]
+  },
+  {
+   "name": "goal_explosion_crack",
+   "file": "final/goal_explosion_crack.opus",
+   "wav": "wav/goal_explosion_crack.wav",
+   "category": "goal",
+   "purpose": "Goal explosion, crack layer alone (firework burst and a mortar): to mix your own.",
+   "loop": false,
+   "duration_s": 3.2,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.97,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -24.39,
+   "lufs_i": -21.9,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 38884,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Bombay Sonic - Fireworks",
+     "file": "FIREWORKS_DR05_01.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Bombay%20Sonic%20-%20Fireworks/FIREWORKS_DR05_01.wav",
+     "local": "sonniss/2016/Bombay Sonic - Fireworks/FIREWORKS_DR05_01.wav",
+     "region_s": [
+      0.0,
+      3.2
+     ],
+     "peak": -5
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Coll Anderson - Guns",
+     "file": "EFX EXT Mortar Explosion 08.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Coll%20Anderson%20-%20Guns/EFX%20EXT%20Mortar%20Explosion%2008.wav",
+     "local": "sonniss/2015/Coll Anderson - Guns/EFX EXT Mortar Explosion 08.wav",
+     "region_s": [
+      0.25,
+      0.98
+     ],
+     "peak": -7
+    }
+   ]
+  },
+  {
+   "name": "goal_explosion_body",
+   "file": "final/goal_explosion_body.opus",
+   "wav": "wav/goal_explosion_body.wav",
+   "category": "goal",
+   "purpose": "Goal explosion, body layer alone (two large explosions).",
+   "loop": false,
+   "duration_s": 5.2,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.23,
+   "true_peak_dbtp": -2.2,
+   "rms_dbfs": -19.46,
+   "lufs_i": -17.7,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 50123,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2017",
+     "pack": "Gamemaster Audio -  Explosion Sound Pack",
+     "file": "explosion_large_08.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2017/individual/Gamemaster%20Audio%20-%20%20Explosion%20Sound%20Pack/explosion_large_08.wav",
+     "local": "sonniss/2017/Gamemaster Audio -  Explosion Sound Pack/explosion_large_08.wav",
+     "region_s": [
+      0.0,
+      3.3
+     ],
+     "peak": -3
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Olivier Girardot - Guns & Explosions",
+     "file": "Explosion 8.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Olivier%20Girardot%20-%20Guns%20%26%20Explosions/Explosion%208.wav",
+     "local": "sonniss/2018/Olivier Girardot - Guns & Explosions/Explosion 8.wav",
+     "region_s": [
+      0.0,
+      5.2
+     ],
+     "peak": -7
+    }
+   ]
+  },
+  {
+   "name": "goal_explosion_crackle",
+   "file": "final/goal_explosion_crackle.opus",
+   "wav": "wav/goal_explosion_crackle.wav",
+   "category": "goal",
+   "purpose": "Goal explosion, crackle tail alone: the firework burst highpassed to its sparkle, ~4 s decaying (the long bright crackle after the blast).",
+   "loop": false,
+   "duration_s": 4.15,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.41,
+   "true_peak_dbtp": -2.8,
+   "rms_dbfs": -38.11,
+   "lufs_i": -30.2,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 55207,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Bombay Sonic - Fireworks",
+     "file": "FIREWORKS_DR05_01.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Bombay%20Sonic%20-%20Fireworks/FIREWORKS_DR05_01.wav",
+     "local": "sonniss/2016/Bombay Sonic - Fireworks/FIREWORKS_DR05_01.wav",
+     "region_s": [
+      0.25,
+      4.4
+     ],
+     "hp": 2500,
+     "peak": -3
+    }
+   ]
+  },
+  {
+   "name": "goal_explosion_sub",
+   "file": "final/goal_explosion_sub.opus",
+   "wav": "wav/goal_explosion_sub.wav",
+   "category": "goal",
+   "purpose": "Goal explosion, sub layer alone (low hit and a distant blast, low-passed).",
+   "loop": false,
+   "duration_s": 2.7,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.07,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -18.43,
+   "lufs_i": -19.5,
+   "lufs_method": "repeated x2 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 58399,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "344 Audio - Low Frequency Elements",
+     "file": "Explosive Hit 10 Filtered, Low End.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/344%20Audio%20-%20Low%20Frequency%20Elements/Explosive%20Hit%2010%20Filtered%2C%20Low%20End.wav",
+     "local": "sonniss/2019/344 Audio - Low Frequency Elements/Explosive Hit 10 Filtered, Low End.wav",
+     "region_s": [
+      0.0,
+      1.25
+     ],
+     "peak": -6
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Lukas Tvrdon - Distant Blast",
+     "file": "Distant Blast 26.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Lukas%20Tvrdon%20-%20Distant%20Blast/Distant%20Blast%2026.wav",
+     "local": "sonniss/2018/Lukas Tvrdon - Distant Blast/Distant Blast 26.wav",
+     "region_s": [
+      0.0,
+      2.7
+     ],
+     "lp": 160,
+     "peak": -8
+    }
+   ]
+  },
+  {
+   "name": "goal_horn_long",
+   "file": "final/goal_horn_long.opus",
+   "wav": "wav/goal_horn_long.wav",
+   "category": "goal",
+   "purpose": "Stadium goal horn: a long truck horn blast.",
+   "loop": false,
+   "duration_s": 3.609,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.16,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -12.3,
+   "lufs_i": -11.6,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 54573,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Pole Position - Chevrolet Silverado 2012 Tow Truck",
+     "file": "chevrolet_silverado_tow_truck_t24_onbrd_var_sfx_horn_various_engine_right_PZM.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Pole%20Position%20-%20Chevrolet%20Silverado%202012%20Tow%20Truck/chevrolet_silverado_tow_truck_t24_onbrd_var_sfx_horn_various_engine_right_PZM.wav",
+     "local": "sonniss/2018/Pole Position - Chevrolet Silverado 2012 Tow Truck/chevrolet_silverado_tow_truck_t24_onbrd_var_sfx_horn_various_engine_right_PZM.wav",
+     "region_s": [
+      15.3,
+      19.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "goal_horn_airhorn",
+   "file": "final/goal_horn_airhorn.opus",
+   "wav": "wav/goal_horn_airhorn.wav",
+   "category": "goal",
+   "purpose": "Stadium goal horn, variation: an air horn with its natural decay.",
+   "loop": false,
+   "duration_s": 5.4,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.83,
+   "true_peak_dbtp": -2.8,
+   "rms_dbfs": -17.8,
+   "lufs_i": -14.5,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 79200,
+   "notes": "The source is a very hot recording (its MP3 peaks pass full scale), so the sustained part is probably clipped; the decay is clean. Use goal_horn_long or goal_horn_short if it sounds harsh.",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "airhorn.wav",
+     "author": "guitarguy1985",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/guitarguy1985/sounds/64476",
+     "url": "https://freesound.org/people/guitarguy1985/sounds/64476",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/64476/64476_533680-hq.mp3",
+     "region_s": [
+      6.3,
+      11.7
+     ]
+    }
+   ]
+  },
+  {
+   "name": "goal_horn_short",
+   "file": "final/goal_horn_short.opus",
+   "wav": "wav/goal_horn_short.wav",
+   "category": "goal",
+   "purpose": "Stadium goal horn, short: an industrial multi-tone air horn.",
+   "loop": false,
+   "duration_s": 1.979,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.93,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -15.11,
+   "lufs_i": -14.4,
+   "lufs_method": "repeated x2 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 28167,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "Industrial Air Horn",
+     "author": "mcpable",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/mcpable/sounds/131930",
+     "url": "https://freesound.org/people/mcpable/sounds/131930",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/131930/131930_1542102-hq.mp3",
+     "region_s": [
+      0.3,
+      2.35
+     ]
+    }
+   ]
+  },
+  {
+   "name": "goal_siren",
+   "file": "final/goal_siren.opus",
+   "wav": "wav/goal_siren.wav",
+   "category": "goal",
+   "purpose": "Hand-cranked siren winding up and down: goal celebration or alarm.",
+   "loop": false,
+   "duration_s": 8.6,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -16.35,
+   "lufs_i": -13.9,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 120214,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Pole Position - Sherman M4A1 Medium Tank",
+     "file": "Sherman_M4A1_t11_foley_siren_long_CMC6.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Pole%20Position%20-%20Sherman%20M4A1%20Medium%20Tank/Sherman_M4A1_t11_foley_siren_long_CMC6.wav",
+     "local": "sonniss/2018/Pole Position - Sherman M4A1 Medium Tank/Sherman_M4A1_t11_foley_siren_long_CMC6.wav",
+     "region_s": [
+      0.2,
+      8.8
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crowd_goal_roar_1",
+   "file": "final/crowd_goal_roar_1.opus",
+   "wav": "wav/crowd_goal_roar_1.wav",
+   "category": "goal",
+   "purpose": "Crowd roar on a goal: a big stadium surge.",
+   "loop": false,
+   "duration_s": 10.2,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.13,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -18.68,
+   "lufs_i": -14.8,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 124635,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "2496SoundEffects - Surround At The Show 1 5.1 - 2",
+     "file": "Crowd Cheering Exterior, Big Surge, Rose Bowl Stadium, Applause _5.1 LCRLsRsLf.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/2496SoundEffects%20-%20Surround%20At%20The%20Show%201%205.1%20-%202/Crowd%20Cheering%20Exterior%2C%20Big%20Surge%2C%20Rose%20Bowl%20Stadium%2C%20Applause%20_5.1%20LCRLsRsLf.wav",
+     "local": "sonniss/2019/2496SoundEffects - Surround At The Show 1 5.1 - 2/Crowd Cheering Exterior, Big Surge, Rose Bowl Stadium, Applause _5.1 LCRLsRsLf.wav",
+     "region_s": [
+      0.4,
+      10.6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crowd_goal_roar_2",
+   "file": "final/crowd_goal_roar_2.opus",
+   "wav": "wav/crowd_goal_roar_2.wav",
+   "category": "goal",
+   "purpose": "Crowd roar on a goal, variation: an arena crowd as a team scores.",
+   "loop": false,
+   "duration_s": 8.5,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.3,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -22.28,
+   "lufs_i": -17.2,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 99591,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Sound Ex Machina - Basketball Game Pro",
+     "file": "Score 4 - Score, Applause, Cheers, Yells, Whistlings.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Sound%20Ex%20Machina%20-%20Basketball%20Game%20Pro/Score%204%20-%20Score%2C%20Applause%2C%20Cheers%2C%20Yells%2C%20Whistlings.wav",
+     "local": "sonniss/2015/Sound Ex Machina - Basketball Game Pro/Score 4 - Score, Applause, Cheers, Yells, Whistlings.wav",
+     "region_s": [
+      1.8,
+      10.3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crowd_goal_roar_3",
+   "file": "final/crowd_goal_roar_3.opus",
+   "wav": "wav/crowd_goal_roar_3.wav",
+   "category": "goal",
+   "purpose": "Crowd roar on a goal, variation: a short arena swell.",
+   "loop": false,
+   "duration_s": 4.35,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.92,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -18.43,
+   "lufs_i": -14.0,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 47319,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "2496SoundEffects - Surround at the Show 2 5.1 - Stereo",
+     "file": "Crowd Cheering Interior, Female Crowd, Short Swell 24, Staples Arena Los Angeles  _5.1 LCRLsRsLf.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/2496SoundEffects%20-%20Surround%20at%20the%20Show%202%205.1%20-%20Stereo/Crowd%20Cheering%20Interior%2C%20Female%20Crowd%2C%20Short%20Swell%2024%2C%20Staples%20Arena%20Los%20Angeles%20%20_5.1%20LCRLsRsLf.wav",
+     "local": "sonniss/2019/2496SoundEffects - Surround at the Show 2 5.1 - Stereo/Crowd Cheering Interior, Female Crowd, Short Swell 24, Staples Arena Los Angeles  _5.1 LCRLsRsLf.wav",
+     "region_s": [
+      0.05,
+      4.4
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crowd_ambience_loop",
+   "file": "final/crowd_ambience_loop.opus",
+   "wav": "wav/crowd_ambience_loop.wav",
+   "category": "crowd",
+   "purpose": "Stadium ambience: a football crowd chanting. The bed under a match.",
+   "loop": true,
+   "duration_s": 20.355,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.96,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -20.13,
+   "lufs_i": -17.2,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 225531,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.000339,
+    "p999_inner_step": 0.04356,
+    "max_inner_step": 0.073024,
+    "seam_step_percentile": 3.138305,
+    "seam_d2": 0.000877,
+    "p999_inner_d2": 0.010696,
+    "max_inner_d2": 0.029049,
+    "rms_50ms_before_db": -27.321967,
+    "rms_50ms_after_db": -27.422801,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.0002,
+    "p999_inner_step": 0.043929,
+    "max_inner_step": 0.075324,
+    "seam_step_percentile": 1.836435,
+    "seam_d2": 0.000649,
+    "p999_inner_d2": 0.010923,
+    "max_inner_d2": 0.027347,
+    "rms_50ms_before_db": -27.261314,
+    "rms_50ms_after_db": -27.424406,
+    "ok": true
+   },
+   "loop_join_match": 0.249,
+   "notes": "Loop length is five rounds of the chant (one round measured at 4.07 s) so the rhythm carries across the join.",
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2020",
+     "pack": "Sonic Bat - Soccer Stadium Ambience",
+     "file": "SBssa_Crowd Chanting 019.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Sonic%20Bat%20-%20Soccer%20Stadium%20Ambience/SBssa_Crowd%20Chanting%20019.wav",
+     "local": "sonniss/2020/Sonic Bat - Soccer Stadium Ambience/SBssa_Crowd Chanting 019.wav",
+     "region_s": [
+      0.5,
+      23.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crowd_murmur_loop",
+   "file": "final/crowd_murmur_loop.opus",
+   "wav": "wav/crowd_murmur_loop.wav",
+   "category": "crowd",
+   "purpose": "Quiet stadium crowd, talking: a calmer bed for kickoff, replays or menus.",
+   "loop": true,
+   "duration_s": 18.022,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.08,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -20.28,
+   "lufs_i": -16.3,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 198337,
+   "decoded_samples_match_wav": true,
+   "seam_wav": {
+    "seam_step": 0.007455,
+    "p999_inner_step": 0.070383,
+    "max_inner_step": 0.165477,
+    "seam_step_percentile": 44.854226,
+    "seam_d2": 0.008153,
+    "p999_inner_d2": 0.032967,
+    "max_inner_d2": 0.191715,
+    "rms_50ms_before_db": -22.471472,
+    "rms_50ms_after_db": -22.77,
+    "ok": true
+   },
+   "seam_opus": {
+    "seam_step": 0.011165,
+    "p999_inner_step": 0.071108,
+    "max_inner_step": 0.179923,
+    "seam_step_percentile": 59.758355,
+    "seam_d2": 0.004261,
+    "p999_inner_d2": 0.032772,
+    "max_inner_d2": 0.227324,
+    "rms_50ms_before_db": -22.380824,
+    "rms_50ms_after_db": -22.595906,
+    "ok": true
+   },
+   "loop_join_match": 0.142,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2020",
+     "pack": "Sonic Bat - Soccer Stadium Ambience",
+     "file": "SBssa_Crowd Talking 010.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Sonic%20Bat%20-%20Soccer%20Stadium%20Ambience/SBssa_Crowd%20Talking%20010.wav",
+     "local": "sonniss/2020/Sonic Bat - Soccer Stadium Ambience/SBssa_Crowd Talking 010.wav",
+     "region_s": [
+      61.0,
+      82.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crowd_ooh_1",
+   "file": "final/crowd_ooh_1.opus",
+   "wav": "wav/crowd_ooh_1.wav",
+   "category": "crowd",
+   "purpose": "Near miss: a football crowd reacting to a missed goal.",
+   "loop": false,
+   "duration_s": 6.2,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.07,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -21.33,
+   "lufs_i": -17.0,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 68180,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2020",
+     "pack": "Sonic Bat - Soccer Stadium Ambience",
+     "file": "SBssa_Goal Miss 002.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Sonic%20Bat%20-%20Soccer%20Stadium%20Ambience/SBssa_Goal%20Miss%20002.wav",
+     "local": "sonniss/2020/Sonic Bat - Soccer Stadium Ambience/SBssa_Goal Miss 002.wav",
+     "region_s": [
+      0.3,
+      6.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crowd_ooh_2",
+   "file": "final/crowd_ooh_2.opus",
+   "wav": "wav/crowd_ooh_2.wav",
+   "category": "crowd",
+   "purpose": "Near miss, variation: an arena crowd on a lost chance.",
+   "loop": false,
+   "duration_s": 4.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.2,
+   "true_peak_dbtp": -3.2,
+   "rms_dbfs": -24.55,
+   "lufs_i": -21.1,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 46627,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Sound Ex Machina - Basketball Game Pro",
+     "file": "Lost Opportunities 3 - Lost Opportunity, Dribbles, Clap, Tense.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Sound%20Ex%20Machina%20-%20Basketball%20Game%20Pro/Lost%20Opportunities%203%20-%20Lost%20Opportunity%2C%20Dribbles%2C%20Clap%2C%20Tense.wav",
+     "local": "sonniss/2015/Sound Ex Machina - Basketball Game Pro/Lost Opportunities 3 - Lost Opportunity, Dribbles, Clap, Tense.wav",
+     "region_s": [
+      3.3,
+      7.3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crowd_boo_1",
+   "file": "final/crowd_boo_1.opus",
+   "wav": "wav/crowd_boo_1.wav",
+   "category": "crowd",
+   "purpose": "Crowd booing: for an own goal or a demolition.",
+   "loop": false,
+   "duration_s": 6.7,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.2,
+   "true_peak_dbtp": -3.2,
+   "rms_dbfs": -24.13,
+   "lufs_i": -20.5,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 74842,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2020",
+     "pack": "Sonic Bat - Soccer Stadium Ambience",
+     "file": "SBssa_Crowd Booing 002.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2020/individual/Sonic%20Bat%20-%20Soccer%20Stadium%20Ambience/SBssa_Crowd%20Booing%20002.wav",
+     "local": "sonniss/2020/Sonic Bat - Soccer Stadium Ambience/SBssa_Crowd Booing 002.wav",
+     "region_s": [
+      2.8,
+      9.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crowd_cheer_1",
+   "file": "final/crowd_cheer_1.opus",
+   "wav": "wav/crowd_cheer_1.wav",
+   "category": "crowd",
+   "purpose": "Cheer: for a save, a big hit or a win.",
+   "loop": false,
+   "duration_s": 4.5,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.67,
+   "true_peak_dbtp": -2.6,
+   "rms_dbfs": -21.52,
+   "lufs_i": -17.6,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 69925,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Soundrangers - Audience Reactions",
+     "file": "audience_cheers_13.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Soundrangers%20-%20Audience%20Reactions/audience_cheers_13.wav",
+     "local": "sonniss/2018/Soundrangers - Audience Reactions/audience_cheers_13.wav",
+     "region_s": [
+      0.1,
+      4.6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crowd_cheer_2",
+   "file": "final/crowd_cheer_2.opus",
+   "wav": "wav/crowd_cheer_2.wav",
+   "category": "crowd",
+   "purpose": "Cheer, variation: a short stadium swell.",
+   "loop": false,
+   "duration_s": 6.2,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.35,
+   "true_peak_dbtp": -3.3,
+   "rms_dbfs": -22.1,
+   "lufs_i": -17.6,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 72707,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "2496SoundEffects - Surround At The Show 1 5.1 - 2",
+     "file": "Crowd Cheering Interior Short Swell 2, The Forum Stadium, Applause _STEREO.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/2496SoundEffects%20-%20Surround%20At%20The%20Show%201%205.1%20-%202/Crowd%20Cheering%20Interior%20Short%20Swell%202%2C%20The%20Forum%20Stadium%2C%20Applause%20_STEREO.wav",
+     "local": "sonniss/2019/2496SoundEffects - Surround At The Show 1 5.1 - 2/Crowd Cheering Interior Short Swell 2, The Forum Stadium, Applause _STEREO.wav",
+     "region_s": [
+      0.0,
+      6.2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crowd_cheer_3",
+   "file": "final/crowd_cheer_3.opus",
+   "wav": "wav/crowd_cheer_3.wav",
+   "category": "crowd",
+   "purpose": "Cheer, variation: a small crowd cheering and clapping.",
+   "loop": false,
+   "duration_s": 8.0,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -23.44,
+   "lufs_i": -19.6,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 104577,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "Game Audio Factory - GAFSFX03 - Small Crowds Outdoors",
+     "file": "GAF SFX03 - Audience Reactions - Small Crowd Men, Cheer Applause, Long, Decrescendo, Crescendo, EN - ORTF.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/Game%20Audio%20Factory%20-%20GAFSFX03%20-%20Small%20Crowds%20Outdoors/GAF%20SFX03%20-%20Audience%20Reactions%20-%20Small%20Crowd%20Men%2C%20Cheer%20Applause%2C%20Long%2C%20Decrescendo%2C%20Crescendo%2C%20EN%20-%20ORTF.wav",
+     "local": "sonniss/2016/Game Audio Factory - GAFSFX03 - Small Crowds Outdoors/GAF SFX03 - Audience Reactions - Small Crowd Men, Cheer Applause, Long, Decrescendo, Crescendo, EN - ORTF.wav",
+     "region_s": [
+      0.0,
+      8.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pad_small_1",
+   "file": "final/pad_small_1.opus",
+   "wav": "wav/pad_small_1.wav",
+   "category": "pad",
+   "purpose": "Small boost pad pickup: a torch whoosh played faster and brighter.",
+   "loop": false,
+   "duration_s": 0.531,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.83,
+   "true_peak_dbtp": -2.8,
+   "rms_dbfs": -16.81,
+   "lufs_i": -16.8,
+   "lufs_method": "repeated x6 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 6725,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Soundrangers - Whooshes And Transitions",
+     "file": "torch_whoosh_20.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Soundrangers%20-%20Whooshes%20And%20Transitions/torch_whoosh_20.wav",
+     "local": "sonniss/2018/Soundrangers - Whooshes And Transitions/torch_whoosh_20.wav",
+     "region_s": [
+      0.1,
+      0.95
+     ],
+     "rate": 1.6
+    }
+   ]
+  },
+  {
+   "name": "pad_small_2",
+   "file": "final/pad_small_2.opus",
+   "wav": "wav/pad_small_2.wav",
+   "category": "pad",
+   "purpose": "Small boost pad pickup, variation: a short electronic whoosh (designed sound, not a field recording).",
+   "loop": false,
+   "duration_s": 0.46,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.65,
+   "true_peak_dbtp": -3.6,
+   "rms_dbfs": -26.17,
+   "lufs_i": -23.3,
+   "lufs_method": "repeated x7 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 6148,
+   "real_recording": false,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "2496SoundEffects - Whoosh Pack 1",
+     "file": "Whoosh Electronic Short Beep.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/2496SoundEffects%20-%20Whoosh%20Pack%201/Whoosh%20Electronic%20Short%20Beep.wav",
+     "local": "sonniss/2019/2496SoundEffects - Whoosh Pack 1/Whoosh Electronic Short Beep.wav",
+     "region_s": [
+      0.5,
+      0.96
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pad_big_1",
+   "file": "final/pad_big_1.opus",
+   "wav": "wav/pad_big_1.wav",
+   "category": "pad",
+   "purpose": "Big boost pad pickup: a full whoosh with an electric surge (designed sounds).",
+   "loop": false,
+   "duration_s": 1.61,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.04,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -18.75,
+   "lufs_i": -17.3,
+   "lufs_method": "repeated x2 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 18958,
+   "real_recording": false,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Soundrangers - Whooshes And Transitions",
+     "file": "morph_whoosh_13.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Soundrangers%20-%20Whooshes%20And%20Transitions/morph_whoosh_13.wav",
+     "local": "sonniss/2018/Soundrangers - Whooshes And Transitions/morph_whoosh_13.wav",
+     "region_s": [
+      0.09,
+      1.7
+     ],
+     "peak": -3
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Gamemaster Audio - Magic and Spell Sounds",
+     "file": "electric_surge_blast_04.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Gamemaster%20Audio%20-%20Magic%20and%20Spell%20Sounds/electric_surge_blast_04.wav",
+     "local": "sonniss/2018/Gamemaster Audio - Magic and Spell Sounds/electric_surge_blast_04.wav",
+     "region_s": [
+      0.0,
+      1.45
+     ],
+     "peak": -9
+    }
+   ]
+  },
+  {
+   "name": "pad_big_2",
+   "file": "final/pad_big_2.opus",
+   "wav": "wav/pad_big_2.wav",
+   "category": "pad",
+   "purpose": "Big boost pad pickup, variation: an energy blast with a torch whoosh (the blast is a designed sound).",
+   "loop": false,
+   "duration_s": 1.51,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.23,
+   "true_peak_dbtp": -3.2,
+   "rms_dbfs": -18.95,
+   "lufs_i": -17.6,
+   "lufs_method": "repeated x2 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 16268,
+   "real_recording": false,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "Airborne Sound - Power Accents",
+     "file": "Whoosh,Sound Design,Blast,Energy,Crispy,Very Slow,Crackling Approach.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Airborne%20Sound%20-%20Power%20Accents/Whoosh%2CSound%20Design%2CBlast%2CEnergy%2CCrispy%2CVery%20Slow%2CCrackling%20Approach.wav",
+     "local": "sonniss/2019/Airborne Sound - Power Accents/Whoosh,Sound Design,Blast,Energy,Crispy,Very Slow,Crackling Approach.wav",
+     "region_s": [
+      1.85,
+      3.36
+     ],
+     "peak": -3
+    },
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Soundrangers - Whooshes And Transitions",
+     "file": "torch_whoosh_20.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Soundrangers%20-%20Whooshes%20And%20Transitions/torch_whoosh_20.wav",
+     "local": "sonniss/2018/Soundrangers - Whooshes And Transitions/torch_whoosh_20.wav",
+     "region_s": [
+      0.1,
+      0.95
+     ],
+     "peak": -6
+    }
+   ]
+  },
+  {
+   "name": "countdown_beep",
+   "file": "final/countdown_beep.opus",
+   "wav": "wav/countdown_beep.wav",
+   "category": "ui",
+   "purpose": "Countdown 3, 2, 1: one beep, 440 Hz. Play it three times (electronic beep).",
+   "loop": false,
+   "duration_s": 0.596,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.09,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -20.03,
+   "lufs_i": -20.4,
+   "lufs_method": "repeated x6 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 10279,
+   "real_recording": false,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "2496SoundEffects - Developer Toolkit Pack 1",
+     "file": "App Button Beep Friendly.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/2496SoundEffects%20-%20Developer%20Toolkit%20Pack%201/App%20Button%20Beep%20Friendly.wav",
+     "local": "sonniss/2019/2496SoundEffects - Developer Toolkit Pack 1/App Button Beep Friendly.wav",
+     "region_s": [
+      4.69,
+      5.32
+     ]
+    }
+   ]
+  },
+  {
+   "name": "countdown_go",
+   "file": "final/countdown_go.opus",
+   "wav": "wav/countdown_go.wav",
+   "category": "ui",
+   "purpose": "Countdown \"go\": the same beep an octave up, 880 Hz (electronic beep).",
+   "loop": false,
+   "duration_s": 0.486,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.87,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -21.0,
+   "lufs_i": -21.2,
+   "lufs_method": "repeated x7 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 8341,
+   "real_recording": false,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "2496SoundEffects - Developer Toolkit Pack 1",
+     "file": "App Button Beep Friendly.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/2496SoundEffects%20-%20Developer%20Toolkit%20Pack%201/App%20Button%20Beep%20Friendly.wav",
+     "local": "sonniss/2019/2496SoundEffects - Developer Toolkit Pack 1/App Button Beep Friendly.wav",
+     "region_s": [
+      0.08,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ui_click",
+   "file": "final/ui_click.opus",
+   "wav": "wav/ui_click.wav",
+   "category": "ui",
+   "purpose": "Menu click: a real light switch.",
+   "loop": false,
+   "duration_s": 0.12,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.99,
+   "true_peak_dbtp": -2.7,
+   "rms_dbfs": -27.49,
+   "lufs_i": -24.7,
+   "lufs_method": "repeated x25 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 2778,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2016",
+     "pack": "3maze -  Buttons and Switches",
+     "file": "light_switch_019.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2016/individual/3maze%20-%20%20Buttons%20and%20Switches/light_switch_019.wav",
+     "local": "sonniss/2016/3maze -  Buttons and Switches/light_switch_019.wav",
+     "region_s": [
+      0.0,
+      0.12
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ui_hover",
+   "file": "final/ui_hover.opus",
+   "wav": "wav/ui_hover.wav",
+   "category": "ui",
+   "purpose": "Menu hover / scroll tick (designed UI sound).",
+   "loop": false,
+   "duration_s": 0.202,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.05,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -34.33,
+   "lufs_i": -33.1,
+   "lufs_method": "repeated x15 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 4000,
+   "real_recording": false,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Kpow Sounds - UI SOUNDPACKS",
+     "file": "UI_SoundPack11_Scroll_v09.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Kpow%20Sounds%20-%20UI%20SOUNDPACKS/UI_SoundPack11_Scroll_v09.wav",
+     "local": "sonniss/2015/Kpow Sounds - UI SOUNDPACKS/UI_SoundPack11_Scroll_v09.wav",
+     "region_s": [
+      0.47,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ui_select",
+   "file": "final/ui_select.opus",
+   "wav": "wav/ui_select.wav",
+   "category": "ui",
+   "purpose": "Menu confirm (designed UI sound).",
+   "loop": false,
+   "duration_s": 0.242,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.76,
+   "true_peak_dbtp": -2.8,
+   "rms_dbfs": -26.64,
+   "lufs_i": -23.5,
+   "lufs_method": "repeated x13 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 3995,
+   "real_recording": false,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Kpow Sounds - UI SOUNDPACKS",
+     "file": "UI_SoundPack8_Select_v2.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Kpow%20Sounds%20-%20UI%20SOUNDPACKS/UI_SoundPack8_Select_v2.wav",
+     "local": "sonniss/2015/Kpow Sounds - UI SOUNDPACKS/UI_SoundPack8_Select_v2.wav",
+     "region_s": [
+      0.47,
+      0.74
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ui_back",
+   "file": "final/ui_back.opus",
+   "wav": "wav/ui_back.wav",
+   "category": "ui",
+   "purpose": "Menu back (designed UI sound).",
+   "loop": false,
+   "duration_s": 0.254,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.96,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -24.08,
+   "lufs_i": -23.4,
+   "lufs_method": "repeated x12 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 4431,
+   "real_recording": false,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2015",
+     "pack": "Kpow Sounds - UI SOUNDPACKS",
+     "file": "UI_SoundPack11_Back_v1.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss/individual/Kpow%20Sounds%20-%20UI%20SOUNDPACKS/UI_SoundPack11_Back_v1.wav",
+     "local": "sonniss/2015/Kpow Sounds - UI SOUNDPACKS/UI_SoundPack11_Back_v1.wav",
+     "region_s": [
+      0.48,
+      0.76
+     ]
+    }
+   ]
+  },
+  {
+   "name": "whistle_long",
+   "file": "final/whistle_long.opus",
+   "wav": "wav/whistle_long.wav",
+   "category": "ui",
+   "purpose": "Referee whistle, one long note: kickoff.",
+   "loop": false,
+   "duration_s": 1.444,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.93,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -10.98,
+   "lufs_i": -7.9,
+   "lufs_method": "repeated x3 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 22386,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "The Chris Alan - Musical Oddities - Bells, Whistles, Horns, Percussion and More",
+     "file": "WHISTLE SAMABA SINGLE LONG NOTES VARIOUS STRENGTHS LENGTHS 02.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/The%20Chris%20Alan%20-%20Musical%20Oddities%20-%20Bells%2C%20Whistles%2C%20Horns%2C%20Percussion%20and%20More/WHISTLE%20SAMABA%20SINGLE%20LONG%20NOTES%20VARIOUS%20STRENGTHS%20LENGTHS%2002.wav",
+     "local": "sonniss/2018/The Chris Alan - Musical Oddities - Bells, Whistles, Horns, Percussion and More/WHISTLE SAMABA SINGLE LONG NOTES VARIOUS STRENGTHS LENGTHS 02.wav",
+     "region_s": [
+      2.78,
+      4.26
+     ]
+    }
+   ]
+  },
+  {
+   "name": "whistle_short",
+   "file": "final/whistle_short.opus",
+   "wav": "wav/whistle_short.wav",
+   "category": "ui",
+   "purpose": "Referee whistle, short: a restart after a goal.",
+   "loop": false,
+   "duration_s": 0.499,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.98,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -10.53,
+   "lufs_i": -7.5,
+   "lufs_method": "repeated x7 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 8227,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "The Chris Alan - Musical Oddities - Bells, Whistles, Horns, Percussion and More",
+     "file": "WHISTLE SAMABA SINGLE LONG NOTES VARIOUS STRENGTHS LENGTHS 02.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/The%20Chris%20Alan%20-%20Musical%20Oddities%20-%20Bells%2C%20Whistles%2C%20Horns%2C%20Percussion%20and%20More/WHISTLE%20SAMABA%20SINGLE%20LONG%20NOTES%20VARIOUS%20STRENGTHS%20LENGTHS%2002.wav",
+     "local": "sonniss/2018/The Chris Alan - Musical Oddities - Bells, Whistles, Horns, Percussion and More/WHISTLE SAMABA SINGLE LONG NOTES VARIOUS STRENGTHS LENGTHS 02.wav",
+     "region_s": [
+      0.12,
+      0.66
+     ]
+    }
+   ]
+  },
+  {
+   "name": "whistle_final",
+   "file": "final/whistle_final.opus",
+   "wav": "wav/whistle_final.wav",
+   "category": "ui",
+   "purpose": "Referee whistle, the longest note: full time.",
+   "loop": false,
+   "duration_s": 2.16,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.96,
+   "true_peak_dbtp": -2.9,
+   "rms_dbfs": -11.13,
+   "lufs_i": -8.0,
+   "lufs_method": "repeated x2 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 32557,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "The Chris Alan - Musical Oddities - Bells, Whistles, Horns, Percussion and More",
+     "file": "WHISTLE SAMABA SINGLE LONG NOTES VARIOUS STRENGTHS LENGTHS 02.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/The%20Chris%20Alan%20-%20Musical%20Oddities%20-%20Bells%2C%20Whistles%2C%20Horns%2C%20Percussion%20and%20More/WHISTLE%20SAMABA%20SINGLE%20LONG%20NOTES%20VARIOUS%20STRENGTHS%20LENGTHS%2002.wav",
+     "local": "sonniss/2018/The Chris Alan - Musical Oddities - Bells, Whistles, Horns, Percussion and More/WHISTLE SAMABA SINGLE LONG NOTES VARIOUS STRENGTHS LENGTHS 02.wav",
+     "region_s": [
+      11.22,
+      13.42
+     ]
+    }
+   ]
+  },
+  {
+   "name": "match_end_horn",
+   "file": "final/match_end_horn.opus",
+   "wav": "wav/match_end_horn.wav",
+   "category": "ui",
+   "purpose": "Final buzzer stand-in: one boat horn blast at full time.",
+   "loop": false,
+   "duration_s": 2.732,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -15.78,
+   "lufs_i": -14.9,
+   "lufs_method": "repeated x2 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 39268,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2019",
+     "pack": "Pole Position - Narrowboat Gardner 4LW 1960",
+     "file": "narrowboat_t23_var_sfx_horn_various_XY_RSM191.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2019/individual/Pole%20Position%20-%20Narrowboat%20Gardner%204LW%201960/narrowboat_t23_var_sfx_horn_various_XY_RSM191.wav",
+     "local": "sonniss/2019/Pole Position - Narrowboat Gardner 4LW 1960/narrowboat_t23_var_sfx_horn_various_XY_RSM191.wav",
+     "region_s": [
+      0.0,
+      2.75
+     ]
+    }
+   ]
+  },
+  {
+   "name": "overtime_horn",
+   "file": "final/overtime_horn.opus",
+   "wav": "wav/overtime_horn.wav",
+   "category": "ui",
+   "purpose": "Overtime sting: a hand-held air horn blast.",
+   "loop": false,
+   "duration_s": 3.238,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -2.76,
+   "true_peak_dbtp": -2.7,
+   "rms_dbfs": -16.2,
+   "lufs_i": -12.5,
+   "lufs_method": "file",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 47900,
+   "real_recording": true,
+   "sources": [
+    {
+     "library": "Freesound",
+     "pack": "",
+     "file": "blow yo adam f king horns!.wav",
+     "author": "laffik",
+     "licence": "CC0 1.0",
+     "licence_proof_url": "https://freesound.org/people/laffik/sounds/705658",
+     "url": "https://freesound.org/people/laffik/sounds/705658",
+     "note": "cut from the HQ MP3 preview (the original file needs a Freesound sign-in)",
+     "local": "raw/freesound/705658/705658_2305630-hq.mp3",
+     "region_s": [
+      0.44,
+      3.75
+     ]
+    }
+   ]
+  },
+  {
+   "name": "buzzer_electronic",
+   "file": "final/buzzer_electronic.opus",
+   "wav": "wav/buzzer_electronic.wav",
+   "category": "ui",
+   "purpose": "Short electronic buzzer beep (not an arena buzzer; see GAPS.md).",
+   "loop": false,
+   "duration_s": 0.62,
+   "channels": 1,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 96k",
+   "peak_dbfs": -3.14,
+   "true_peak_dbtp": -3.0,
+   "rms_dbfs": -12.73,
+   "lufs_i": -9.5,
+   "lufs_method": "repeated x5 (clip under 3 s)",
+   "wav_peak_dbfs": -3.0,
+   "bytes": 10699,
+   "real_recording": false,
+   "sources": [
+    {
+     "library": "Sonniss GDC Game Audio Bundle 2018",
+     "pack": "Airborne Sound - Beeps and Buzzers",
+     "file": "Beep,Buzz,Clean,Tight,Mid,x3.wav",
+     "licence": "Sonniss GDC Game Audio Bundle licence: royalty-free in games and media, no attribution needed; never redistributed as sound files; never used with AI tools",
+     "licence_proof_url": "https://sonniss.com/gdc-bundle-license/",
+     "url": "https://ftpmirror.your.org/pub/misc/sonniss2018/individual/Airborne%20Sound%20-%20Beeps%20and%20Buzzers/Beep%2CBuzz%2CClean%2CTight%2CMid%2Cx3.wav",
+     "local": "sonniss/2018/Airborne Sound - Beeps and Buzzers/Beep,Buzz,Clean,Tight,Mid,x3.wav",
+     "region_s": [
+      0.0,
+      0.62
+     ]
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "name": "black_diamond",
+   "file": "black_diamond.opus",
+   "title": "Black Diamond",
+   "author": "Joth",
+   "author_on_page": "Joth",
+   "purpose": "Match music: fast drum and bass, 143 BPM (author: made as a loop).",
+   "loop": false,
+   "duration_s": 201.46,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 128k",
+   "peak_dbfs": -1.13,
+   "true_peak_dbtp": -1.1,
+   "rms_dbfs": -17.88,
+   "lufs_i": -16.0,
+   "lra": 4.2,
+   "source_lufs_i": -14.0,
+   "source_true_peak_dbtp": 0.4,
+   "gain_applied_db": -2.0,
+   "peak_limiter": "none",
+   "source": {
+    "library": "OpenGameArt",
+    "file": "raw/black-diamond/Black Diamond.mp3",
+    "download_url": "https://opengameart.org/sites/default/files/Black%20Diamond.mp3"
+   },
+   "licence": "CC0 1.0",
+   "licences_listed_on_page": [
+    "CC0"
+   ],
+   "licence_proof_url": "https://opengameart.org/content/black-diamond",
+   "licence_checked": "2026-11-22",
+   "page_snapshot": "licence-proof/black-diamond.html",
+   "bytes": 3852375
+  },
+  {
+   "name": "elevate",
+   "file": "elevate.opus",
+   "title": "Elevate",
+   "author": "Fupi",
+   "author_on_page": "Fupi",
+   "purpose": "Match music: happy, energetic electronic at 174 BPM, with a quiet build at the start and a break in the middle.",
+   "loop": false,
+   "duration_s": 161.38,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 128k",
+   "peak_dbfs": -4.91,
+   "true_peak_dbtp": -4.9,
+   "rms_dbfs": -18.48,
+   "lufs_i": -16.0,
+   "lra": 16.0,
+   "source_lufs_i": -10.1,
+   "source_true_peak_dbtp": 0.4,
+   "gain_applied_db": -5.9,
+   "peak_limiter": "none",
+   "source": {
+    "library": "OpenGameArt",
+    "file": "raw/elevate/elevate.flac",
+    "download_url": "https://opengameart.org/sites/default/files/elevate.flac"
+   },
+   "licence": "CC0 1.0",
+   "licences_listed_on_page": [
+    "CC0"
+   ],
+   "licence_proof_url": "https://opengameart.org/content/elevate-instrument-tracks",
+   "licence_checked": "2026-11-22",
+   "page_snapshot": "licence-proof/elevate-instrument-tracks.html",
+   "bytes": 3038590
+  },
+  {
+   "name": "liquid_flame",
+   "file": "liquid_flame.opus",
+   "title": "Liquid Flame",
+   "author": "Of Far Different Nature",
+   "author_on_page": "Of Far Different Nature",
+   "purpose": "Match or menu music: electro house, about 126 BPM, loud and steady.",
+   "loop": false,
+   "duration_s": 220.8,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 128k",
+   "peak_dbfs": -6.61,
+   "true_peak_dbtp": -6.6,
+   "rms_dbfs": -16.32,
+   "lufs_i": -16.0,
+   "lra": 2.3,
+   "source_lufs_i": -8.3,
+   "source_true_peak_dbtp": -0.0,
+   "gain_applied_db": -7.7,
+   "peak_limiter": "none",
+   "source": {
+    "library": "OpenGameArt",
+    "file": "raw/liquid-flame/Of Far Different Nature - Liquid Flame (CC0).wav",
+    "download_url": "https://opengameart.org/sites/default/files/Of%20Far%20Different%20Nature%20-%20Liquid%20Flame%20%28CC0%29_0.wav"
+   },
+   "licence": "CC0 1.0",
+   "licences_listed_on_page": [
+    "CC0"
+   ],
+   "licence_proof_url": "https://opengameart.org/content/liquid-flame",
+   "licence_checked": "2026-11-22",
+   "page_snapshot": "licence-proof/liquid-flame.html",
+   "bytes": 4177723
+  },
+  {
+   "name": "lost_in_the_snow_wave",
+   "file": "lost_in_the_snow_wave.opus",
+   "title": "Lost in the Snow Wave",
+   "author": "hatmix",
+   "author_on_page": "hatmix",
+   "purpose": "Menu music: synthwave, about 120 BPM; 45 s quiet opening, then the full track (author: loopable).",
+   "loop": false,
+   "duration_s": 172.5,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 128k",
+   "peak_dbfs": -3.86,
+   "true_peak_dbtp": -3.1,
+   "rms_dbfs": -17.42,
+   "lufs_i": -16.0,
+   "lra": 13.9,
+   "source_lufs_i": -12.8,
+   "source_true_peak_dbtp": -0.5,
+   "gain_applied_db": -3.2,
+   "peak_limiter": "none",
+   "source": {
+    "library": "OpenGameArt",
+    "file": "raw/lost-in-the-snow-wave/lost_in_the_snow_wave.ogg",
+    "download_url": "https://opengameart.org/sites/default/files/lost_in_the_snow_wave.ogg"
+   },
+   "licence": "CC0 1.0",
+   "licences_listed_on_page": [
+    "CC0"
+   ],
+   "licence_proof_url": "https://opengameart.org/content/lost-in-the-snow-wave",
+   "licence_checked": "2026-11-22",
+   "page_snapshot": "licence-proof/lost-in-the-snow-wave.html",
+   "bytes": 3504959
+  },
+  {
+   "name": "hypnotic_chill",
+   "file": "hypnotic_chill.opus",
+   "title": "Hypnotic Chill (Extended 4 minute mix)",
+   "author": "cynicmusic (The Cynic Project)",
+   "author_on_page": "cynicmusic",
+   "purpose": "Calmer menu music: chilled drum and bass, four minutes.",
+   "loop": false,
+   "duration_s": 250.04,
+   "channels": 2,
+   "sample_rate": 48000,
+   "codec": "Opus in Ogg, 128k",
+   "peak_dbfs": -1.2,
+   "true_peak_dbtp": -1.0,
+   "rms_dbfs": -17.2,
+   "lufs_i": -16.0,
+   "lra": 7.5,
+   "source_lufs_i": -14.4,
+   "source_true_peak_dbtp": 1.8,
+   "gain_applied_db": -1.6,
+   "peak_limiter": "alimiter at -1.9 dBFS on the loudest peaks only",
+   "source": {
+    "library": "OpenGameArt",
+    "file": "raw/hypnotic-chill/2010_June_HypnoticChill_17.mp3",
+    "download_url": "https://opengameart.org/sites/default/files/2010_June_HypnoticChill_17.mp3"
+   },
+   "licence": "CC0 1.0",
+   "licences_listed_on_page": [
+    "CC0"
+   ],
+   "licence_proof_url": "https://opengameart.org/content/hypnotic-chill-extended-4-minute-mix",
+   "licence_checked": "2026-11-22",
+   "page_snapshot": "licence-proof/hypnotic-chill-extended-4-minute-mix.html",
+   "bytes": 4614646
+  }
+ ]
+}

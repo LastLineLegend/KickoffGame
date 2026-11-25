@@ -1,0 +1,34 @@
+{
+ "src": "sketchfab/31eb714969f746a3973671130d270366/scene.gltf",
+ "forward": "-Y",
+ "split": ".*",
+ "wheels": {
+  "tyres": ".*",
+  "auto": true,
+  "parts": ".*",
+  "cut_axle_pairs": true
+ },
+ "length": 3.8,
+ "max_width": 2.3,
+ "paint_from_texture": [
+  {
+   "material": "^material$",
+   "colors": [
+    [
+     211,
+     182,
+     89
+    ]
+   ],
+   "tol": 30,
+   "set": {
+    "Roughness": 0.4
+   }
+  }
+ ],
+ "material_set": {
+  "material": {
+   "rename": "atlas"
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "src": "sketchfab/b65fff8a01d34365b8f25025409f8bef/scene.gltf",
+ "forward": "-Y",
+ "delete": "Material\\.(021|017|018|001|019)_0|Cylinder\\.028_",
+ "wheels": {
+  "tyres": "Mishelin\\.003",
+  "parts": "^Cylinder\\.0(1[5-9]|2[0-9]|3[014])_"
+ },
+ "paint_from_texture": [
+  {
+   "material": "^Toyota_(yellow|Yellow_Roof)\\.0(03|04|05|01|09|10|11)$",
+   "colors": [
+    [
+     255,
+     218,
+     40
+    ]
+   ],
+   "hue": [
+    15,
+    62
+   ],
+   "min_sat": 0.4,
+   "min_val": 0.2,
+   "whole": true
+  }
+ ],
+ "paint": "^Toyota_Yellow_Roof\\.008$",
+ "paint_set": {
+  "Base Color": [
+   1.0,
+   0.701,
+   0.0212,
+   1.0
+  ]
+ },
+ "material_set": {
+  "Mishelin.003": {
+   "untexture": true,
+   "Base Color": [
+    0.012,
+    0.012,
+    0.014,
+    1.0
+   ],
+   "Roughness": 0.85,
+   "rename": "tyre"
+  },
+  "Mishelin.004": {
+   "rename": "rubber_dark"
+  },
+  "Material.007": {
+   "Transmission Weight": 0.0,
+   "rename": "lens_tint"
+  },
+  "Rezinki.001": {
+   "rename": "window_seal"
+  },
+  "GlassPickUp.001": {
+   "rename": "glass"
+  },
+  "Stops.002": {
+   "rename": "tail_light"
+  },
+  "Material.010": {
+   "rename": "number_plate"
+  },
+  "Material.016": {
+   "rename": "chrome"
+  },
+  "Material.014": {
+   "rename": "metal_light"
+  },
+  "Material.015": {
+   "rename": "metal_dark"
+  },
+  "Material.012": {
+   "rename": "wheel_metal"
+  },
+  "Material.011": {
+   "rename": "hub_light"
+  },
+  "Material.013": {
+   "rename": "light"
+  }
+ },
+ "length": 4.2,
+ "max_width": 2.3
+}
