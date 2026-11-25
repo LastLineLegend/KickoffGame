@@ -212,13 +212,10 @@ export class Ui implements Subsystem {
     this.closeMenus();
   }
 
+  // Every mode starts at once (blendi, 2026-11-25: "let them get straight in"); How to play is on the title menu
+  // for whoever wants it, and nobody is asked first.
   private begin(run: () => void): void {
-    if (this.prefs.onboarded) {
-      run();
-      return;
-    }
-    this.afterTutorial = run;
-    this.open('firstrun');
+    run();
   }
   private startMatch(): void {
     const g = this.game;
@@ -309,20 +306,6 @@ export class Ui implements Subsystem {
           items: [
             ...carItem,
             btn('start', 'Start', () => this.begin(() => this.startFreeplay()), true),
-          ],
-        };
-      case 'firstrun':
-        return {
-          id, title: 'First time?', layout: 'center', back, hints: ['move', 'select', 'back'],
-          items: [
-            btn('howto', 'How to play', () => this.startTutorial(), true),
-            btn('skip', 'Skip', () => {
-              p.onboarded = true;
-              this.savePrefs();
-              const next = this.afterTutorial;
-              this.afterTutorial = null;
-              next?.();
-            }),
           ],
         };
       case 'pause': {

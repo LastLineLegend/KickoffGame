@@ -24,7 +24,10 @@ const INIT = () => {
   requestAnimationFrame(f);
   const watch = setInterval(() => {
     const b = document.getElementById('boot');
-    if (!L.lift && (!b || b.classList.contains('off'))) L.lift = Math.round(performance.now());
+    // the game's own record of when its cover lifted (an early check can run before the cover is even parsed)
+    const own = window.__loadTimes?.lift;
+    if (!L.lift && own) L.lift = own;
+    else if (!L.lift && b && b.classList.contains('off')) L.lift = Math.round(performance.now());
     if (!L.ready && window.__ready) window.__ready.then(() => { if (!L.ready) L.ready = Math.round(performance.now()); });
     if (L.lift && L.ready) clearInterval(watch);
   }, 10);
