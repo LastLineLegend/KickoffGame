@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import { guard as noPointerLock } from './no-pointer-lock.mjs';
 noPointerLock(chromium);
 export const CHROME = process.env.CHROME ?? process.env.PATCH_CHROME ?? undefined;
-export const ARGS = ['--mute-audio', '--ignore-gpu-blocklist', '--use-angle=d3d11', '--enable-gpu', '--disable-background-timer-throttling', '--disable-renderer-backgrounding'];
+export const ARGS = ['--mute-audio', '--ignore-gpu-blocklist', process.platform === 'darwin' ? '--use-angle=metal' : '--use-angle=d3d11', '--enable-gpu', '--disable-background-timer-throttling', '--disable-renderer-backgrounding'];
 export const URL_BASE = process.env.GAME_URL ?? 'http://127.0.0.1:5580/';
 export async function open({ width = 1280, height = 720, query = '' } = {}) {
   const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ARGS });

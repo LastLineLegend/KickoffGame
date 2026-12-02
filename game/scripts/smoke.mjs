@@ -2,7 +2,9 @@
 import { open, arg } from './lib.mjs';
 let failed = 0;
 const check = (name, ok, detail = '') => { console.log(`${ok ? 'pass' : 'FAIL'} ${name} ${detail}`); if (!ok) failed++; };
-for (const [label, query] of [['free play', ''], ['match 3v3', '?mode=match&team=3']]) {
+// SMOKE_QUERY adds address flags to both, e.g. SMOKE_QUERY='&q=low'
+const extra = process.env.SMOKE_QUERY ?? '';
+for (const [label, query] of [['free play', '?' + extra.replace(/^[?&]/, '')], ['match 3v3', '?mode=match&team=3' + (extra ? '&' + extra.replace(/^[?&]/, '') : '')]]) {
   const { browser, page, errors } = await open({ query, width: 1920, height: 1080 });
   await page.evaluate(() => { const g = window.__game; g.menuOpen = false; g.paused = false; g.input.script = (t) => ({ throttle: 1, boost: (t % 400) < 250, steer: Math.sin(t / 90) * 0.6, jump: (t % 300) < 10, ballCam: (t % 600) < 6 }); });
   const t0 = await page.evaluate(() => window.__game.world.tick);

@@ -18,7 +18,13 @@ runs without them: the build lists the sounds that are there and the game asks o
   `?manual=1` (no clock: `window.__game.stepFrames(n)` moves it on, for tools and stills), `?mode=match&team=1..3`,
   `?online` / `?localrooms` (online play on Patch's rooms, or between windows on one PC), `?nofx`, `?noaudio`,
   `?noui`, `?nobot`, `?nopost` (leave an add-on out), `?warmlog` (what the loading warm-up missed),
-  `?autoslow=<ms>` (fakes a slow PC for Auto quality).
+  `?autoslow=<ms>` and `?gpuslow=<n>` (fake a slow processor or a slow graphics chip for Auto quality; while running,
+  `window.__autoqGpuSlow = n`), `?autoqlog` (Auto quality's line a second; `window.__autoq` is what it sees and did),
+  `?autostart=<rung>` (start Auto on a rung of resolution), `?oldbuffers` (the finishing pass's former buffers, to compare).
+- Auto quality (`src/render/autoquality.ts` measures, `src/render/autoctl.ts` decides, `tests/autoq.test.ts`): it
+  learns the display's rate, times each frame's JavaScript and GPU work, changes resolution (and on displays of 120 Hz
+  or more, every other frame) within seconds, down and back up, ignores frames the page's host holds back, and keeps
+  what a visit settled on per graphics chip in `carball.auto.v2`. Tiers change only between visits.
 - `window.__game` holds the game: its world, match, bundle (renderer, scene, camera) and systems.
 
 ## Check
@@ -34,7 +40,12 @@ the real mouse: keep both in any new tool. Most need the dev server (`npm run de
 | `node scripts/net/handover.mjs` | How a host leaving looks on screen |
 | `node scripts/perf/load.mjs [--cpu 4] [--net]` | A first visit: every long task, when the cover lifts, hitches after it |
 | `node scripts/perf/warmlog.mjs` | Shaders or pictures the warm-up missed (they would freeze the first frames) |
-| `node scripts/perf/counts.mjs`, `autoq.mjs` | What a frame draws on each tier; Auto quality stepping down on a slowed PC |
+| `node scripts/perf/counts.mjs` | What a frame draws on each tier |
+| `node scripts/perf/play.mjs [--pos x,y] [--json f]` | Frame times as a player gets them: a visible browser on the real clock, a 3v3 boosting and flying; frame p50/p95/p99, late frames, JavaScript and GPU time a frame, garbage |
+| `node scripts/perf/autoq.mjs [--only 1,2,3,4,5]` | Auto quality live: quiet, other programs loading the GPU, a page held back, the next visit, a slow graphics chip |
+| `node scripts/perf/gpuhog.mjs`, `garbage.mjs` | A stand-in for another program using the GPU hard; where the garbage comes from (dev server) |
+| `node scripts/perf/lookups.mjs [--q medium]` | Draw calls with and without the sun's shadow pass, and shader programs looked up per frame (a material changed every frame) |
+| `node scripts/perf/stills.mjs --out dir`, `stilldiff.py a b` | Stills of the same moments before and after a change, and how far apart they are |
 | `node scripts/smoke.mjs` | A built copy loads and plays a 3v3 at speed |
 
 ## Rules that keep it right
