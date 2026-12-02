@@ -329,7 +329,9 @@ export class StadiumScreens implements Subsystem {
 
   frame(game: Game, dt: number): void {
     if (!this.found) {
-      if (this.tries++ % 30 === 0) this.attach(game);
+      // every frame while loading, so the screens have their material before the warm-up compiles the scene (looked
+      // for only every 30th frame, they could miss it and build their shader on the first frame shown)
+      if (game.drawHeld || this.tries++ % 30 === 0) this.attach(game);
       if (!this.found) return;
     }
     // the goal clock runs on the game's time, as the blast does: the slow motion after a goal and a replay's speed

@@ -43,7 +43,11 @@ the real mouse: keep both in any new tool. Most need the dev server (`npm run de
 | `node scripts/perf/counts.mjs` | What a frame draws on each tier |
 | `node scripts/perf/play.mjs [--pos x,y] [--json f]` | Frame times as a player gets them: a visible browser on the real clock, a 3v3 boosting and flying; frame p50/p95/p99, late frames, JavaScript and GPU time a frame, garbage |
 | `node scripts/perf/autoq.mjs [--only 1,2,3,4,5]` | Auto quality live: quiet, other programs loading the GPU, a page held back, the next visit, a slow graphics chip |
+| `node scripts/perf/long.mjs [--secs 180]` | A long match with the computer playing every car: every late frame with what was going on (play, goal, replay), shaders built mid-game, the heap |
 | `node scripts/perf/gpuhog.mjs`, `garbage.mjs` | A stand-in for another program using the GPU hard; where the garbage comes from (dev server) |
+
+`play.mjs`, `autoq.mjs` and `long.mjs` open a visible window and `gpuhog.mjs` holds the GPU at full load: on a computer
+someone is working on, ask first.
 | `node scripts/perf/lookups.mjs [--q medium]` | Draw calls with and without the sun's shadow pass, and shader programs looked up per frame (a material changed every frame) |
 | `node scripts/perf/stills.mjs --out dir`, `stilldiff.py a b` | Stills of the same moments before and after a change, and how far apart they are |
 | `node scripts/smoke.mjs` | A built copy loads and plays a 3v3 at speed |
