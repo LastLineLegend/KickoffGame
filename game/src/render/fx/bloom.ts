@@ -323,6 +323,36 @@ export class Finish {
       ]),
     });
     composer.addPass(new EffectPass(camera, bloom, finish));
+    if (!this.params.has('oldbuffers')) this.lighten(composer);
+  }
+
+  // The composer gives every buffer what the scene's needs: 4x multisampling and a depth buffer, and it copies the
+  // scene's depth into a third target for the contact shade. Only the scene needs them. The step after it (the shade
+  // and the clamp) draws one full-screen triangle, where multisampling smooths nothing and depth is never read, yet
+  // it paid for writing and resolving both: about a third of the whole finishing pass. So that buffer is plain (one
+  // sample, no depth), and the contact shade reads the scene's own depth, resolved from the multisampled buffer, the
+  // same values the copy held. The picture is the same. (?oldbuffers keeps the composer's own, for comparing.)
+  private lighten(composer: EffectComposer): void {
+    const C = composer as unknown as { inputBuffer: THREE.WebGLRenderTarget; outputBuffer: THREE.WebGLRenderTarget; depthRenderTarget: THREE.WebGLRenderTarget | null };
+    const old = C.outputBuffer;
+    const plain = new THREE.WebGLRenderTarget(Math.max(1, old.width), Math.max(1, old.height), {
+      type: THREE.HalfFloatType, samples: 0, depthBuffer: false, stencilBuffer: false,
+      minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false,
+    });
+    plain.texture.name = 'EffectComposer.Buffer';
+    old.depthTexture?.dispose();
+    old.dispose();
+    C.outputBuffer = plain;
+    // the contact shade reads the scene buffer's depth (nothing draws into that buffer between the scene and the shade:
+    // the heat shimmer that may write into it comes after)
+    const input = C.inputBuffer;
+    if (this.shadePass && input.depthTexture && this.renderPass) {
+      this.renderPass.needsDepthBlit = false;
+      this.shadePass.setDepthTexture(input.depthTexture);
+      C.depthRenderTarget?.depthTexture?.dispose();
+      C.depthRenderTarget?.dispose();
+      C.depthRenderTarget = null;
+    }
   }
 
   setLevel(level: FinishLevel): void {
