@@ -24,6 +24,7 @@ import type { Car } from '../sim/car.ts';
 import { CM } from '../sim/consts.ts';
 import { World } from '../sim/world.ts';
 import { liveTier } from '../game/settings.ts';
+import { shadowCascade } from './pitch/sun.ts';
 
 export const CAR_SLUGS = ['box-hatch', 'cartoon-sports', 'rally-hatch', 'cartoon-suv', 'toon-muscle', 'offroad'] as const;
 // the cars in the game for now: only the Hatch (blendi, 2026-11-24); the others stay in the project for later and load
@@ -65,6 +66,7 @@ const EMITTER_INTENSITY = 3;
 const TAIL_INTENSITY = 0.9;
 const GLOW_INTENSITY = 4.2;
 const THRUSTER_INTENSITY = 0.85;
+const WHITE_HOT = new THREE.Color(1, 0.86, 1); // the boost holes' lenses while boosting (setHoles)
 
 // Crisp reflections without the stadium's mottle. The stadium picture the cars reflect is tiny on purpose (sharper,
 // the crowd shows on blue paint as orange speckle), so a lacquer reflecting it is a soft blur. Paint's clear coat, the
@@ -210,6 +212,126 @@ function finish(mat: THREE.Material, low: boolean): THREE.Material {
   return sm;
 }
 
+// ---- the sun's shadow ----
+// A car is some twenty meshes, and each one casting its own shadow cost a draw call in each of the sun's two shadow
+// maps. Instead, the parts under each node that moves on its own (the body, each wheel: they steer, spin and ride the
+// suspension apart) are merged into one positions-only caster, the only thing of the car that casts. Casters are never
+// drawn in the picture itself: three culls with intersectsFrustum for the picture and for every shadow map alike, and a
+// caster answers only the sun's maps. (Not frustumCulled = false, then: that would draw it everywhere.)
+// The caster draws both faces, as every part of a body does (see load()); the few one-sided parts (the lamp covers)
+// lie inside the body's outline as the sun sees it, so the shadow is the same.
+const CASTER_MATERIAL = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, colorWrite: false, depthWrite: false });
+CASTER_MATERIAL.name = 'car-shadow';
+class ShadowCaster extends THREE.Mesh {
+  override intersectsFrustum(frustum: THREE.Frustum | THREE.FrustumArray): boolean {
+    return shadowCascade(frustum) >= 0 && super.intersectsFrustum(frustum);
+  }
+}
+// a part three would draw into the shadow with its plain depth material, whole, so it can go into a merged caster
+const plainCaster = (o: THREE.Object3D): o is THREE.Mesh => {
+  const m = o as THREE.Mesh;
+  if (!m.isMesh || !m.castShadow || !m.visible || m.children.length || (m as THREE.SkinnedMesh).isSkinnedMesh || (m as THREE.InstancedMesh).isInstancedMesh) return false;
+  if (o.name.endsWith('_caliper') || Array.isArray(m.material) || !m.material.visible) return false; // calipers never cast (see make())
+  const mat = m.material as THREE.MeshStandardMaterial;
+  if (mat.alphaTest > 0 || mat.alphaToCoverage || mat.displacementMap || mat.clippingPlanes?.length) return false;
+  const g = m.geometry;
+  return !!g.attributes.position && !Object.keys(g.morphAttributes).length && g.drawRange.start === 0 && g.drawRange.count === Infinity;
+};
+const IDENTITY = new THREE.Matrix4();
+type Positions = THREE.BufferAttribute | THREE.InterleavedBufferAttribute;
+const rawOf = (a: Positions): { array: THREE.TypedArray; stride: number; offset: number } => {
+  const il = a as THREE.InterleavedBufferAttribute;
+  return il.isInterleavedBufferAttribute ? { array: il.data.array, stride: il.data.stride, offset: il.offset } : { array: a.array as THREE.TypedArray, stride: a.itemSize, offset: 0 };
+};
+// The caster keeps the parts' points as they are stored (the car files hold them as 16-bit numbers, padded to four), so
+// it is drawn from exactly the same points, and measuring a wheel with it (make()) gives the same size. Parts stored
+// differently, or placed apart under their node, are merged as plain floats.
+function mergePositions(parts: THREE.Mesh[]): THREE.BufferGeometry {
+  const first = parts[0].geometry.attributes.position as Positions;
+  let verts = 0, ids = 0;
+  for (const p of parts) {
+    p.updateMatrix();
+    const n = p.geometry.attributes.position.count;
+    verts += n;
+    ids += p.geometry.index ? p.geometry.index.count : n;
+  }
+  const same = parts.every((p) => {
+    const a = p.geometry.attributes.position as Positions;
+    return a.itemSize === 3 && a.normalized === first.normalized && rawOf(a).array.constructor === rawOf(first).array.constructor && p.matrix.equals(IDENTITY);
+  });
+  const stride = same && rawOf(first).stride === 4 ? 4 : 3;
+  const Ctor = (same ? rawOf(first).array.constructor : Float32Array) as new (n: number) => THREE.TypedArray;
+  const pos = new Ctor(verts * stride);
+  const index = verts > 65535 ? new Uint32Array(ids) : new Uint16Array(ids);
+  const v = new THREE.Vector3();
+  let vo = 0, io = 0;
+  for (const p of parts) {
+    const a = p.geometry.attributes.position as Positions;
+    if (same) {
+      const { array, stride: s, offset } = rawOf(a);
+      for (let i = 0; i < a.count; i++) for (let k = 0; k < 3; k++) pos[(vo + i) * stride + k] = array[i * s + offset + k];
+    } else {
+      for (let i = 0; i < a.count; i++) v.fromBufferAttribute(a, i).applyMatrix4(p.matrix).toArray(pos, (vo + i) * 3);
+    }
+    const ix = p.geometry.index;
+    const n = ix ? ix.count : a.count;
+    for (let i = 0; i < n; i++) index[io + i] = vo + (ix ? ix.getX(i) : i);
+    io += n;
+    vo += a.count;
+  }
+  const normalized = same && first.normalized;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', stride === 4
+    ? new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(pos, 4), 3, 0, normalized)
+    : new THREE.BufferAttribute(pos, 3, normalized));
+  geo.setIndex(new THREE.BufferAttribute(index, 1));
+  geo.computeBoundingSphere();
+  return geo;
+}
+function addShadowCasters(root: THREE.Object3D): void {
+  const sets: { parent: THREE.Object3D; parts: THREE.Mesh[] }[] = [];
+  root.traverse((o) => {
+    const parts = o.children.filter(plainCaster);
+    if (parts.length > 1) sets.push({ parent: o, parts });
+  });
+  for (const { parent, parts } of sets) {
+    const caster = new ShadowCaster(mergePositions(parts), CASTER_MATERIAL);
+    caster.name = parent.name + '_shadow';
+    caster.castShadow = true;
+    caster.receiveShadow = false;
+    caster.userData.shadowCaster = true;
+    parent.add(caster);
+    for (const p of parts) p.castShadow = false;
+  }
+}
+
+// A see-through material drawn from both sides is drawn by three in two passes, back faces then front, flipping the
+// material's side and marking it changed each time, so its shader program is looked up twice a frame. The same two
+// passes, kept apart: two materials, back and front, over the same triangles (two groups, back first, drawn one
+// straight after the other as they share their place in the sort).
+function splitTwoSided(root: THREE.Object3D): void {
+  const split = new Map<THREE.Material, THREE.Material[]>();
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || Array.isArray(m.material)) return;
+    const mat = m.material;
+    if (!mat.transparent || mat.side !== THREE.DoubleSide || mat.forceSinglePass) return;
+    let pair = split.get(mat);
+    if (!pair) {
+      const back = mat.clone(), front = mat.clone();
+      back.side = THREE.BackSide;
+      front.side = THREE.FrontSide;
+      split.set(mat, pair = [back, front]);
+    }
+    const g = m.geometry;
+    const n = g.index ? g.index.count : g.attributes.position.count;
+    g.clearGroups();
+    g.addGroup(0, n, 0);
+    g.addGroup(0, n, 1);
+    m.material = pair;
+  });
+}
+
 export class CarLibrary {
   private templates = new Map<string, Template>();
   // light copies of the exact bodies (cars/<slug>-lod.glb: same nodes and materials, about half the triangles), for
@@ -246,6 +368,8 @@ export class CarLibrary {
           m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material);
         }
       });
+      addShadowCasters(gltf.scene);
+      splitTwoSided(gltf.scene);
       return { scene: gltf.scene, length: size.z, width: size.x, height: size.y };
     };
     await Promise.all(slugs.map(async (slug) => {
@@ -308,7 +432,7 @@ export class CarLibrary {
     };
     model.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (!m.isMesh) return;
+      if (!m.isMesh || m.userData.shadowCaster) return; // casters share one material, never drawn
       const swap = (mat: THREE.Material): THREE.Material => {
         let c = mats.get(mat);
         if (!c) {
@@ -335,8 +459,9 @@ export class CarLibrary {
     }
     const lit = new THREE.Color();
     root.userData.setHoles = (level: number, hot: number, r: number, g: number, b: number): void => {
+      if (!lenses.length) return;
+      lit.setRGB(r, g, b).lerp(WHITE_HOT, 0.85 * hot);
       for (const { m, base } of lenses) {
-        lit.setRGB(r, g, b).lerp(new THREE.Color(1, 0.86, 1), 0.85 * hot);
         m.emissive.copy(base).lerp(lit, Math.min(1, level * 1.4));
         m.emissiveIntensity = THRUSTER_INTENSITY + level * 5.5;
       }

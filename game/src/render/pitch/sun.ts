@@ -32,7 +32,18 @@ const _z = new THREE.Vector3();
 const _c = new THREE.Vector3();
 const _fwd = new THREE.Vector3();
 
+// Which shadow map each of the sun's frustums draws (0 near, 1 far). three culls with object.intersectsFrustum both for the
+// picture and for every shadow map, so a mesh that answers only these frustums casts a shadow without being drawn
+// (render/cars.ts: the cars' shadow casters).
+const CASCADE_OF = new WeakMap<object, number>();
+export const shadowCascade = (frustum: object): number => CASCADE_OF.get(frustum) ?? -1;
+
 export class PitchSunShadow extends SunLightShadow {
+  constructor() {
+    super();
+    (this as unknown as Internals)._frustums.forEach((f, i) => CASCADE_OF.set(f, i));
+  }
+
   nearRadius = NEAR_RADIUS;
   biasMetres = 0.012;
   // how far the near map reaches, as view depth (set each frame from the field of view)
