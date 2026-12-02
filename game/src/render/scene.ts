@@ -6,7 +6,7 @@ import { linkPmrem } from './warm.ts';
 import type { SunLight } from 'three/addons/lights/SunLight.js';
 import { ARENA_CM, buildArenaParts } from './arenaMesh.ts';
 import { BALL } from '../sim/consts.ts';
-import { liveTier, loadSettings, readAutoTier } from '../game/settings.ts';
+import { gpuName, liveTier, loadSettings, readAutoState } from '../game/settings.ts';
 import { MAX_OCCLUDERS, createGrassMaterial, createOccluders, loadGrassTextures, setGrassDetail } from './pitch/grass.ts';
 import { type ShellMaterials, createShellMaterials, setShellDetail, setShellSky, setShellSun } from './pitch/shell.ts';
 import { createTrimMaterials } from './pitch/trim.ts';
@@ -289,22 +289,17 @@ const TIERS: Record<Quality, Tier> = {
   high: { shadow: 3072, shadowRadius: queryNumber('shadowsoft', 3), anisotropy: 16, pixelRatio: 2, pixels: 2560 * 1440 * 1.15, detail: true },
 };
 
-// Auto's first tier on a PC: what it learned on an earlier visit, else a guess from the graphics chip's name
-// (software drawing gets 'low', a chip built into the processor 'medium', a separate card 'high')
+// Auto's first tier on a computer: what it learned on an earlier visit with this graphics chip (up or down: see
+// render/autoctl.ts), else a guess from the chip's name (software drawing gets 'low', a chip built into the processor
+// 'medium', a separate card 'high')
+export function guessTier(name: string): Quality {
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) return 'low';
+  if (/intel|uhd|iris|mali|adreno|powervr|videocore|apple gpu|apple m\d/i.test(name)) return 'medium';
+  return 'high';
+}
 function startTier(renderer: THREE.WebGLRenderer): Quality {
-  let guess: Quality = 'high';
-  try {
-    const gl = renderer.getContext();
-    const info = gl.getExtension('WEBGL_debug_renderer_info');
-    const name = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
-    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) guess = 'low';
-    else if (/intel|uhd|iris|mali|adreno|powervr|videocore|apple gpu|apple m\d/i.test(name)) guess = 'medium';
-  } catch {
-    // keep the guess
-  }
-  const learned = readAutoTier();
-  const order: Quality[] = ['low', 'medium', 'high'];
-  return learned && order.indexOf(learned) < order.indexOf(guess) ? learned : guess;
+  const name = gpuName(renderer.getContext());
+  return readAutoState(name)?.tier ?? guessTier(name);
 }
 
 function ballTexture(): THREE.CanvasTexture {

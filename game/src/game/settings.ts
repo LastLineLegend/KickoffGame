@@ -43,22 +43,40 @@ export const defaultSettings = (): Settings => ({
 
 const KEY = 'carball.settings.v1';
 
-// What Auto learned on this PC: the tier a visit ended up needing, used as the next visit's start (render/autoquality.ts)
+// What Auto learned on this computer (render/autoquality.ts, render/autoctl.ts): the tier, resolution rung and frame
+// rate divider the last visit settled on, whether that tier was a step up still to prove, and the tiers it failed on
+// lately, all for one graphics chip (another chip, as on a laptop that switches, starts afresh). The next visit starts
+// from it, and it moves up as well as down.
 export type Tier = 'low' | 'medium' | 'high';
-const TIER_KEY = 'carball.autoTier';
-export function readAutoTier(): Tier | null {
+export type AutoState = { gpu: string; tier: Tier; idx: number; divider: number; failed: { tier: Tier; at: number }[]; up: boolean; at: number };
+const AUTO_KEY = 'carball.auto.v2';
+const OLD_TIER_KEY = 'carball.autoTier'; // what the first Auto kept: one-way, and fooled by a page held back, so dropped
+const isTier = (v: unknown): v is Tier => v === 'low' || v === 'medium' || v === 'high';
+export function readAutoState(gpu: string): AutoState | null {
   try {
-    const v = localStorage.getItem(TIER_KEY);
-    return v === 'low' || v === 'medium' || v === 'high' ? v : null;
+    const o = JSON.parse(localStorage.getItem(AUTO_KEY) ?? 'null');
+    if (!o || o.gpu !== gpu || !isTier(o.tier)) return null;
+    const failed = Array.isArray(o.failed) ? o.failed.filter((f: { tier?: unknown; at?: unknown }) => f && isTier(f.tier) && Number.isFinite(f.at)) : [];
+    return { gpu, tier: o.tier, idx: Number(o.idx) || 0, divider: Number(o.divider) || 1, failed, up: o.up === true, at: Number(o.at) || 0 };
   } catch {
     return null;
   }
 }
-export function writeAutoTier(t: Tier): void {
+export function writeAutoState(s: AutoState): void {
   try {
-    localStorage.setItem(TIER_KEY, t);
+    localStorage.setItem(AUTO_KEY, JSON.stringify(s));
+    localStorage.removeItem(OLD_TIER_KEY);
   } catch {
     // storage unavailable
+  }
+}
+// the graphics chip's name, as the browser gives it ('' when it won't)
+export function gpuName(gl: WebGLRenderingContext | WebGL2RenderingContext): string {
+  try {
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    return String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+  } catch {
+    return '';
   }
 }
 // the tier the scene started on (the cars read it as they load)
