@@ -5,7 +5,7 @@ import { type Car, type Controls, noControls } from '../sim/car.ts';
 import { arenaDistance } from '../sim/arena.ts';
 import * as K from '../sim/consts.ts';
 import { World, type WorldEvent } from '../sim/world.ts';
-import { type M3, type Quat, type V3, add, len, m3Col, norm, quatNorm, quatToM3, scale, v3 } from '../sim/vec.ts';
+import { type M3, type Quat, type V3, add, len, m3Col, norm, quatToM3, scale, v3 } from '../sim/vec.ts';
 import { ChaseCamera, type View } from './camera.ts';
 import { Input, type PlayerInput } from './input.ts';
 import { Match, type MatchEvent, type MatchMode } from './match.ts';
@@ -30,11 +30,30 @@ export type CarVisual = {
 // How far a drawn wheel may hang below where it rests when the car leaves the ground (metres, model space).
 const WHEEL_DROOP_M = 0.04;
 export const toThree = (v: V3, s = SIM_TO_M): THREE.Vector3 => new THREE.Vector3(v.x * s, v.z * s, v.y * s);
-const lerpV = (a: V3, b: V3, t: number): V3 => v3(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t);
-const nlerpQ = (a: Quat, b: Quat, t: number): Quat => {
+// render()'s poses, written into objects that are kept: nothing is allocated per frame
+const lerpVTo = (a: V3, b: V3, t: number, out: V3): V3 => {
+  out.x = a.x + (b.x - a.x) * t; out.y = a.y + (b.y - a.y) * t; out.z = a.z + (b.z - a.z) * t;
+  return out;
+};
+// between two orientations (normalised lerp), as a rotation matrix (quatNorm and quatToM3's arithmetic)
+const poseRotTo = (a: Quat, b: Quat, t: number, out: M3): M3 => {
   const d = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
   const s = d < 0 ? -1 : 1;
-  return quatNorm({ x: a.x + (b.x * s - a.x) * t, y: a.y + (b.y * s - a.y) * t, z: a.z + (b.z * s - a.z) * t, w: a.w + (b.w * s - a.w) * t });
+  const qx = a.x + (b.x * s - a.x) * t, qy = a.y + (b.y * s - a.y) * t, qz = a.z + (b.z * s - a.z) * t, qw = a.w + (b.w * s - a.w) * t;
+  const l = Math.sqrt(qx * qx + qy * qy + qz * qz + qw * qw) || 1;
+  const x = qx / l, y = qy / l, z = qz / l, w = qw / l;
+  const xx = x * x, yy = y * y, zz = z * z, xy = x * y, xz = x * z, yz = y * z, wx = w * x, wy = w * y, wz = w * z;
+  out[0] = 1 - 2 * (yy + zz); out[1] = 2 * (xy - wz); out[2] = 2 * (xz + wy);
+  out[3] = 2 * (xy + wz); out[4] = 1 - 2 * (xx + zz); out[5] = 2 * (yz - wx);
+  out[6] = 2 * (xz - wy); out[7] = 2 * (yz + wx); out[8] = 1 - 2 * (xx + yy);
+  return out;
+};
+// a drawn body's orientation (its forward, right and up are the matrix's columns) onto a three.js object
+const basisX = new THREE.Vector3(), basisY = new THREE.Vector3(), basisZ = new THREE.Vector3(), basis = new THREE.Matrix4();
+const ballRot: M3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+const setTurn = (q: THREE.Quaternion, m: M3): void => {
+  basis.makeBasis(basisX.set(-m[1], -m[7], -m[4]), basisY.set(m[2], m[8], m[5]), basisZ.set(m[0], m[6], m[3]));
+  q.setFromRotationMatrix(basis);
 };
 
 export type GameOptions = { mode: MatchMode; teamSize: 1 | 2 | 3; botSkill: number; unlimitedBoost: boolean };
@@ -643,14 +662,11 @@ export class Game {
       const car = this.world.cars[i];
       const vis = this.visuals[i];
       vis.root.visible = !car.isDemoed;
-      const pos = lerpV(vis.prev.pos, vis.cur.pos, alpha);
-      const m = quatToM3(nlerpQ(vis.prev.quat, vis.cur.quat, alpha));
-      vis.pos = pos;
-      vis.rot = m;
-      const f = m3Col(m, 0), r = m3Col(m, 1), u = m3Col(m, 2);
-      const mat = new THREE.Matrix4().makeBasis(new THREE.Vector3(-r.x, -r.z, -r.y), new THREE.Vector3(u.x, u.z, u.y), new THREE.Vector3(f.x, f.z, f.y));
-      vis.root.quaternion.setFromRotationMatrix(mat);
-      vis.root.position.copy(toThree(pos));
+      // (vis.pos and vis.rot are this visual's own, rewritten in place: what reads them reads them in this frame)
+      const pos = lerpVTo(vis.prev.pos, vis.cur.pos, alpha, vis.pos);
+      const m = poseRotTo(vis.prev.quat, vis.cur.quat, alpha, vis.rot);
+      setTurn(vis.root.quaternion, m);
+      vis.root.position.set(pos.x * SIM_TO_M, pos.z * SIM_TO_M, pos.y * SIM_TO_M);
       for (let w = 0; w < 4; w++) {
         const wh = car.wheels[w];
         const node = vis.steer[w];
@@ -675,17 +691,11 @@ export class Game {
       }
     }
     // ball
-    const bp = lerpV(this.ballPrev.pos, this.ballCur.pos, alpha);
-    this.ballPos = bp;
+    const bp = lerpVTo(this.ballPrev.pos, this.ballCur.pos, alpha, this.ballPos);
     B.ball.visible = !this.world.ballGone;
     B.ballShadow.visible = !this.world.ballGone;
-    B.ball.position.copy(toThree(bp));
-    {
-      const m = quatToM3(nlerpQ(this.ballPrev.quat, this.ballCur.quat, alpha));
-      const f = m3Col(m, 0), r = m3Col(m, 1), u = m3Col(m, 2);
-      const mat = new THREE.Matrix4().makeBasis(new THREE.Vector3(-r.x, -r.z, -r.y), new THREE.Vector3(u.x, u.z, u.y), new THREE.Vector3(f.x, f.z, f.y));
-      B.ball.quaternion.setFromRotationMatrix(mat);
-    }
+    B.ball.position.set(bp.x * SIM_TO_M, bp.z * SIM_TO_M, bp.y * SIM_TO_M);
+    setTurn(B.ball.quaternion, poseRotTo(this.ballPrev.quat, this.ballCur.quat, alpha, ballRot));
     B.ballShadow.position.set(bp.x * SIM_TO_M, 0.03, bp.y * SIM_TO_M);
 
     // camera

@@ -95,6 +95,9 @@ export class BallMarker {
   private linePos: THREE.BufferAttribute;
   private s = { h: 0, w: 0 };
   private lineA = 0;
+  // the ground point the grid was last laid for (it depends on nothing else), and whether its fades are all 1
+  private gridX = NaN; private gridY = NaN;
+  private fadeFlat = true;
   // a dot shown at the ground point when the rings are too far away to see: position, size, strength
   pipX = 0; pipY = 0; pipZ = 0; pipSize = 0; pip = 0;
 
@@ -154,27 +157,33 @@ export class BallMarker {
     const n1 = N + 1;
     surface(bx, by, s);
     const centreH = s.h, centreW = s.w;
-    const flat = centreW > FILLET + HALF * 2 * 1.5;
     const lift = 0.02;
-    for (let j = 0; j < n1; j++) {
-      for (let i = 0; i < n1; i++) {
-        const k = j * n1 + i;
-        const ox = (i / N * 2 - 1) * HALF, oy = (j / N * 2 - 1) * HALF; // metres
-        let h = 0, fade = 1;
-        if (!flat) {
-          surface(bx + ox * 2, by + oy * 2, s);
-          h = s.h;
-          const t = Math.min(1, Math.max(0, (s.w - FILLET * 0.3) / (FILLET * 0.65)));
-          fade = t * t * (3 - 2 * t);
+    // the grid is laid again only when the ball has moved across the ground (a ball standing or going straight up
+    // keeps the one already sent); on open ground its fades stay 1 and are not sent again
+    if (bx !== this.gridX || by !== this.gridY) {
+      this.gridX = bx; this.gridY = by;
+      const flat = centreW > FILLET + HALF * 2 * 1.5;
+      for (let j = 0; j < n1; j++) {
+        for (let i = 0; i < n1; i++) {
+          const k = j * n1 + i;
+          const ox = (i / N * 2 - 1) * HALF, oy = (j / N * 2 - 1) * HALF; // metres
+          let h = 0, fade = 1;
+          if (!flat) {
+            surface(bx + ox * 2, by + oy * 2, s);
+            h = s.h;
+            const t = Math.min(1, Math.max(0, (s.w - FILLET * 0.3) / (FILLET * 0.65)));
+            fade = t * t * (3 - 2 * t);
+          }
+          p[k * 3] = bx * 0.5 + ox;
+          p[k * 3 + 1] = h * 0.5 + lift;
+          p[k * 3 + 2] = by * 0.5 + oy;
+          f[k] = fade;
         }
-        p[k * 3] = bx * 0.5 + ox;
-        p[k * 3 + 1] = h * 0.5 + lift;
-        p[k * 3 + 2] = by * 0.5 + oy;
-        f[k] = fade;
       }
+      this.pos.needsUpdate = true;
+      if (!flat || !this.fadeFlat) this.fade.needsUpdate = true;
+      this.fadeFlat = flat;
     }
-    this.pos.needsUpdate = true;
-    this.fade.needsUpdate = true;
 
     // height of the ball's underside above the surface, in metres
     const height = Math.max(0, (bz - BALL.radius - centreH) * 0.5);
@@ -193,8 +202,9 @@ export class BallMarker {
     const x = bx * 0.5, z = by * 0.5;
     const top = (bz - BALL.radius) * 0.5, bot = centreH * 0.5 + lift;
     const dx = cam.x - x, dz = cam.z - z;
-    const dl = Math.hypot(dx, dz) || 1;
-    const dist = Math.hypot(dx, cam.y - (top + bot) * 0.5, dz);
+    const dl = Math.sqrt(dx * dx + dz * dz) || 1;
+    const dy = cam.y - (top + bot) * 0.5;
+    const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
     const hw = Math.max(0.045, dist * pxAngle * 2.4);
     const sx = (-dz / dl) * hw, sz = (dx / dl) * hw;
     const l = this.linePos.array as Float32Array;
@@ -205,7 +215,8 @@ export class BallMarker {
     this.linePos.needsUpdate = true;
 
     // how many pixels tall the rings are from here; below about three they cannot be read
-    const gd = Math.hypot(dx, cam.y - bot, dz) || 1;
+    const gy = cam.y - bot;
+    const gd = Math.sqrt(dx * dx + gy * gy + dz * dz) || 1;
     const tall = (2 * R * Math.abs(cam.y - bot)) / gd / (pxAngle * gd);
     this.pip = visible ? Math.min(1, Math.max(0, (3 - tall) / 2)) : 0;
     this.pipSize = pxAngle * gd * 10;

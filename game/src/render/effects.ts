@@ -519,7 +519,13 @@ export class Effects implements Subsystem {
     L.begin();
     HEAT.time = time;
     // jump pushes: a warm flash lying on the surface, gone in ~0.12 s
-    this.flashes = this.flashes.filter((f) => time - f.t0 < 0.12);
+    {
+      // (spent ones dropped in place, the rest kept in order)
+      const fl = this.flashes;
+      let n = 0;
+      for (let i = 0; i < fl.length; i++) if (time - fl[i].t0 < 0.12) fl[n++] = fl[i];
+      fl.length = n;
+    }
     for (const f of this.flashes) {
       const k = 1 - (time - f.t0) / 0.12;
       L.addFlat(f.x + f.nx * 0.03, f.y + f.ny * 0.03, f.z + f.nz * 0.03, 1.5, 1.35, 0.55, 0.18, 0.6 * k * k, SPR.disc, f.nx, f.ny, f.nz, 1);
@@ -545,7 +551,7 @@ export class Effects implements Subsystem {
       this.setPose(vis.pos, vis.rot);
       const v = car.body.vel;
       const vx = v.x * S, vy = v.z * S, vz = v.y * S;
-      const speed = Math.hypot(vx, vy, vz);
+      const speed = Math.sqrt(vx * vx + vy * vy + vz * vz);
       const alive = !car.isDemoed;
 
       // the boost (its own eased power and supersonic stage live in fx/boost.ts)
@@ -606,7 +612,7 @@ export class Effects implements Subsystem {
         const nx = n.x, ny = n.z, nz = n.y;
         const vn = vx * nx + vy * ny + vz * nz;
         const tx = vx - vn * nx, ty = vy - vn * ny, tz = vz - vn * nz;
-        const ts = Math.hypot(tx, ty, tz);
+        const ts = Math.sqrt(tx * tx + ty * ty + tz * tz);
         if (ts > 4) {
           const grass = ny > 0.7 && this.py < 3;
           const k = clamp01((ts - 4) / 14);
@@ -656,7 +662,7 @@ export class Effects implements Subsystem {
       const bp = game.ballPos;
       const bx = bp.x * S, by = bp.z * S, bz = bp.y * S;
       const bv = world.ball.vel;
-      const sp = Math.hypot(bv.x, bv.y, bv.z) * 50; // cm/s
+      const sp = Math.sqrt(bv.x * bv.x + bv.y * bv.y + bv.z * bv.z) * 50; // cm/s
       const visible = !world.ballGone;
       const k = visible ? smooth(1500, 3500, sp) : 0;
       // the trail takes a tint from whoever touched the ball last
@@ -666,7 +672,8 @@ export class Effects implements Subsystem {
       const ri = BALL_RIBBON;
       rb.color[ri * 3] = tr; rb.color[ri * 3 + 1] = tg; rb.color[ri * 3 + 2] = tb;
       rb.life[ri] = 0.1 + 0.3 * k;
-      const moved = Math.hypot(bx - this.lastBall[0], by - this.lastBall[1], bz - this.lastBall[2]);
+      const mx = bx - this.lastBall[0], my = by - this.lastBall[1], mz = bz - this.lastBall[2];
+      const moved = Math.sqrt(mx * mx + my * my + mz * mz);
       const jumped = moved > 4; // moved by a reset, not by flying
       rb.feed(ri, bx, by, bz, jumped ? 0 : k * 0.4, time);
       if (visible) G.add(bx, by, bz, BALL_R * 3.3, tr, tg, tb, 0.02 + 0.2 * k, SPR.glow, 0.6, 0, 1, 0);

@@ -28,14 +28,30 @@ const KEEP_SECONDS = 12;
 const REPLAY_BEFORE = 7.1; // seconds of play shown before the goal (reference g_full3: at least 7.1)
 const MAX = KEEP_SECONDS * K.TICK_RATE;
 
+const copyV = (o: V3, a: V3): void => { o.x = a.x; o.y = a.y; o.z = a.z; };
+const copyQ = (o: Quat, a: Quat): void => { o.x = a.x; o.y = a.y; o.z = a.z; o.w = a.w; };
+
+// The last MAX steps, in a ring of frames written over in place, so recording makes no garbage. (A replay plays
+// frames straight from the ring: nothing is recorded while one runs, and the recording is cleared before play
+// resumes.)
 export class ReplayRecorder {
-  frames: Frame[] = [];
+  private ring: Frame[] = [];
+  private first = 0; // the oldest frame's slot
+  private count = 0;
   private pendingWorld: WorldEvent[] = [];
   private pendingCar: { id: number; e: CarEvent }[] = [];
   private pendingMatch: MatchEvent[] = [];
 
+  // the frames kept, oldest first (a new list each time it is asked for)
+  get frames(): Frame[] {
+    const out: Frame[] = new Array(this.count);
+    for (let i = 0; i < this.count; i++) out[i] = this.ring[(this.first + i) % MAX];
+    return out;
+  }
+
   clear(): void {
-    this.frames.length = 0;
+    this.first = 0;
+    this.count = 0;
     this.pendingWorld = [];
     this.pendingCar = [];
     this.pendingMatch = [];
@@ -45,22 +61,47 @@ export class ReplayRecorder {
   noteMatch(e: MatchEvent): void { if (e.type === 'goal') this.pendingMatch.push(e); }
 
   capture(world: World): void {
-    const f: Frame = {
-      tick: world.tick,
-      cars: world.cars.map((c) => ({
-        pos: { ...c.body.pos }, quat: { ...c.body.quat }, vel: { ...c.body.vel }, angVel: { ...c.body.angVel },
-        boosting: c.isBoosting, supersonic: c.isSupersonic, onGround: c.isOnGround, demoed: c.isDemoed, handbrake: c.handbrakeVal, boost: c.boost,
-        throttle: c.controls.throttle, steer: c.controls.steer,
-        wheels: c.wheels.map((w) => ({ susp: w.suspensionLength, steer: w.steerAngle, spin: w.spin, contact: w.inContact })),
-      })),
-      ball: { pos: { ...world.ball.pos }, quat: { ...world.ball.quat }, vel: { ...world.ball.vel }, angVel: { ...world.ball.angVel }, gone: world.ballGone },
-      world: this.pendingWorld, car: this.pendingCar, match: this.pendingMatch,
-    };
-    this.pendingWorld = [];
-    this.pendingCar = [];
-    this.pendingMatch = [];
-    this.frames.push(f);
-    if (this.frames.length > MAX) this.frames.shift();
+    let slot: number;
+    if (this.count < MAX) slot = (this.first + this.count++) % MAX;
+    else { slot = this.first; this.first = (this.first + 1) % MAX; }
+    let f = this.ring[slot];
+    if (!f) {
+      f = { tick: 0, cars: [], ball: { pos: v3(), quat: { x: 0, y: 0, z: 0, w: 1 }, vel: v3(), angVel: v3(), gone: false }, world: [], car: [], match: [] };
+      this.ring[slot] = f;
+    }
+    f.tick = world.tick;
+    const cars = world.cars;
+    if (f.cars.length > cars.length) f.cars.length = cars.length;
+    for (let i = 0; i < cars.length; i++) {
+      const c = cars[i];
+      let s = f.cars[i];
+      if (!s) {
+        s = {
+          pos: v3(), quat: { x: 0, y: 0, z: 0, w: 1 }, vel: v3(), angVel: v3(),
+          boosting: false, supersonic: false, onGround: false, demoed: false, handbrake: 0, boost: 0, throttle: 0, steer: 0, wheels: [],
+        };
+        f.cars[i] = s;
+      }
+      copyV(s.pos, c.body.pos); copyQ(s.quat, c.body.quat); copyV(s.vel, c.body.vel); copyV(s.angVel, c.body.angVel);
+      s.boosting = c.isBoosting; s.supersonic = c.isSupersonic; s.onGround = c.isOnGround; s.demoed = c.isDemoed; s.handbrake = c.handbrakeVal; s.boost = c.boost;
+      s.throttle = c.controls.throttle; s.steer = c.controls.steer;
+      const ws = s.wheels, cw = c.wheels;
+      if (ws.length > cw.length) ws.length = cw.length;
+      for (let k = 0; k < cw.length; k++) {
+        const w = cw[k];
+        let o = ws[k];
+        if (!o) { o = { susp: 0, steer: 0, spin: 0, contact: false }; ws[k] = o; }
+        o.susp = w.suspensionLength; o.steer = w.steerAngle; o.spin = w.spin; o.contact = w.inContact;
+      }
+    }
+    const b = f.ball;
+    copyV(b.pos, world.ball.pos); copyQ(b.quat, world.ball.quat); copyV(b.vel, world.ball.vel); copyV(b.angVel, world.ball.angVel);
+    b.gone = world.ballGone;
+    // the events since the last step go with this frame; its old lists, emptied, collect the next step's
+    const ew = f.world, ec = f.car, em = f.match;
+    f.world = this.pendingWorld; f.car = this.pendingCar; f.match = this.pendingMatch;
+    ew.length = 0; ec.length = 0; em.length = 0;
+    this.pendingWorld = ew; this.pendingCar = ec; this.pendingMatch = em;
   }
 }
 

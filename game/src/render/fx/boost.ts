@@ -129,7 +129,7 @@ export class Boost {
   private jetAngle(dx: number, dy: number, dz: number): number {
     const sx = dx * this.crx + dy * this.cry + dz * this.crz;
     const sy = dx * this.cux + dy * this.cuy + dz * this.cuz;
-    const l = Math.hypot(sx, sy);
+    const l = Math.sqrt(sx * sx + sy * sy);
     const a = Math.atan2(sy, sx);
     return l < 0.35 ? a + (this.rnd() - 0.5) * 6.283 * (1 - l / 0.35) : a;
   }
@@ -340,7 +340,7 @@ export class Boost {
     this.setPose(pos, rot);
     const v = car.body.vel;
     const vx = v.x * S, vy = v.z * S, vz = v.y * S;
-    const speed = Math.hypot(vx, vy, vz);
+    const speed = Math.sqrt(vx * vx + vy * vy + vz * vz);
     const alive = !car.isDemoed;
     const on = alive && car.isBoosting;
     let pow = this.pow[i];
@@ -368,7 +368,7 @@ export class Boost {
     const speedK = clamp01(speed / 23);
     // how end-on the camera sees the jets
     const tcx = camX - this.px, tcy = camY - this.py, tcz = camZ - this.pz;
-    const tcl = Math.hypot(tcx, tcy, tcz) || 1;
+    const tcl = Math.sqrt(tcx * tcx + tcy * tcy + tcz * tcz) || 1;
     const endOn = Math.abs((tcx * this.fx + tcy * this.fy + tcz * this.fz) / tcl);
     const dx = -this.fx, dy = -this.fy, dz = -this.fz;
     const gasU = 10 + 6 * surge;

@@ -230,13 +230,13 @@ export class Exhaust {
         lx = x; ly = y; lz = z;
         const vx = cx - x, vy = cy - y, vz = cz - z;
         let ox = ty * vz - tz * vy, oy = tz * vx - tx * vz, oz = tx * vy - ty * vx;
-        const ol = Math.hypot(ox, oy, oz);
+        const ol = Math.sqrt(ox * ox + oy * oy + oz * oz);
         if (ol > 1e-6) { ox /= ol; oy /= ol; oz /= ol; } else { ox = 1; oy = 0; oz = 0; }
         const hw = halfW * (0.6 + 1.4 * a01);
         const v = (base + j) * 2;
         pos[v * 3] = x - ox * hw; pos[v * 3 + 1] = y - oy * hw; pos[v * 3 + 2] = z - oz * hw;
         pos[v * 3 + 3] = x + ox * hw; pos[v * 3 + 4] = y + oy * hw; pos[v * 3 + 5] = z + oz * hw;
-        const dc = Math.hypot(vx, vy, vz);
+        const dc = Math.sqrt(vx * vx + vy * vy + vz * vz);
         const near = dc < 0.6 ? 0 : dc > 2 ? 1 : (dc - 0.6) / 1.4;
         const fade = 1 - a01;
         const a = live ? this.wt[i] * Math.min(1, fade * 2.2) * (j === 0 ? 0.35 : 1) * near : 0;

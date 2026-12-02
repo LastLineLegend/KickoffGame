@@ -225,6 +225,12 @@ void main() {
   if (aMisc.z > 0.0) a *= smoothstep(0.0, aMisc.z, t);
   // never fill the screen with a sprite right at the lens
   a *= smoothstep(0.2, 1.1, depth);
+  // Faded out (or at the lens): every fragment would be dropped (SPRITE_FRAG keeps only coverage >= 0.003, and
+  // coverage is at most this alpha), so the quad is not filled at all. (0.0029 leaves room for interpolation rounding.)
+  if (!(a >= 0.0029)) {
+    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+    return;
+  }
   float hot = aMisc.w * pow(max(1.0 - t, 0.0), 3.0);
   vec3 col = aColor.rgb * (1.0 + 2.0 * hot) + vec3(hot) * dot(aColor.rgb, vec3(0.4));
   // what is not light itself is lit by the scene: dimmer under the roof's shadow
@@ -316,32 +322,33 @@ export function quadGeometry(): THREE.InstancedBufferGeometry {
 export function pitchDistance(x: number, y: number, z: number): number {
   return arenaDistance(x * 2, z * 2, y * 2) * 0.5;
 }
-// scratch: where a path is and how fast it moves at the time last asked for, and a surface normal
-let qx = 0, qy = 0, qz = 0, qvx = 0, qvy = 0, qvz = 0;
-let nx = 0, ny = 1, nz = 0;
+// scratch: where a path is and how fast it moves at the time last asked for (x, y, z, vx, vy, vz), and a surface
+// normal (numbers in typed arrays: a module's own `let` would box every number written to it)
+const Q = new Float64Array(6);
+const NRM = new Float64Array([0, 1, 0]);
 function pathAt(x: number, y: number, z: number, vx: number, vy: number, vz: number, k: number, g: number, t: number): void {
   const e = Math.exp(-k * t);
   const f = k > 1e-4 ? (1 - e) / k : t;
   const gf = k > 1e-4 ? (t - f) / k : 0.5 * t * t;
-  qx = x + vx * f; qy = y + vy * f - g * gf; qz = z + vz * f;
-  qvx = vx * e; qvy = vy * e - g * f; qvz = vz * e;
+  Q[0] = x + vx * f; Q[1] = y + vy * f - g * gf; Q[2] = z + vz * f;
+  Q[3] = vx * e; Q[4] = vy * e - g * f; Q[5] = vz * e;
 }
 export function pitchNormal(x: number, y: number, z: number): void {
   const h = 0.01;
   const dx = pitchDistance(x + h, y, z) - pitchDistance(x - h, y, z);
   const dy = pitchDistance(x, y + h, z) - pitchDistance(x, y - h, z);
   const dz = pitchDistance(x, y, z + h) - pitchDistance(x, y, z - h);
-  const l = Math.hypot(dx, dy, dz);
-  if (l < 1e-9) { nx = 0; ny = 1; nz = 0; } else { nx = dx / l; ny = dy / l; nz = dz / l; }
+  const l = Math.sqrt(dx * dx + dy * dy + dz * dz);
+  if (l < 1e-9) { NRM[0] = 0; NRM[1] = 1; NRM[2] = 0; } else { NRM[0] = dx / l; NRM[1] = dy / l; NRM[2] = dz / l; }
 }
 // the surface normal at a point, written into a caller's own three numbers
 export function pitchNormalTo(x: number, y: number, z: number, out: Float32Array): void {
   pitchNormal(x, y, z);
-  out[0] = nx; out[1] = ny; out[2] = nz;
+  out[0] = NRM[0]; out[1] = NRM[1]; out[2] = NRM[2];
 }
 // When a path first goes into a surface within tMax seconds, or -1. A handful of distance lookups at most.
 function firstHit(x: number, y: number, z: number, vx: number, vy: number, vz: number, k: number, g: number, tMax: number): number {
-  const sp = Math.hypot(vx, vy, vz);
+  const sp = Math.sqrt(vx * vx + vy * vy + vz * vz);
   const ag = g < 0 ? -g : g;
   let d = pitchDistance(x, y, z);
   if (d > sp * (k > 1e-4 ? Math.min(tMax, 1 / k) : tMax) + 0.5 * ag * tMax * tMax) return -1;
@@ -352,14 +359,14 @@ function firstHit(x: number, y: number, z: number, vx: number, vy: number, vz: n
     const step = d > 0 ? d / bound : 0;
     t = Math.min(t + (step > minStep ? step : minStep), tMax);
     pathAt(x, y, z, vx, vy, vz, k, g, t);
-    d = pitchDistance(qx, qy, qz);
+    d = pitchDistance(Q[0], Q[1], Q[2]);
     if (d < 0 && d < dPrev - 1e-4) {
       if (dPrev <= 0) return tPrev;
       let a = tPrev, b = t;
       for (let j = 0; j < 4; j++) {
         const m = (a + b) * 0.5;
         pathAt(x, y, z, vx, vy, vz, k, g, m);
-        if (pitchDistance(qx, qy, qz) < 0) b = m; else a = m;
+        if (pitchDistance(Q[0], Q[1], Q[2]) < 0) b = m; else a = m;
       }
       return a;
     }
@@ -376,16 +383,26 @@ export class Particles {
   time = 0;
   private data: Float32Array;
   private buf: THREE.InstancedInterleavedBuffer;
+  private geo: THREE.InstancedBufferGeometry;
   private mat: THREE.ShaderMaterial;
   private head = 0;
   private pending = 0;
   private rangeA = { start: 0, count: 0 };
   private rangeB = { start: 0, count: 0 };
+  // Only the pool's slots up to the last one that may still show are drawn: `ends` is the clock time by which each
+  // slot's particle has surely ended (its start and life as the shader reads them, plus a margin for float32 time),
+  // `top` is one past the highest slot written since the last clear, and `drawn` the instances drawn.
+  private ends: Float64Array;
+  private top = 0;
+  private drawn = 0;
+  private lastTime = 0;
 
   constructor(atlas: THREE.Texture, max = 4096, sun?: SunUniforms) {
     this.max = max;
     this.data = new Float32Array(max * STRIDE);
+    this.ends = new Float64Array(max);
     const g = quadGeometry();
+    this.geo = g;
     this.buf = new THREE.InstancedInterleavedBuffer(this.data, STRIDE, 1);
     this.buf.setUsage(THREE.DynamicDrawUsage);
     const names = ['aPosT', 'aVelL', 'aColor', 'aSize', 'aPhys', 'aMisc', 'aAxis', 'aExtra', 'aHit'];
@@ -417,8 +434,9 @@ export class Particles {
           life = th > 0.02 ? th : 0.02;
         } else {
           pathAt(x, y, z, vx, vy, vz, o.drag, o.gravity, th);
-          const px = qx, py = qy, pz = qz;
+          const px = Q[0], py = Q[1], pz = Q[2], qvx = Q[3], qvy = Q[4], qvz = Q[5];
           pitchNormal(px, py, pz);
+          const nx = NRM[0], ny = NRM[1], nz = NRM[2];
           const vn = qvx * nx + qvy * ny + qvz * nz;
           const keep = 0.6;
           hx = (qvx - vn * nx) * keep - (vn < 0 ? vn : 0) * nx * o.bounce;
@@ -432,8 +450,8 @@ export class Particles {
               let flat = false;
               if (o.settle > 0) {
                 pathAt(px, py, pz, hx, hy, hz, o.drag, o.gravity, t2);
-                pitchNormal(qx, qy, qz);
-                flat = ny > 0.6;
+                pitchNormal(Q[0], Q[1], Q[2]);
+                flat = NRM[1] > 0.6;
               }
               if (flat) tRest = tHit + t2;
               else life = tHit + (t2 > 0.02 ? t2 : 0.02);
@@ -453,7 +471,11 @@ export class Particles {
     d[i++] = o.turb;
     d[i++] = tRest; d[i++] = o.ease; d[i++] = o.fadePow; d[i++] = o.soft;
     d[i++] = hx; d[i++] = hy; d[i++] = hz; d[i++] = tHit;
-    this.head = (this.head + 1) % this.max;
+    const h = this.head;
+    this.ends[h] = Math.fround(this.time + o.delay) + Math.fround(life) + 0.01 + Math.abs(this.time) * 1e-6;
+    if (h >= this.top) this.top = h + 1;
+    if (h >= this.drawn) this.drawn = h + 1;
+    this.head = (h + 1) % this.max;
     this.pending++;
   }
 
@@ -462,6 +484,15 @@ export class Particles {
     this.mat.uniforms.uTime.value = this.time;
     this.mat.uniforms.uGain.value = gain;
     this.mat.uniforms.uPx.value = pxAngle;
+    // the draw stops after the last slot whose particle may still show (one hidden instance at least, so the
+    // program is drawn, and stays warm, every frame as before)
+    const now = this.time;
+    if (now < this.lastTime) this.drawn = this.top; // (a clock run back may bring ended ones back)
+    this.lastTime = now;
+    let n = this.drawn;
+    while (n > 0 && this.ends[n - 1] <= now) n--;
+    this.drawn = n;
+    this.geo.instanceCount = n > 0 ? n : 1;
     if (this.pending === 0) return;
     const ranges = this.buf.updateRanges;
     ranges.length = 0;
@@ -483,7 +514,10 @@ export class Particles {
 
   clear(): void {
     this.data.fill(0);
+    this.ends.fill(0);
     this.head = 0;
+    this.top = 0;
+    this.drawn = 0;
     this.pending = this.max;
   }
 }

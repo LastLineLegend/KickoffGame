@@ -178,7 +178,9 @@ export class StadiumScreens implements Subsystem {
   private canvas = document.createElement('canvas');
   private ctx = this.canvas.getContext('2d')!;
   private tex: THREE.CanvasTexture | null = null;
-  private last = '';
+  // what the board was last drawn with: the scores, the clock's whole seconds (as clockText() counts them), full time,
+  // overtime (all -1 in free play); NaN: draw it again
+  private shown = new Float64Array([NaN, 0, 0, 0, 0]);
   private found = false;
   private tries = 0;
   private goalAge = Infinity; // seconds since the last goal
@@ -199,7 +201,7 @@ export class StadiumScreens implements Subsystem {
       const face = new FontFace('Barlow Condensed', 'url(./ui/barlow-condensed-latin-700-normal.woff2)', { weight: '700' });
       void face.load().then((f) => {
         document.fonts.add(f);
-        this.last = '';
+        this.shown[0] = NaN;
         this.redrawFixed();
         redrawBanners();
       }, () => undefined);
@@ -344,9 +346,14 @@ export class StadiumScreens implements Subsystem {
     }
     this.screenLook(this.screen!, this.tex!, this.screenGoal[this.goalTeam]);
     const m = game.match;
-    const key = m.mode === 'freeplay' ? 'free' : `${m.score[0]}-${m.score[1]}-${m.clockText()}-${m.phase === 'ended'}-${m.overtime}`; // once a second
-    if (key === this.last) return;
-    this.last = key;
+    // redrawn when what it shows changes, about once a second
+    const free = m.mode === 'freeplay';
+    const s0 = free ? -1 : m.score[0], s1 = free ? -1 : m.score[1];
+    const secs = free ? -1 : Math.max(0, Math.floor(m.overtime ? m.clock : Math.ceil(m.clock - 1e-6)));
+    const ended = free ? -1 : m.phase === 'ended' ? 1 : 0, ot = free ? -1 : m.overtime ? 1 : 0;
+    const k = this.shown;
+    if (k[0] === s0 && k[1] === s1 && k[2] === secs && k[3] === ended && k[4] === ot) return;
+    k[0] = s0; k[1] = s1; k[2] = secs; k[3] = ended; k[4] = ot;
     this.draw(game);
     this.tex!.needsUpdate = true;
   }
@@ -425,7 +432,7 @@ export class StadiumScreens implements Subsystem {
   }
 
   onReset(): void {
-    this.last = '';
+    this.shown[0] = NaN;
     this.goalAge = Infinity;
   }
 }

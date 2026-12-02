@@ -55,6 +55,7 @@ export class Glows {
   private mat: THREE.ShaderMaterial;
   private n = 0;
   private max: number;
+  private range = { start: 0, count: 0 };
 
   constructor(atlas: THREE.Texture, max: number, renderOrder: number, polygonOffset = false) {
     this.max = max;
@@ -108,6 +109,11 @@ export class Glows {
     }
     this.geo.instanceCount = this.n;
     this.mat.uniforms.uGain.value = gain;
+    // only the sprites drawn this frame are sent
+    const ranges = this.buf.updateRanges;
+    ranges.length = 0;
+    this.range.count = this.n * 16;
+    ranges.push(this.range);
     this.buf.needsUpdate = true;
   }
 }
@@ -287,14 +293,14 @@ export class Ribbons {
         if (time - this.tm[iNext] >= life) { tx = this.px[iPrev] - x; ty = this.py[iPrev] - y; tz = this.pz[iPrev] - z; }
         const vx = cx - x, vy = cy - y, vz = cz - z;
         const ox = ty * vz - tz * vy, oy = tz * vx - tx * vz, oz = tx * vy - ty * vx;
-        const ol = Math.hypot(ox, oy, oz);
+        const ol = Math.sqrt(ox * ox + oy * oy + oz * oz);
         if (ol > 1e-6) { sx = ox / ol; sy = oy / ol; sz = oz / ol; }
         const hw = halfW * (0.25 + 0.75 * fade);
         const v = (base + j) * 2;
         pos[v * 3] = x - sx * hw; pos[v * 3 + 1] = y - sy * hw; pos[v * 3 + 2] = z - sz * hw;
         pos[v * 3 + 3] = x + sx * hw; pos[v * 3 + 4] = y + sy * hw; pos[v * 3 + 5] = z + sz * hw;
         // the head starts from nothing, so a trail never begins with a hard edge; and it thins out right at the lens
-        const dc = Math.hypot(vx, vy, vz);
+        const dc = Math.sqrt(vx * vx + vy * vy + vz * vz);
         const near = dc < 0.5 ? 0 : dc > 1.8 ? 1 : (dc - 0.5) / 1.3;
         const a = this.wt[i] * fade * fade * (j === 0 ? 0 : j === 1 ? 0.55 : 1) * near;
         const f2 = fade * fade;
