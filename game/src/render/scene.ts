@@ -6,7 +6,7 @@ import { linkPmrem } from './warm.ts';
 import type { SunLight } from 'three/addons/lights/SunLight.js';
 import { ARENA_CM, buildArenaParts } from './arenaMesh.ts';
 import { BALL } from '../sim/consts.ts';
-import { gpuName, liveTier, loadSettings, readAutoState } from '../game/settings.ts';
+import { guessTier, gpuName, liveTier, loadSettings, readAutoState } from '../game/settings.ts';
 import { MAX_OCCLUDERS, createGrassMaterial, createOccluders, loadGrassTextures, setGrassDetail } from './pitch/grass.ts';
 import { type ShellMaterials, createShellMaterials, setShellDetail, setShellSky, setShellSun } from './pitch/shell.ts';
 import { createTrimMaterials } from './pitch/trim.ts';
@@ -289,17 +289,12 @@ const TIERS: Record<Quality, Tier> = {
   high: { shadow: 3072, shadowRadius: queryNumber('shadowsoft', 3), anisotropy: 16, pixelRatio: 2, pixels: 2560 * 1440 * 1.15, detail: true },
 };
 
-// Auto's first tier on a computer: what it learned on an earlier visit with this graphics chip (up or down: see
-// render/autoctl.ts), else a guess from the chip's name (software drawing gets 'low', a chip built into the processor
-// 'medium', a separate card 'high')
-export function guessTier(name: string): Quality {
-  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) return 'low';
-  if (/intel|uhd|iris|mali|adreno|powervr|videocore|apple gpu|apple m\d/i.test(name)) return 'medium';
-  return 'high';
-}
 function startTier(renderer: THREE.WebGLRenderer): Quality {
   const name = gpuName(renderer.getContext());
-  return readAutoState(name)?.tier ?? guessTier(name);
+  // what Auto learned, never above what this chip is guessed to manage
+  const guess = guessTier(name), learned = readAutoState(name)?.tier;
+  const order: Quality[] = ['low', 'medium', 'high'];
+  return learned && order.indexOf(learned) < order.indexOf(guess) ? learned : guess;
 }
 
 function ballTexture(): THREE.CanvasTexture {

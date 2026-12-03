@@ -580,7 +580,8 @@ export class Game {
   private demoTime = 0;
 
   frame(now: number): void {
-    const dtRaw = Math.min(0.1, (now - this.lastTime) / 1000 || 0);
+    const gap = (now - this.lastTime) / 1000 || 0;
+    const dtRaw = Math.min(0.1, gap);
     this.lastTime = now;
     this.edges = null;
     const net = this.net;
@@ -589,7 +590,7 @@ export class Game {
       this.onlineFrame(net, dtRaw);
       return;
     }
-    const dtReal = this.pacer.step(dtRaw); // a late frame is made up over the next few, not all at once
+    const dtReal = this.pacer.step(gap); // a late frame is made up over the next few, not all at once
     if (this.replaying && this.paused) {
       this.lastInput = this.input.read(this.settings, false, this.world.tick);
       this.render(this.replay.current().t, dtReal, this.replay.view(0, this.match.lastGoal?.scorer ?? 0));

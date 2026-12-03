@@ -38,7 +38,7 @@ const D = 1000 / 144;
   ok(big(r.out) < big(gaps) * 0.1, `busy computer: ${big(gaps)} jumps of two steps or more become ${big(r.out)}`);
   ok(r.worst < 50, `busy computer: never more than ${r.worst.toFixed(1)} ms off the clock`);
 }
-for (const ms of [16.7, 33.3, 66, 90]) {
+for (const ms of [16.7, 33.3, 48]) {
   const r = play(steady(ms, 200));
   ok(Math.abs(r.lag) < 1, `a computer that always takes ${ms} ms a frame plays at full speed`);
 }
@@ -46,6 +46,15 @@ for (const ms of [16.7, 33.3, 66, 90]) {
   // the frame rate halves for good, then comes back
   const r = play([...steady(D, 100), ...steady(D * 2, 100), ...steady(D, 100)]);
   ok(Math.abs(r.lag) < 0.2, 'a change of frame rate loses no time');
+}
+{
+  // the page is held back: frames 100 to 500 ms apart for 20 s, as measured in a covered browser pane
+  let seed = 3;
+  const rnd = (): number => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const held = Array.from({ length: 100 }, () => 100 + rnd() * 400);
+  const r = play([...steady(D, 50), ...held, ...steady(D, 50)]);
+  ok(Math.max(...r.out) <= 50.1, `held back: never more than 50 ms of play between two pictures (${Math.max(...r.out).toFixed(0)})`);
+  ok(r.out.slice(160).every((x) => x < D * 1.6), 'held back: straight back to normal afterwards');
 }
 console.log(`${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);

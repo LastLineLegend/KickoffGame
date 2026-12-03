@@ -79,6 +79,14 @@ export function gpuName(gl: WebGLRenderingContext | WebGL2RenderingContext): str
     return '';
   }
 }
+// Auto's first tier on a computer: what it learned on an earlier visit with this graphics chip (up or down: see
+// render/autoctl.ts), else a guess from the chip's name (software drawing gets 'low', a chip built into the processor
+// 'medium', a separate card 'high')
+export function guessTier(name: string): Tier {
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) return 'low';
+  if (/intel|uhd|iris|mali|adreno|powervr|videocore|apple gpu|apple m\d/i.test(name)) return 'medium';
+  return 'high';
+}
 // the tier the scene started on (the cars read it as they load)
 export const liveTier: { value: Tier } = { value: 'high' };
 export function loadSettings(): Settings {

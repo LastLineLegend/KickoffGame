@@ -11,6 +11,8 @@
 const KEEP = 9; // frames looked back over for the usual time between frames
 const PAYBACK = 0.15; // the share of what is owed paid back each frame
 const MOST = 0.04; // seconds: never further behind the clock than this, so the controls stay quick
+const LONGEST = 0.05; // seconds: the most one frame plays, so under 20 frames a second the match slows rather than skips
+const HELD = 0.12; // seconds: past this the browser is holding frames back (a covered page or pane): the match waits
 const STALL = 0.05; // seconds: past this, and several times the usual gap, a frame is a stall
 
 export class Pacer {
@@ -26,6 +28,12 @@ export class Pacer {
   step(dt: number): number {
     if (!(dt > 0)) return 0;
     const r = this.recent;
+    if (dt > HELD) {
+      // one ordinary frame's worth, and nothing owed for the rest
+      this.owed = 0;
+      return Math.min(1 / 60, r.length ? [...r].sort((a, b) => a - b)[r.length >> 1] : 1 / 60);
+    }
+    dt = Math.min(dt, LONGEST);
     const usual = r.length >= 3 ? [...r].sort((a, b) => a - b)[r.length >> 1] : dt;
     const stalled = dt > STALL && dt > usual * 3;
     r.push(dt);

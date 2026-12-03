@@ -21,7 +21,7 @@
 import * as THREE from 'three';
 import type { Game } from '../game/game.ts';
 import type { Subsystem } from '../game/systems.ts';
-import { type Tier, gpuName, readAutoState, writeAutoState } from '../game/settings.ts';
+import { type Tier, gpuName, guessTier, readAutoState, writeAutoState } from '../game/settings.ts';
 import { AutoController, type Failed, type Second, TIER_ORDER, nextVisit } from './autoctl.ts';
 
 const Q = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
@@ -163,7 +163,8 @@ export class AutoQuality implements Subsystem {
   // the host page's own quality setting caps the tier
   private ceiling(): Tier {
     const host = (window as unknown as { patch?: { quality?: string } }).patch?.quality;
-    return host === 'low' || host === 'medium' ? host : 'high';
+    const guess = guessTier(this.gpu_); // and Auto never climbs above what this chip is guessed to manage
+    return (host === 'low' || host === 'medium') && TIER_ORDER.indexOf(host) < TIER_ORDER.indexOf(guess) ? host : guess;
   }
 
   private begin(): WebGLQuery | null {
