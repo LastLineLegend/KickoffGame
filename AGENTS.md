@@ -23,8 +23,9 @@ runs without them: the build lists the sounds that are there and the game asks o
   `?autostart=<rung>` (start Auto on a rung of resolution), `?oldbuffers` (the finishing pass's former buffers, to compare).
 - Auto quality (`src/render/autoquality.ts` measures, `src/render/autoctl.ts` decides, `tests/autoq.test.ts`): it
   learns the display's rate, times each frame's JavaScript and GPU work, changes resolution (and on displays of 120 Hz
-  or more, every other frame) within seconds, down and back up, ignores frames the page's host holds back, and keeps
-  what a visit settled on per graphics chip in `carball.auto.v2`. Tiers change only between visits.
+  or more, every other frame) within seconds, down and back up, ignores frames the page's host holds back,
+  leaves the picture alone when the game on its own is quick enough (other programs are the cause), and keeps
+  what a visit settled on per graphics chip in `carball.auto.v3`. Tiers change only between visits.
 - `window.__game` holds the game: its world, match, bundle (renderer, scene, camera) and systems.
 
 ## Check

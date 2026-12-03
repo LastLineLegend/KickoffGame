@@ -7,6 +7,7 @@ import * as K from '../sim/consts.ts';
 import { World, type WorldEvent } from '../sim/world.ts';
 import { type M3, type Quat, type V3, add, len, m3Col, norm, quatToM3, scale, v3 } from '../sim/vec.ts';
 import { ChaseCamera, type View } from './camera.ts';
+import { Pacer } from './pacer.ts';
 import { Input, type PlayerInput } from './input.ts';
 import { Match, type MatchEvent, type MatchMode } from './match.ts';
 import { type Settings, loadSettings } from './settings.ts';
@@ -79,6 +80,7 @@ export class Game {
   lastInput: PlayerInput | null = null;
   acc = 0;
   lastTime = 0;
+  private pacer = new Pacer();
   paused = false;
   menuOpen = false; // set by the interface while a menu covers the game; input to the car is ignored
   timeScale = 1; // debug/free-play game speed
@@ -578,14 +580,16 @@ export class Game {
   private demoTime = 0;
 
   frame(now: number): void {
-    const dtReal = Math.min(0.1, (now - this.lastTime) / 1000 || 0);
+    const dtRaw = Math.min(0.1, (now - this.lastTime) / 1000 || 0);
     this.lastTime = now;
     this.edges = null;
     const net = this.net;
     if (net !== null && net.active) {
-      this.onlineFrame(net, dtReal);
+      this.pacer.reset();
+      this.onlineFrame(net, dtRaw);
       return;
     }
+    const dtReal = this.pacer.step(dtRaw); // a late frame is made up over the next few, not all at once
     if (this.replaying && this.paused) {
       this.lastInput = this.input.read(this.settings, false, this.world.tick);
       this.render(this.replay.current().t, dtReal, this.replay.view(0, this.match.lastGoal?.scorer ?? 0));
@@ -613,7 +617,7 @@ export class Game {
     }
     this.render(this.paused ? 1 : this.acc / K.DT, dtReal);
     this.frames++;
-    this.fpsTime += dtReal;
+    this.fpsTime += dtRaw;
     if (this.fpsTime >= 0.5) {
       this.fps = this.frames / this.fpsTime;
       this.frames = 0;

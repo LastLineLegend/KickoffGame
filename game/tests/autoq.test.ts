@@ -148,5 +148,26 @@ ok(AutoController.maxDivider(HZ(240)) === 4, 'down to 60 at 240 Hz');
   ok(n6.tier === 'low', 'low stays low');
 }
 
+// 10. a quick computer with other programs on its GPU, coming and going: the picture is left alone
+{
+  const own = 2.6; // ms of its own work, of 6.9 at 144 Hz
+  const busy = (c: AutoController, on: boolean): Second => ({
+    frames: on ? 110 : 144, missed: on ? 24 : 0, displayMs: HZ(144), intervalP50: on ? HZ(144) * 1.3 : HZ(144),
+    cpuP90: 1.4, gpuP90: on ? 9 : 2.8, hidden: false, own,
+  });
+  const c = new AutoController(0);
+  let changes = 0, t = 0;
+  for (let i = 0; i < 300; i++) if (c.step(busy(c, Math.floor(i / 7) % 2 === 0), (t += 1000))) changes++;
+  ok(changes === 0 && c.idx === 0 && c.divider === 1, `shared GPU: full resolution and rate throughout (${changes} changes in 5 min)`);
+  const d = new AutoController(4);
+  d.divider = 2;
+  d.step(busy(d, true), 1000);
+  ok(d.idx === 0 && d.divider === 1, 'shared GPU: one that starts low goes straight back to full');
+  // the same lateness on a chip that really is slow still draws fewer pixels
+  const e = new AutoController(0);
+  for (let i = 0; i < 6; i++) e.step({ ...busy(e, true), own: 8 }, (i + 1) * 1000);
+  ok(e.idx > 0, 'a slow chip still steps down');
+}
+
 console.log(`${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);

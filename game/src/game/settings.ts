@@ -49,7 +49,7 @@ const KEY = 'carball.settings.v1';
 // from it, and it moves up as well as down.
 export type Tier = 'low' | 'medium' | 'high';
 export type AutoState = { gpu: string; tier: Tier; idx: number; divider: number; failed: { tier: Tier; at: number }[]; up: boolean; at: number };
-const AUTO_KEY = 'carball.auto.v2';
+const AUTO_KEY = 'carball.auto.v3';
 const OLD_TIER_KEY = 'carball.autoTier'; // what the first Auto kept: one-way, and fooled by a page held back, so dropped
 const isTier = (v: unknown): v is Tier => v === 'low' || v === 'medium' || v === 'high';
 export function readAutoState(gpu: string): AutoState | null {

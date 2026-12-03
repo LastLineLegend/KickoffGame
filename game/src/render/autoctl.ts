@@ -7,6 +7,9 @@
 //  - A second is bad when frames came late, and good when none did with plenty of time to spare. A second when frames
 //    were slow but the game's own work was small is the browser holding frames back (a hidden or covered page, a
 //    preview pane in the background), not the game: it counts for nothing.
+//  - A bad second on a computer that is quick enough is not the game's doing either: other programs are using the GPU
+//    or the processor. The game's own cost is what it took at the quietest of the last two minutes; when that fits
+//    easily, drawing less would only make the picture worse, so it keeps (or goes back to) full resolution and rate.
 //  - Two bad seconds in a row and it draws fewer pixels (a rung down the ladder of resolution scales; two rungs when far
 //    over). Resolution does nothing for a frame held up by JavaScript, so then it draws every other frame instead, on a
 //    display fast enough that half its rate is still 60 or more (72 on 144 Hz). On a fast display, once a few rungs of
@@ -30,14 +33,16 @@ export type Second = {
   cpuP90: number; // the game's JavaScript per frame (ms)
   gpuP90: number | null; // the GPU's time per frame (ms), null when the browser can't time it
   hidden: boolean; // the page was hidden for any of it
+  own?: number | null; // the game's own work per frame at full resolution (ms) with nothing else running, when known
 };
 
-export type Verdict = 'bad' | 'good' | 'ok' | 'held' | 'idle';
+export type Verdict = 'bad' | 'good' | 'ok' | 'held' | 'idle' | 'shared';
 
 export type Change = { scale: number; divider: number; why: string };
 
 const UP_AFTER = 4; // good seconds in a row before a rung up
 const DOWN_AFTER = 2; // bad seconds in a row before a rung down
+const QUICK = 0.6; // the game's own work under this share of a display frame: this computer is quick enough
 
 export class AutoController {
   idx: number;
@@ -66,6 +71,11 @@ export class AutoController {
     return Math.max(1, Math.floor(1000 / displayMs / 60 + 0.08));
   }
 
+  // the game on its own fits this display at full resolution and rate with room to spare
+  static quick(s: Second): boolean {
+    return s.own !== undefined && s.own !== null && s.own < s.displayMs * QUICK;
+  }
+
   // how a second went
   static judge(s: Second, divider: number): Verdict {
     if (s.hidden || s.frames < 3) return 'idle';
@@ -74,6 +84,7 @@ export class AutoController {
     const share = s.missed / s.frames;
     // one frame in 25 late already reads as a stumble
     const slow = share > 0.04 || s.intervalP50 > budget * 1.2;
+    if (slow && AutoController.quick(s)) return 'shared';
     if (slow) {
       // slow with little work of our own: the browser is holding frames back (with no GPU timer, only when very slow)
       if (s.gpuP90 !== null && work < budget * 0.45) return 'held';
@@ -91,6 +102,16 @@ export class AutoController {
     const budget = s.displayMs * this.divider;
     const work = Math.max(s.cpuP90, s.gpuP90 ?? 0);
     if (v === 'idle' || v === 'held') return null;
+    if (AutoController.quick(s)) {
+      // nothing to gain from drawing less: full resolution and rate, in one step
+      this.bad = 0;
+      if (v === 'good' && this.idx === 0 && this.divider === 1 && work < budget * 0.3) this.goodTopMs += 1000;
+      if (this.idx === 0 && this.divider === 1) return null;
+      this.idx = 0;
+      this.divider = 1;
+      this.lastUpFrom = null;
+      return { scale: this.scale, divider: this.divider, why: 'quick enough on its own: full resolution and rate' };
+    }
     if (v === 'good' && this.idx === 0 && this.divider === 1 && work < budget * 0.3) this.goodTopMs += 1000;
     if (v === 'bad') {
       this.good = 0;

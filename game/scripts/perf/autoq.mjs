@@ -136,7 +136,7 @@ if (only.includes(4)) {
   let page = await visit(ctx, '&autostart=4&autoslow=0');
   await page.evaluate(() => { window.__game.bundle.setAutoScale(0.6); });
   await watch(page, 12, 'visit1');
-  const saved = await page.evaluate(() => localStorage.getItem('carball.auto.v2'));
+  const saved = await page.evaluate(() => localStorage.getItem('carball.auto.v3'));
   console.log('  saved', saved);
   await page.close();
   page = await visit(ctx);

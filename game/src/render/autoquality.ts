@@ -90,6 +90,9 @@ export class AutoQuality implements Subsystem {
   private drawnIv: number[] = []; // the intervals between frames drawn
   private cpu: number[] = [];
   private gpu: number[] = [];
+  private quiet: { gpu: number; cpu: number }[] = []; // the last two minutes' own cost, a second each
+  private pending: number | null = null; // a resolution to switch to before the next frame is drawn
+  private tick = 0;
   private hidden = false;
   private timer: Timer | null = null;
   private gpu_ = '';
@@ -137,7 +140,10 @@ export class AutoQuality implements Subsystem {
       if (B.auto && this.ctl.divider > 1 && this.lastDrawnT && now - this.lastDrawnT < (this.ctl.divider - 0.5) * this.displayMs) return;
       if (this.lastDrawnT) this.drawnIv.push(now - this.lastDrawnT);
       this.lastDrawnT = now;
-      const q = this.begin();
+      // (resizing clears the canvas, so it is done before a frame is drawn: after one, that frame would be shown blank)
+      if (this.pending !== null) { B.setAutoScale(this.pending); this.pending = null; }
+      // one frame in four is timed on the GPU: plenty to judge a second by (tools that listen get every frame)
+      const q = this.tick++ % 4 === 0 || (window as unknown as { __autoqGpuSamples?: number[] }).__autoqGpuSamples ? this.begin() : null;
       const t0 = performance.now();
       try {
         if (SLOW_TEST > 0) { const until = t0 + SLOW_TEST; while (performance.now() < until) { /* busy */ } }
@@ -148,7 +154,7 @@ export class AutoQuality implements Subsystem {
         this.cpu.push(performance.now() - t0);
         this.end(q);
       }
-      this.poll();
+      if (q) this.poll();
       if (!this.secStart) this.secStart = now;
       if (now - this.secStart >= 1000) this.second(game, now);
     };
@@ -195,6 +201,23 @@ export class AutoQuality implements Subsystem {
     }
   }
 
+  // The game's own work per frame at full resolution, as if it had the computer to itself: the quietest second of the
+  // last two minutes. (Other programs' work shows up in the GPU's and the processor's times too, but not in all of them.)
+  private own(hidden: boolean): number | null {
+    if (!hidden && this.gpu.length >= 8 && this.cpu.length >= 8) {
+      // a quick tenth of the frames, and what a usual frame is over that; as if half the GPU's time grew with the pixels
+      const k = 1 / this.ctl.scale;
+      const gpu = Math.min(pct(this.gpu, 0.5), pct(this.gpu, 0.1) * 1.8) * (0.5 + 0.5 * k * k);
+      const cpu = Math.min(pct(this.cpu, 0.5), pct(this.cpu, 0.1) * 1.8);
+      this.quiet.push({ gpu, cpu });
+      if (this.quiet.length > 120) this.quiet.shift();
+    }
+    if (!this.timer || this.quiet.length < 2) return null;
+    let gpu = Infinity, cpu = Infinity;
+    for (const q of this.quiet) { gpu = Math.min(gpu, q.gpu); cpu = Math.min(cpu, q.cpu); }
+    return Math.max(gpu, cpu);
+  }
+
   private second(game: Game, now: number): void {
     const B = game.bundle;
     const lifted = (window as unknown as { __loadTimes?: Record<string, number> }).__loadTimes?.lift;
@@ -210,6 +233,7 @@ export class AutoQuality implements Subsystem {
       if (cand < this.displayMs * 0.95 || (light && cand > this.displayMs * 1.05)) this.displayMs = cand;
     }
     const budget = this.displayMs * this.ctl.divider;
+    const hidden = this.hidden || document.hidden || game.drawHeld || !lifted;
     const s: Second = {
       frames: this.drawnIv.length,
       missed: this.drawnIv.filter((x) => x > budget * 1.5).length,
@@ -217,13 +241,14 @@ export class AutoQuality implements Subsystem {
       intervalP50: pct(this.drawnIv, 0.5),
       cpuP90,
       gpuP90,
-      hidden: this.hidden || document.hidden || game.drawHeld || !lifted,
+      hidden,
+      own: this.own(hidden),
     };
     const verdict = AutoController.judge(s, this.ctl.divider);
     if (B.auto) {
       const change = this.ctl.step(s, now);
       if (change) {
-        B.setAutoScale(change.scale);
+        this.pending = change.scale;
         this.view.changes.push({ t: Math.round(now), scale: change.scale, divider: change.divider, why: change.why });
         if (this.view.changes.length > 40) this.view.changes.shift();
         if (LOG) console.info(`auto quality: ${change.why} (scale ${change.scale}, a frame every ${change.divider} display frame(s))`);
