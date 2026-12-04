@@ -330,9 +330,12 @@ export class Finish {
   // scene's depth into a third target for the contact shade. Only the scene needs them. The step after it (the shade
   // and the clamp) draws one full-screen triangle, where multisampling smooths nothing and depth is never read, yet
   // it paid for writing and resolving both: about a third of the whole finishing pass. So that buffer is plain (one
-  // sample, no depth), and the contact shade reads the scene's own depth, resolved from the multisampled buffer, the
-  // same values the copy held. The picture is the same. (?oldbuffers keeps the composer's own, for comparing.)
+  // sample, no depth), and the contact shade and the heat shimmer read the scene's own depth, resolved from the
+  // multisampled buffer, the same values the copy held. The picture is the same. (?oldbuffers keeps the composer's own, for comparing.)
   private lighten(composer: EffectComposer): void {
+    // The shimmer reads the scene's depth while drawing into the scene's buffer. That is only fine when what it draws into
+    // is a separate multisampled copy, which a few headsets' browsers do without.
+    if (composer.multisampling === 0 || composer.getRenderer().extensions.has('WEBGL_multisampled_render_to_texture')) return;
     const C = composer as unknown as { inputBuffer: THREE.WebGLRenderTarget; outputBuffer: THREE.WebGLRenderTarget; depthRenderTarget: THREE.WebGLRenderTarget | null };
     const old = C.outputBuffer;
     const plain = new THREE.WebGLRenderTarget(Math.max(1, old.width), Math.max(1, old.height), {
@@ -343,12 +346,11 @@ export class Finish {
     old.depthTexture?.dispose();
     old.dispose();
     C.outputBuffer = plain;
-    // the contact shade reads the scene buffer's depth (nothing draws into that buffer between the scene and the shade:
-    // the heat shimmer that may write into it comes after)
+    // the contact shade and the heat shimmer read the scene buffer's depth (nothing draws into that buffer before them)
     const input = C.inputBuffer;
     if (this.shadePass && input.depthTexture && this.renderPass) {
       this.renderPass.needsDepthBlit = false;
-      this.shadePass.setDepthTexture(input.depthTexture);
+      for (const p of composer.passes) p.setDepthTexture(input.depthTexture);
       C.depthRenderTarget?.depthTexture?.dispose();
       C.depthRenderTarget?.dispose();
       C.depthRenderTarget = null;

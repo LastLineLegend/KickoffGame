@@ -1,7 +1,8 @@
 // Auto quality's decisions (render/autoctl.ts) against a model of a computer: the GPU's time per frame is a fixed part
 // plus a part that grows with the pixels drawn, and a frame takes as many display frames as its work needs.
 //   node --experimental-strip-types tests/autoq.test.ts
-import { AutoController, SCALES, nextVisit, type Second } from '../src/render/autoctl.ts';
+import { guessTier } from '../src/game/settings.ts';
+import { AutoController, OwnCost, SCALES, nextVisit, type Second } from '../src/render/autoctl.ts';
 
 let fails = 0, passes = 0;
 const ok = (c: boolean, m: string): void => { if (c) passes++; else { fails++; console.log('FAIL ' + m); } };
@@ -167,6 +168,34 @@ ok(AutoController.maxDivider(HZ(240)) === 4, 'down to 60 at 240 Hz');
   const e = new AutoController(0);
   for (let i = 0; i < 6; i++) e.step({ ...busy(e, true), own: 8 }, (i + 1) * 1000);
   ok(e.idx > 0, 'a slow chip still steps down');
+}
+
+// 11. one quiet second (a wall filling the view) does not make a slow chip a quick one
+{
+  const o = new OwnCost();
+  for (let i = 0; i < 9; i++) o.add(20);
+  ok(o.value() === null, 'own cost: nothing to say before ten seconds of play');
+  o.add(3); o.add(3);
+  for (let i = 0; i < 5; i++) o.add(20);
+  ok(o.value() === 20, 'own cost: quiet seconds do not hide a slow chip');
+  const p = new OwnCost();
+  for (let i = 0; i < 40; i++) p.add(i % 3 ? 2.6 : 9);
+  ok(p.value() === 2.6, 'own cost: other programs coming and going do not hide a quick one');
+}
+
+// 12. half rate learned on a 144 Hz display, then a 60 Hz one: back to every frame at once
+{
+  const c = new AutoController(0);
+  c.divider = 2;
+  const ch = c.step(second(c, HZ(60), { fixed: 1, perPixel: 2, cpu: 1 }), 1000);
+  ok(c.divider === 1 && ch?.divider === 1, '60 Hz: a half rate from a faster display is dropped in the first second');
+}
+
+// 13. the first tier by the chip's name
+{
+  const t = (n: string): string => guessTier(`ANGLE (Intel, Intel(R) ${n} (0x000056A0) Direct3D11 vs_5_0 ps_5_0, D3D11)`);
+  ok(t('Arc(TM) A770 Graphics') === 'high' && t('Arc(TM) B580 Graphics') === 'high', 'Intel Arc cards: high');
+  ok(t('Arc(TM) Graphics') === 'medium' && t('Arc(TM) 140V GPU (16GB)') === 'medium' && t('UHD Graphics 770') === 'medium', 'Intel chips built into the processor: medium');
 }
 
 console.log(`${passes} passed, ${fails} failed`);

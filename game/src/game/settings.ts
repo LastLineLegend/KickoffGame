@@ -84,6 +84,7 @@ export function gpuName(gl: WebGLRenderingContext | WebGL2RenderingContext): str
 // 'medium', a separate card 'high')
 export function guessTier(name: string): Tier {
   if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) return 'low';
+  if (/\barc(\(tm\))? (a\d{3}|b5\d\d|pro [ab]\d\d)/i.test(name)) return 'high'; // Intel's separate cards (A770, B580, Pro B60), not the Arc built into its processors (140V, B390)
   if (/intel|uhd|iris|mali|adreno|powervr|videocore|apple gpu|apple m\d/i.test(name)) return 'medium';
   return 'high';
 }

@@ -8,7 +8,7 @@
 //    were slow but the game's own work was small is the browser holding frames back (a hidden or covered page, a
 //    preview pane in the background), not the game: it counts for nothing.
 //  - A bad second on a computer that is quick enough is not the game's doing either: other programs are using the GPU
-//    or the processor. The game's own cost is what it took at the quietest of the last two minutes; when that fits
+//    or the processor. The game's own cost is what it usually took over the last 20 seconds of play (OwnCost); when that fits
 //    easily, drawing less would only make the picture worse, so it keeps (or goes back to) full resolution and rate.
 //  - Two bad seconds in a row and it draws fewer pixels (a rung down the ladder of resolution scales; two rungs when far
 //    over). Resolution does nothing for a frame held up by JavaScript, so then it draws every other frame instead, on a
@@ -36,6 +36,27 @@ export type Second = {
   own?: number | null; // the game's own work per frame at full resolution (ms) with nothing else running, when known
 };
 
+// The game's own work per frame, as if it had the computer to itself: the middle of the last 20 seconds of play. Not the
+// quietest second: a moment looking at a wall costs a slow chip little too, and must not pass it off as a quick one.
+export class OwnCost {
+  private secs: number[] = [];
+
+  add(ms: number): void {
+    this.secs.push(ms);
+    if (this.secs.length > 20) this.secs.shift();
+  }
+
+  // a second of play that could not be measured
+  forget(): void {
+    this.secs.shift();
+  }
+
+  // null until there is enough play to say
+  value(): number | null {
+    return this.secs.length < 10 ? null : [...this.secs].sort((a, b) => a - b)[this.secs.length >> 1];
+  }
+}
+
 export type Verdict = 'bad' | 'good' | 'ok' | 'held' | 'idle' | 'shared';
 
 export type Change = { scale: number; divider: number; why: string };
@@ -56,6 +77,8 @@ export class AutoController {
   // what this visit says about the next one
   goodTopMs = 0; // time spent at full resolution and full rate with lots to spare
   bottomBadMs = 0; // time spent bad with nothing left to give
+  starvedMs = 0; // time spent under 50 frames a second though the game's own work, as far as it can be timed, was small
+  playMs = 0;
   cpuBound = false;
 
   constructor(startIdx = 0) {
@@ -88,7 +111,7 @@ export class AutoController {
     if (slow) {
       // slow with little work of our own: the browser is holding frames back (with no GPU timer, only when very slow)
       if (s.gpuP90 !== null && work < budget * 0.45) return 'held';
-      if (s.gpuP90 === null && s.intervalP50 > budget * 4 && s.cpuP90 < budget * 0.25) return 'held';
+      if (s.gpuP90 === null && s.intervalP50 > 250 && s.cpuP90 < budget * 0.25) return 'held';
       return 'bad';
     }
     const roomy = s.gpuP90 !== null ? work < budget * 0.55 : s.cpuP90 < budget * 0.4;
@@ -97,10 +120,19 @@ export class AutoController {
 
   // one second's verdict; returns what to change, if anything
   step(s: Second, now: number): Change | null {
-    const v = AutoController.judge(s, this.divider);
     const maxDiv = AutoController.maxDivider(s.displayMs);
+    if (this.divider > maxDiv) {
+      // the window moved to a slower display: skipping frames there would go under 60
+      this.divider = maxDiv;
+      this.bad = this.good = 0;
+      this.lastUpFrom = null;
+      return { scale: this.scale, divider: this.divider, why: 'a slower display: fewer frames skipped' };
+    }
+    const v = AutoController.judge(s, this.divider);
     const budget = s.displayMs * this.divider;
     const work = Math.max(s.cpuP90, s.gpuP90 ?? 0);
+    if (v !== 'idle') this.playMs += 1000;
+    if ((v === 'shared' || v === 'held') && s.intervalP50 > Math.max(20.5, s.displayMs * 1.2) && s.intervalP50 < 100) this.starvedMs += 1000;
     if (v === 'idle' || v === 'held') return null;
     if (AutoController.quick(s)) {
       // nothing to gain from drawing less: full resolution and rate, in one step
@@ -165,7 +197,7 @@ export class AutoController {
   private down(s: Second, maxDiv: number, now: number): Change | null {
     const budget = s.displayMs * this.divider;
     // a rung up that went bad straight away: take it back and wait longer before the next try
-    if (this.lastUpFrom && now - this.lastUpAt < 3500) {
+    if (this.lastUpFrom && now - this.lastUpAt < 15000) {
       const from = this.lastUpFrom;
       this.lastUpFrom = null;
       this.holdUntil = now + this.backoff;
@@ -226,11 +258,13 @@ export class AutoController {
 export type Failed = { tier: Tier; at: number };
 export type Visit = { tier: Tier; idx: number; divider: number; failed: Failed[]; up: boolean };
 export const FAILED_FOR_MS = 14 * 24 * 3600 * 1000;
-export function nextVisit(cur: Visit, ctl: { goodTopMs: number; bottomBadMs: number }, ceiling: Tier = 'high', now = 0): Visit {
+export function nextVisit(cur: Visit, ctl: { goodTopMs: number; bottomBadMs: number; starvedMs?: number; playMs?: number }, ceiling: Tier = 'high', now = 0): Visit {
   const i = TIER_ORDER.indexOf(cur.tier);
   const failed = cur.failed.filter((f) => now - f.at < FAILED_FOR_MS);
-  // settled on few pixels, or still bad with nothing left: a tier down, starting near full resolution
-  if (i > 0 && (cur.idx >= 4 || ctl.bottomBadMs >= 6000)) {
+  // settled on few pixels, still bad with nothing left, or slow most of the time for a cause it could not time (the
+  // browser's own work for every thing drawn, say): a tier down, starting near full resolution
+  const starved = (ctl.starvedMs ?? 0) >= 60000 && (ctl.starvedMs ?? 0) > (ctl.playMs ?? 0) / 2;
+  if (i > 0 && (cur.idx >= 4 || ctl.bottomBadMs >= 6000 || starved)) {
     if (cur.up && !failed.some((f) => f.tier === cur.tier)) failed.push({ tier: cur.tier, at: now });
     return { tier: TIER_ORDER[i - 1], idx: 1, divider: 1, failed, up: false };
   }

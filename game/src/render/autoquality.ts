@@ -22,7 +22,7 @@ import * as THREE from 'three';
 import type { Game } from '../game/game.ts';
 import type { Subsystem } from '../game/systems.ts';
 import { type Tier, gpuName, guessTier, readAutoState, writeAutoState } from '../game/settings.ts';
-import { AutoController, type Failed, type Second, TIER_ORDER, nextVisit } from './autoctl.ts';
+import { AutoController, type Failed, OwnCost, type Second, TIER_ORDER, nextVisit } from './autoctl.ts';
 
 const Q = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
 const SLOW_TEST = Number(Q.get('autoslow') ?? '') || 0;
@@ -83,6 +83,10 @@ export type AutoView = {
 export class AutoQuality implements Subsystem {
   private ctl = new AutoController(0);
   private displayMs = 1000 / 60;
+  private screenId = '';
+  private moved = false;
+  private quickFrames = 0; // frames this screen showed closer together than 45 a second: it is no 30 Hz one
+  private wasAuto = false;
   private lastCallT = 0;
   private lastDrawnT = 0;
   private secStart = 0;
@@ -90,7 +94,8 @@ export class AutoQuality implements Subsystem {
   private drawnIv: number[] = []; // the intervals between frames drawn
   private cpu: number[] = [];
   private gpu: number[] = [];
-  private quiet: { gpu: number; cpu: number }[] = []; // the last two minutes' own cost, a second each
+  private cost = new OwnCost();
+  private wantDivider = 1; // the last visit's, taken up once this display proves fast enough for it
   private pending: number | null = null; // a resolution to switch to before the next frame is drawn
   private tick = 0;
   private hidden = false;
@@ -112,14 +117,20 @@ export class AutoQuality implements Subsystem {
     this.up = learned?.up === true && learned.tier === B.quality;
     if (learned && learned.tier === B.quality) {
       this.ctl = new AutoController(learned.idx);
-      this.ctl.divider = Math.max(1, learned.divider);
+      this.wantDivider = Math.max(1, learned.divider);
     }
     const start = Q.get('autostart');
-    if (start !== null) this.ctl = new AutoController(Number(start) || 0);
+    if (start !== null) { this.ctl = new AutoController(Number(start) || 0); this.wantDivider = 1; }
     if (B.auto) B.setAutoScale(this.ctl.scale);
     try {
       const ext = gl.getExtension('EXT_disjoint_timer_query_webgl2') as TimerExt | null;
       if (ext) this.timer = { ext, gl, free: [], busy: [] };
+      // a lost context takes its timers with it: answers still waited for would never come
+      (gl.canvas as HTMLCanvasElement | undefined)?.addEventListener?.('webglcontextrestored', () => {
+        if (!this.timer) return;
+        gl.getExtension('EXT_disjoint_timer_query_webgl2');
+        this.timer.free.length = this.timer.busy.length = 0;
+      });
     } catch {
       // no GPU timers: decisions go by frame times alone
     }
@@ -154,7 +165,7 @@ export class AutoQuality implements Subsystem {
         this.cpu.push(performance.now() - t0);
         this.end(q);
       }
-      if (q) this.poll();
+      this.poll(); // (every frame: with too many answers waited for, no new one is asked for until some are read)
       if (!this.secStart) this.secStart = now;
       if (now - this.secStart >= 1000) this.second(game, now);
     };
@@ -202,21 +213,18 @@ export class AutoQuality implements Subsystem {
     }
   }
 
-  // The game's own work per frame at full resolution, as if it had the computer to itself: the quietest second of the
-  // last two minutes. (Other programs' work shows up in the GPU's and the processor's times too, but not in all of them.)
-  private own(hidden: boolean): number | null {
-    if (!hidden && this.gpu.length >= 8 && this.cpu.length >= 8) {
+  // The game's own work per frame at full resolution (autoctl.ts OwnCost), from seconds of play only: menus are lighter.
+  // (Other programs' work shows up in the GPU's and the processor's times too, but not in every frame's.)
+  private own(playing: boolean): number | null {
+    if (playing && (this.gpu.length < 3 || this.cpu.length < 3)) this.cost.forget(); // nothing new to go by: what it knew gets old
+    else if (playing) {
       // a quick tenth of the frames, and what a usual frame is over that; as if half the GPU's time grew with the pixels
       const k = 1 / this.ctl.scale;
       const gpu = Math.min(pct(this.gpu, 0.5), pct(this.gpu, 0.1) * 1.8) * (0.5 + 0.5 * k * k);
       const cpu = Math.min(pct(this.cpu, 0.5), pct(this.cpu, 0.1) * 1.8);
-      this.quiet.push({ gpu, cpu });
-      if (this.quiet.length > 120) this.quiet.shift();
+      this.cost.add(Math.max(gpu, cpu));
     }
-    if (!this.timer || this.quiet.length < 2) return null;
-    let gpu = Infinity, cpu = Infinity;
-    for (const q of this.quiet) { gpu = Math.min(gpu, q.gpu); cpu = Math.min(cpu, q.cpu); }
-    return Math.max(gpu, cpu);
+    return this.timer ? this.cost.value() : null;
   }
 
   private second(game: Game, now: number): void {
@@ -225,34 +233,53 @@ export class AutoQuality implements Subsystem {
     const cpuP90 = pct(this.cpu, 0.9);
     const gpuP90 = this.timer && this.gpu.length ? pct(this.gpu, 0.9) : null;
     // the display's rate: the middle of the frames that came on time (those within half again of the quickest tenth;
-    // the quickest alone reads a jittery 100 Hz as 110). Trusted at once when quicker than thought; when slower (the
-    // window moved to a slower screen) only while the game's own work is too small to be the cause.
+    // the quickest alone reads a jittery 100 Hz as 110). Trusted at once when quicker than thought; when slower only
+    // while the game's own work is too small to be the cause, and slower than 50 Hz only on a screen that has never shown
+    // two frames closer together, with the GPU timed: a slow computer looks just like a slow screen otherwise.
     if (this.raw.length >= 8) {
       const quick = pct(this.raw, 0.1);
       const cand = snap(pct(this.raw.filter((x) => x < quick * 1.5), 0.5));
-      const light = Math.max(cpuP90, gpuP90 ?? 0) < cand * 0.5;
+      const id = typeof screen === 'undefined' ? '' : [screen.width, screen.height, (screen as unknown as { availLeft?: number }).availLeft, (screen as unknown as { availTop?: number }).availTop].join();
+      if (this.moved) { this.displayMs = Math.min(cand, 1000 / 60); this.quickFrames = 0; }
+      // the window moved to another screen: the next second, all of it there, says afresh what rate that one has
+      this.moved = this.screenId !== '' && id !== this.screenId;
+      this.screenId = id;
+      for (const x of this.raw) if (x > 3 && x < 22) this.quickFrames++;
+      const light = Math.max(cpuP90, gpuP90 ?? 0) < cand * 0.5 && (cand < 21 || (gpuP90 !== null && this.quickFrames < 4));
       if (cand < this.displayMs * 0.95 || (light && cand > this.displayMs * 1.05)) this.displayMs = cand;
     }
-    const budget = this.displayMs * this.ctl.divider;
+    // with no GPU timer there is only the frame rate to go by, so 60 a second is enough: trying for a fast screen's full
+    // rate would be guessing
+    const displayMs = this.timer ? this.displayMs : Math.max(this.displayMs, 1000 / 60);
+    const budget = displayMs * this.ctl.divider;
     const hidden = this.hidden || document.hidden || game.drawHeld || !lifted;
     const s: Second = {
       frames: this.drawnIv.length,
       missed: this.drawnIv.filter((x) => x > budget * 1.5).length,
-      displayMs: this.displayMs,
+      displayMs,
       intervalP50: pct(this.drawnIv, 0.5),
       cpuP90,
       gpuP90,
       hidden,
-      own: this.own(hidden),
+      own: this.own(!hidden && !game.menuOpen && !game.paused),
     };
     const verdict = AutoController.judge(s, this.ctl.divider);
+    // Quality put back on Auto: the resolution it had settled on (choosing a quality by hand drew every pixel)
+    if (B.auto && !this.wasAuto && this.view.seconds > 0) this.pending = this.ctl.scale;
+    this.wasAuto = B.auto;
     if (B.auto) {
       const change = this.ctl.step(s, now);
       if (change) {
+        this.wantDivider = 1;
         this.pending = change.scale;
         this.view.changes.push({ t: Math.round(now), scale: change.scale, divider: change.divider, why: change.why });
         if (this.view.changes.length > 40) this.view.changes.shift();
         if (LOG) console.info(`auto quality: ${change.why} (scale ${change.scale}, a frame every ${change.divider} display frame(s))`);
+      }
+      const most = AutoController.maxDivider(displayMs);
+      if (!hidden && this.wantDivider > 1 && most > 1) {
+        this.ctl.divider = Math.min(this.wantDivider, most);
+        this.wantDivider = 1;
       }
       if (verdict !== 'idle' && verdict !== 'held') {
         this.played++;
