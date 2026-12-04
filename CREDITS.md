@@ -14,6 +14,17 @@ in `game/public/audio/CREDITS-audio.md`.
 
 The licences of the libraries in a build are written to `THIRD-PARTY-NOTICES.md` beside it.
 
+## The panda (Fantasy mode)
+
+| Work | By | Licence |
+| --- | --- | --- |
+| The panda's body (`panda.glb`, not in this repo: see MISSING_ASSETS.md) | AI-generated: Meshy 7.1 image-to-3D with its Mixamo-skeleton rig, from a picture. The character is its owner's | not open source, not ours to license |
+| The stand-in panda (`game/public/panda/fighter.glb`) | AI-generated: an original character, Nano Banana 2.1 concept, Meshy 7.1 image-to-3D with its Mixamo-skeleton rig | ours |
+| Run, idle and cheer clips (`anims.glb`, not in this repo) | Meshy animation library (run_fast_3, Idle_12, Cheer_with_Both_Hands) | used in-game |
+| Sprint clip (`sprint.glb`, not in this repo) | Mixamo (Standard Sprint) | used in-game |
+| Footsteps on grass, kicks landing (`game/public/audio/sfx/panda_step_*.opus`, `panda_kick_*.opus`) | Kenney, Impact Sounds: https://kenney.nl/assets/impact-sounds (cut short and made mono) | CC0 1.0 |
+| The panda's boost (`game/public/audio/sfx/panda_gas_*.opus`) | Ours, made in code | CC0 1.0 |
+
 ## Cars (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)
 
 | Model | By | Page |

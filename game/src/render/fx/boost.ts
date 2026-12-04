@@ -36,6 +36,12 @@ export type BoostPalette = {
 
 const clamp01 = (x: number): number => (x < 0 ? 0 : x > 1 ? 1 : x);
 
+// A body with no engine (the panda: render/panda.ts) boosts on wind: no flame, no jets, no light, only a rolling
+// yellow-green cloud from one place behind him (GasPort, in the car's own axes: x left, y up, z forward, metres),
+// thickest where it leaves and left hanging along his path.
+export type GasPort = { x: number; y: number; z: number };
+const GAS = [[0.80, 0.86, 0.26], [0.62, 0.70, 0.20], [0.50, 0.52, 0.17], [0.88, 0.90, 0.48]];
+
 export class Boost {
   readonly flames: Flames;
   readonly trails: Exhaust;
@@ -55,6 +61,8 @@ export class Boost {
   private seed: Float32Array;
   private heat: Float32Array; // the boost holes' glow, left in them after the boost (fades slowly while the car moves)
   private hot: Float32Array; // white-hot while boosting
+  private gas: Uint8Array; // 1: this car's boost is a cloud (see GasPort)
+  private gasAt: Float32Array; // its port: forward, right, up
   // pose scratch: position, forward, right, up (metres, render axes) and a result point
   private px = 0; private py = 0; private pz = 0;
   private fx = 0; private fy = 0; private fz = 1;
@@ -81,6 +89,8 @@ export class Boost {
     this.seed = new Float32Array(maxCars * 2);
     this.heat = new Float32Array(maxCars);
     this.hot = new Float32Array(maxCars);
+    this.gas = new Uint8Array(maxCars);
+    this.gasAt = new Float32Array(maxCars * 3);
     for (let i = 0; i < this.seed.length; i++) this.seed[i] = this.rnd() * 10;
   }
 
@@ -116,6 +126,11 @@ export class Boost {
   // a port -> ox, oy, oz; other bodies than the default take theirs from the back of their box
   private port(car: Car, side: number): void {
     const c = car.config;
+    if (this.gas[car.id]) {
+      const a = car.id * 3;
+      this.local(this.gasAt[a], this.gasAt[a + 1] + side * 0.04, this.gasAt[a + 2]);
+      return;
+    }
     if (c.name === 'hatch') this.local(PORT_F, side * PORT_R, PORT_U);
     else this.local((c.hitboxOffset[0] - c.hitboxSize[0] * 0.5) * 0.01 - 0.05, side * c.hitboxSize[1] * 0.0021, (c.hitboxOffset[2] - c.hitboxSize[2] * 0.5) * 0.01 + 0.12);
   }
@@ -208,12 +223,46 @@ export class Boost {
     }
   }
 
+  // The cloud (port at ox, oy, oz). `jet` puffs are small, fast and thick, straight out of him; the rest roll out slower,
+  // swell to the size of his head and more, and hang where he left them. Lit by the scene, never glowing.
+  private puffs(n: number, vx: number, vy: number, vz: number, k: number, jetShare: number, back: number, burst: number): void {
+    const P = this.parts, o = P.reset(), R = this.rnd;
+    const dx = -this.fx, dy = -this.fy, dz = -this.fz;
+    o.additive = 0; o.fadeIn = 0.1; o.ease = 1.9; o.fadePow = 1.25; o.soft = 0.4; o.hit = HIT.end;
+    for (let i = 0; i < n; i++) {
+      const jet = R() < jetShare;
+      o.drag = jet ? 5 : 2.4; o.gravity = jet ? -0.3 : -0.85; o.turb = jet ? 0.2 : 0.5;
+      o.rot = R() * 6; o.spin = (R() - 0.5) * (jet ? 5 : 2.2);
+      const sp = (jet ? 6.5 + R() * 4.5 : 1.4 + R() * 2.6) * (1 + burst);
+      const spread = (jet ? 0.9 : 2.2) * (1 + 1.5 * burst);
+      const life = jet ? 0.22 + R() * 0.18 : 0.75 + R() * 0.8;
+      const s0 = jet ? 0.08 + R() * 0.06 : 0.18 + R() * 0.12, s1 = (jet ? 0.36 + R() * 0.2 : 0.95 + R() * 0.8) * k;
+      const keep = jet ? 0.45 : 0.12; // how much of his speed it leaves with: the cloud stays where he let it go
+      const c = GAS[jet ? (R() < 0.6 ? 0 : 3) : R() < 0.45 ? 0 : R() < 0.75 ? 1 : 2];
+      const sh = 0.86 + R() * 0.28;
+      const lag = back * R();
+      const sprite = !jet && R() < 0.22 ? BSP.wisp : BSP.puffA + (i & 1);
+      P.spawn(this.ox + dx * 0.04 - vx * lag, this.oy + dy * 0.04 - vy * lag, this.oz + dz * 0.04 - vz * lag,
+        vx * keep + dx * sp + (R() - 0.5) * spread, vy * keep + dy * sp + (R() - 0.5) * spread + 0.35, vz * keep + dz * sp + (R() - 0.5) * spread,
+        life, s0, s1, c[0] * sh, c[1] * sh, c[2] * sh, jet ? 0.58 : 0.36 + R() * 0.18, sprite);
+    }
+    P.reset();
+  }
+
   // ---- events ----
   ignite(car: Car, T: BoostPalette, time: number): void {
     const i = car.id;
     if (i >= this.max) return;
     this.ignT[i] = time;
     this.setPose(car.body.pos, car.body.rot);
+    if (this.gas[i]) {
+      // it lets go with a burst: a fat ring of cloud thrown out all round the port
+      const v = car.body.vel;
+      this.parts.time = this.time;
+      this.port(car, 0);
+      this.puffs(Math.round(18 * this.q), v.x * S, v.z * S, v.y * S, 1.2, 0.3, 0, 0.9);
+      return;
+    }
     const v = car.body.vel;
     const vx = v.x * S, vy = v.z * S, vz = v.y * S;
     const P = this.parts, R = this.rnd;
@@ -245,6 +294,14 @@ export class Boost {
     if (i >= this.max) return;
     this.cutT[i] = time;
     this.setPose(car.body.pos, car.body.rot);
+    if (this.gas[i]) {
+      // the last of it: a few slow puffs that drift up
+      const gv = car.body.vel;
+      this.parts.time = this.time;
+      this.port(car, 0);
+      this.puffs(Math.round(4 * this.q), gv.x * S, gv.z * S, gv.y * S, 0.8, 0, 0, 0);
+      return;
+    }
     const v = car.body.vel;
     const vx = v.x * S, vy = v.z * S, vz = v.y * S;
     const P = this.parts, R = this.rnd;
@@ -282,6 +339,12 @@ export class Boost {
     const vx = v.x * S, vy = v.z * S, vz = v.y * S;
     const P = this.parts, R = this.rnd;
     P.time = this.time;
+    if (this.gas[i]) {
+      // through the sound barrier on wind alone: one great cloud left behind
+      this.port(car, 0);
+      this.puffs(Math.round(22 * this.q), vx, vy, vz, 1.5, 0.15, 0, 1.6);
+      return;
+    }
     this.local(PORT_F - 0.4, 0, PORT_U + 0.05);
     const o = P.reset();
     // one wide shock wave behind the car, then a cone of streaks thrown back from it
@@ -335,9 +398,11 @@ export class Boost {
   }
 
   // one car: its drawn pose, the eased boost, and everything the jets draw
-  car(i: number, car: Car, pos: V3, rot: M3, T: BoostPalette, wdt: number, G: Glows, L: Glows, camX: number, camY: number, camZ: number, holesOf?: (level: number, hot: number, r: number, g: number, b: number) => void): void {
+  car(i: number, car: Car, pos: V3, rot: M3, T: BoostPalette, wdt: number, G: Glows, L: Glows, camX: number, camY: number, camZ: number, holesOf?: (level: number, hot: number, r: number, g: number, b: number) => void, gasPort?: GasPort): void {
     const time = this.time, q = this.q, R = this.rnd;
     this.setPose(pos, rot);
+    this.gas[i] = gasPort ? 1 : 0;
+    if (gasPort) { this.gasAt[i * 3] = gasPort.z; this.gasAt[i * 3 + 1] = -gasPort.x; this.gasAt[i * 3 + 2] = gasPort.y; }
     const v = car.body.vel;
     const vx = v.x * S, vy = v.z * S, vz = v.y * S;
     const speed = Math.sqrt(vx * vx + vy * vy + vz * vz);
@@ -357,6 +422,20 @@ export class Boost {
     const stutter = !on && cutAge >= 0 && cutAge < 0.2 ? (R() < 0.35 ? 0.35 : 1) : 1;
     const shown = pow * stutter;
     this.holes(i, car, T, holesOf, wdt, on, alive, vx, vy, vz);
+    if (gasPort) {
+      // no flame and no exhaust strip: only the cloud, spread along the path he covered this frame
+      for (let s = 0; s < 2; s++) {
+        this.flames.off(i * 2 + s);
+        this.trails.feed(i * 2 + s, this.px, this.py, this.pz, 0, 0, 0, 0, 0, 0, 0, 0, time);
+      }
+      if (!on) return;
+      const n = this.count(i * 6, (150 + 60 * surge) * q * pow, wdt);
+      if (n > 0) {
+        this.port(car, 0);
+        this.puffs(n, vx, vy, vz, 1 + 0.3 * surge, 0.4, wdt, 0);
+      }
+      return;
+    }
     if (shown < 0.01) {
       for (let s = 0; s < 2; s++) {
         this.port(car, s === 0 ? -1 : 1);

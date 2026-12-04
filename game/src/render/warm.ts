@@ -178,7 +178,8 @@ async function compileShadows(renderer: THREE.WebGLRenderer, scene: THREE.Scene,
     const m = o as THREE.Mesh;
     if (!m.isMesh || !m.castShadow || !m.material) return;
     for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
-      if ((m as unknown as { customDepthMaterial?: THREE.Material }).customDepthMaterial) continue;
+      const own = (m as unknown as { customDepthMaterial?: THREE.MeshDepthMaterial }).customDepthMaterial;
+      if (own && !own.isMeshDepthMaterial) continue; // (a plain one of its own is drawn just as three's is)
       const mm = mat as THREE.MeshStandardMaterial;
       const cut = (mm.map && mm.alphaTest > 0) || (mm.alphaMap && mm.alphaTest > 0) || mm.alphaToCoverage === true;
       const side = mm.shadowSide !== null && mm.shadowSide !== undefined ? mm.shadowSide : SHADOW_SIDE[mm.side];

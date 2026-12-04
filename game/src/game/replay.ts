@@ -3,6 +3,7 @@
 
 import type { Car } from '../sim/car.ts';
 import * as K from '../sim/consts.ts';
+import type { Fighter } from '../sim/fighter.ts';
 import type { World, WorldEvent } from '../sim/world.ts';
 import { type Quat, type V3, add, clamp, len, lerp, norm, scale, sub, v3 } from '../sim/vec.ts';
 import type { View } from './camera.ts';
@@ -13,6 +14,7 @@ type CarSnap = {
   pos: V3; quat: Quat; vel: V3; angVel: V3;
   boosting: boolean; supersonic: boolean; onGround: boolean; demoed: boolean; handbrake: number; boost: number;
   throttle: number; steer: number;
+  fighter: Fighter | null;
   wheels: { susp: number; steer: number; spin: number; contact: boolean }[];
 };
 type Frame = {
@@ -78,13 +80,17 @@ export class ReplayRecorder {
       if (!s) {
         s = {
           pos: v3(), quat: { x: 0, y: 0, z: 0, w: 1 }, vel: v3(), angVel: v3(),
-          boosting: false, supersonic: false, onGround: false, demoed: false, handbrake: 0, boost: 0, throttle: 0, steer: 0, wheels: [],
+          boosting: false, supersonic: false, onGround: false, demoed: false, handbrake: 0, boost: 0, throttle: 0, steer: 0, fighter: null, wheels: [],
         };
         f.cars[i] = s;
       }
       copyV(s.pos, c.body.pos); copyQ(s.quat, c.body.quat); copyV(s.vel, c.body.vel); copyV(s.angVel, c.body.angVel);
       s.boosting = c.isBoosting; s.supersonic = c.isSupersonic; s.onGround = c.isOnGround; s.demoed = c.isDemoed; s.handbrake = c.handbrakeVal; s.boost = c.boost;
       s.throttle = c.controls.throttle; s.steer = c.controls.steer;
+      // the character drawn over the car, if there is one: copied into the frame's own object, as the rest is
+      if (!c.fighter) s.fighter = null;
+      else if (s.fighter) Object.assign(s.fighter, c.fighter);
+      else s.fighter = { ...c.fighter };
       const ws = s.wheels, cw = c.wheels;
       if (ws.length > cw.length) ws.length = cw.length;
       for (let k = 0; k < cw.length; k++) {
@@ -123,6 +129,7 @@ export function applyFrame(world: World, f: Frame): void {
     c.controls.throttle = s.throttle;
     c.controls.steer = s.steer;
     c.controls.boost = s.boosting;
+    if (c.fighter && s.fighter) Object.assign(c.fighter, s.fighter);
     for (let w = 0; w < 4; w++) {
       c.wheels[w].suspensionLength = s.wheels[w].susp;
       c.wheels[w].steerAngle = s.wheels[w].steer;

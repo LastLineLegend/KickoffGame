@@ -4,6 +4,7 @@ import { arenaDistance, arenaNormal, arenaRaycast } from './arena.ts';
 import { boxBoxContacts } from './boxbox.ts';
 import { Car, type RayResult } from './car.ts';
 import * as K from './consts.ts';
+import { blockBall, bodyShape, kickBall } from './fighter.ts';
 import { Body, type Contact, sphereInertia, stepBodies } from './rigid.ts';
 import { hashWorld, loadWorld, saveWorld } from './state.ts';
 import { type V3, add, addScaled, curve, dot, len, len2, m3MulV, m3TMulV, norm, quatIdentity, scale, sub, v3 } from './vec.ts';
@@ -261,6 +262,7 @@ export class World {
 
   private carBallContact(car: Car, out: Contact[]): boolean {
     const ball = this.ball;
+    if (car.fighter) return this.fighterBallContact(car, out);
     const center = car.hitboxCenter;
     const he = car.halfExtents;
     const local = m3TMulV(car.body.rot, sub(ball.pos, center));
@@ -310,6 +312,48 @@ export class World {
         this.ballVelocityCache = add(this.ballVelocityCache, added);
       }
       if (this.tick - car.lastBallHitTick > 12) this.events.push({ type: 'ballHit', car: car.id, speed: len(relVel), pos: onBall });
+      car.lastBallHitTick = this.tick;
+    }
+    this.ballLastTouch = { car: car.id, tick: this.tick };
+    return true;
+  }
+
+  // A character and the ball: his own rounded shape, and the leg he is kicking with.
+  private fighterBallContact(car: Car, out: Contact[]): boolean {
+    const ball = this.ball;
+    const kicked = kickBall(car, ball) || blockBall(car, ball);
+    if (kicked > 0) {
+      this.events.push({ type: 'ballHit', car: car.id, speed: kicked, pos: { ...ball.pos } });
+      car.events.push({ type: 'kickHit', value: kicked });
+      car.lastBallHitTick = this.tick;
+      this.ballLastTouch = { car: car.id, tick: this.tick };
+      return true;
+    }
+    if (car.fighter!.hit && car.fighter!.phase >= 2) return false; // the ball is on its way: he does not get in its way
+    const s = bodyShape(car);
+    const center = add(car.body.pos, m3MulV(car.body.rot, s.c));
+    const local = m3TMulV(car.body.rot, sub(ball.pos, center));
+    const cl = v3(Math.max(-s.he.x, Math.min(s.he.x, local.x)), Math.max(-s.he.y, Math.min(s.he.y, local.y)), Math.max(-s.he.z, Math.min(s.he.z, local.z)));
+    const diff = sub(local, cl);
+    const dist = len(diff);
+    const n = m3MulV(car.body.rot, dist > 1e-9 ? scale(diff, 1 / dist) : v3(0, 0, 1));
+    const distance = dist > 1e-9 ? dist - s.r - K.BALL.radius : -(s.he.z - Math.abs(local.z) + s.r + K.BALL.radius);
+    if (distance >= CONTACT_RANGE) return false;
+    // It pushes on the middle of him, never on his head: however tall he is, a ball on top cannot tip him over.
+    out.push({ a: ball, b: car.body, point: addScaled(ball.pos, n, -K.BALL.radius), pointB: { ...car.body.pos }, normal: n, distance, friction: K.CAR_BALL_FRICTION, restitution: K.CAR_BALL_RESTITUTION });
+    const last = this.extraImpulseTick.get(car.id) ?? -10;
+    if (this.tick > last + 1 || last > this.tick) {
+      this.extraImpulseTick.set(car.id, this.tick);
+      const relVel = sub(ball.vel, car.body.vel);
+      const relSpeed = Math.min(len(relVel) * K.TO_CM, K.BALL_CAR_EXTRA_IMPULSE_MAXDELTAVEL);
+      if (relSpeed > 0) {
+        const f = car.forward, relPos = sub(ball.pos, car.body.pos);
+        let hitDir = norm(v3(relPos.x, relPos.y, relPos.z * K.BALL_CAR_EXTRA_IMPULSE_Z_SCALE));
+        hitDir = norm(sub(hitDir, scale(f, dot(hitDir, f) * (1 - K.BALL_CAR_EXTRA_IMPULSE_FORWARD_SCALE))));
+        const soft = n.z > 0.75 ? 0.3 : 1; // resting on him it is let settle, not punched off again
+        this.ballVelocityCache = add(this.ballVelocityCache, scale(hitDir, soft * relSpeed * curve(K.BALL_CAR_EXTRA_IMPULSE_FACTOR, relSpeed) * K.CM));
+      }
+      if (this.tick - car.lastBallHitTick > 12) this.events.push({ type: 'ballHit', car: car.id, speed: len(relVel), pos: addScaled(ball.pos, n, -K.BALL.radius) });
       car.lastBallHitTick = this.tick;
     }
     this.ballLastTouch = { car: car.id, tick: this.tick };

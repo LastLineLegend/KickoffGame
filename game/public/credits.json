@@ -185,6 +185,27 @@
           "url": "https://github.com/ZealanL/RocketSim"
         }
       ]
+    },
+    {
+      "title": "Fantasy mode",
+      "items": [
+        {
+          "name": "The panda's body",
+          "by": "AI-generated (Meshy 7.1), from a picture",
+          "licence": "used in-game"
+        },
+        {
+          "name": "Run, sprint, idle and cheer clips",
+          "by": "Meshy animation library and Mixamo",
+          "licence": "used in-game"
+        },
+        {
+          "name": "Footsteps on grass (Impact Sounds)",
+          "by": "Kenney",
+          "licence": "CC0 1.0",
+          "url": "https://kenney.nl/assets/impact-sounds"
+        }
+      ]
     }
   ]
 }

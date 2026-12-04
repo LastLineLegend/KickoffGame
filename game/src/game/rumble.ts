@@ -36,6 +36,10 @@ export class Rumble implements Subsystem {
       game.input.rumble(0.15, 0.3, 50);
     } else if (e.type === 'dodge') {
       game.input.rumble(0.3, 0.45, 70);
+    } else if (e.type === 'kick') {
+      game.input.rumble(0.1, 0.35, 60);
+    } else if (e.type === 'kickHit') {
+      game.input.rumble(0.9, 0.7, 130);
     } else if (e.type === 'supersonic') {
       game.input.rumble(0.2, 0.6, 140);
     }

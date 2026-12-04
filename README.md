@@ -15,6 +15,10 @@ On Patch as `blendi/kickoff`: https://patch.gg/games/blendi/kickoff
 > game but not as files anyone can download. Without them the game builds and plays with its music and its ball
 > sounds. [MISSING_ASSETS.md](MISSING_ASSETS.md) says where each comes from and how to put them all back.
 
+> **Fantasy mode's character isn't in this repo either.** With his files in `game/public/panda/` the title menu has a Fantasy
+> mode switch, which puts characters on foot on the pitch; without them the game is the cars alone
+> ([MISSING_ASSETS.md](MISSING_ASSETS.md#the-panda-fantasy-mode)).
+
 ## What's in it
 
 - **Its own simulation**, fixed at 120 steps a second, in TypeScript with nothing random in it: cars that drive up

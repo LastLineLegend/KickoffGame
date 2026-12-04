@@ -7,15 +7,24 @@ export type BindAction =
   | 'jump' | 'boost' | 'powerslide' | 'airRoll' | 'airRollLeft' | 'airRollRight'
   | 'ballCam' | 'rearView' | 'lookLeft' | 'lookRight' | 'scoreboard'
   | 'reset' | 'fpFront' | 'fpCar' | 'fpPop' | 'fpShot'
+  | 'kickUp' | 'kickDown' | 'kickLeft' | 'kickRight' | 'block'
   | 'qc1' | 'qc2' | 'qc3' | 'qc4' | 'chat' | 'teamChat';
 
 // key codes ('KeyW', 'Space', ...) and mouse buttons ('Mouse0' left, 'Mouse1' middle, 'Mouse2' right)
 export type Binds = { keys: Record<BindAction, string[]>; pad: Record<BindAction, number[]> };
 
+// The four air kicks are switched off for now (2026-12-03): ?kicks=1 turns them back on. The block stays.
+export const KICKS = typeof location !== 'undefined' && new URLSearchParams(location.search).get('kicks') === '1';
+
+declare const FANTASY: boolean; // Fantasy mode's files are there (vite.config.ts)
+export const HAS_FANTASY = typeof FANTASY !== 'undefined' && FANTASY;
+
 // shown in this order, in groups
 export const BIND_GROUPS: { title: string; actions: BindAction[] }[] = [
   { title: 'Driving', actions: ['forward', 'reverse', 'steerLeft', 'steerRight', 'jump', 'boost', 'powerslide'] },
   { title: 'In the air', actions: ['pitchUp', 'pitchDown', 'airRoll', 'airRollLeft', 'airRollRight'] },
+  ...(!HAS_FANTASY ? [] : KICKS ? [{ title: 'Kicks and block (Fantasy mode, in the air)', actions: ['kickUp', 'kickDown', 'kickLeft', 'kickRight', 'block'] as BindAction[] }]
+    : [{ title: 'Block (Fantasy mode, in the air)', actions: ['block'] as BindAction[] }]),
   { title: 'Camera', actions: ['ballCam', 'rearView', 'lookLeft', 'lookRight', 'scoreboard'] },
   { title: 'Free play', actions: ['reset', 'fpFront', 'fpCar', 'fpPop', 'fpShot'] },
   { title: 'Chat', actions: ['qc1', 'qc2', 'qc3', 'qc4', 'chat', 'teamChat'] },
@@ -25,6 +34,7 @@ export const BIND_LABEL: Record<BindAction, string> = {
   forward: 'Drive', reverse: 'Brake / reverse', steerLeft: 'Steer left', steerRight: 'Steer right',
   pitchUp: 'Nose up', pitchDown: 'Nose down', jump: 'Jump', boost: 'Boost', powerslide: 'Powerslide',
   airRoll: 'Air roll', airRollLeft: 'Air roll left', airRollRight: 'Air roll right',
+  kickUp: 'Flying kick', kickDown: 'Axe kick', kickLeft: 'Roundhouse left', kickRight: 'Roundhouse right', block: 'Block',
   ballCam: 'Ball camera', rearView: 'Rear view', lookLeft: 'Look left', lookRight: 'Look right', scoreboard: 'Scoreboard',
   reset: 'Reset', fpFront: 'Ball in front', fpCar: 'Ball on car', fpPop: 'Ball up', fpShot: 'Shot at goal',
   qc1: 'Quick chat: information', qc2: 'Quick chat: compliments', qc3: 'Quick chat: reactions', qc4: 'Quick chat: apologies', chat: 'Chat', teamChat: 'Team chat',
@@ -38,6 +48,7 @@ export const defaultBinds = (): Binds => ({
     forward: ['KeyW', 'ArrowUp'], reverse: ['KeyS', 'ArrowDown'], steerLeft: ['KeyA'], steerRight: ['KeyD'],
     pitchUp: ['KeyS'], pitchDown: ['KeyW'], jump: ['KeyK', 'Mouse2'], boost: ['Mouse0', 'KeyJ'], powerslide: ['ShiftLeft'],
     airRoll: ['ShiftLeft'], airRollLeft: ['KeyQ'], airRollRight: ['KeyE'],
+    kickUp: ['KeyR'], kickDown: ['KeyF'], kickLeft: ['KeyZ'], kickRight: ['KeyX'], block: ['KeyV'],
     ballCam: ['Space'], rearView: ['Mouse1', 'KeyC'], lookLeft: ['ArrowLeft'], lookRight: ['ArrowRight'], scoreboard: ['Tab'],
     reset: ['Backspace', 'Digit3'], fpFront: ['Digit1'], fpCar: ['Digit2'], fpPop: ['Digit4'], fpShot: ['Digit5'],
     // (online matches only, where the free play keys do nothing)
@@ -48,6 +59,9 @@ export const defaultBinds = (): Binds => ({
   pad: {
     forward: [7], reverse: [6], steerLeft: [], steerRight: [], pitchUp: [], pitchDown: [],
     jump: [0], boost: [1], powerslide: [2], airRoll: [6], airRollLeft: [4], airRollRight: [5],
+    // the d-pad, in the air only: on the ground it keeps its other uses (input.ts)
+    kickUp: [12], kickDown: [13], kickLeft: [14], kickRight: [15],
+    block: [2], // in the air only: on the ground this button is the powerslide
     ballCam: [3], rearView: [11], lookLeft: [], lookRight: [], scoreboard: [10], // L3 held (blendi, 2026-11-24)
     reset: [14, 8], fpFront: [13], fpCar: [12], fpPop: [15], fpShot: [],
     // quick chat on the d-pad, as the reference: up info, left praise, right reactions, down sorry (online matches only)

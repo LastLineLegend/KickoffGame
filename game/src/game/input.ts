@@ -5,7 +5,7 @@
 
 import type { Controls } from '../sim/car.ts';
 import type { Settings } from './settings.ts';
-import { type BindAction, KEY_RESERVED, PAD_RESERVED } from './binds.ts';
+import { KICKS, type BindAction, KEY_RESERVED, PAD_RESERVED } from './binds.ts';
 
 export type PlayerInput = {
   controls: Controls;
@@ -158,6 +158,9 @@ export class Input {
     return out;
   }
 
+  kicksLive = false; // the player is a character in the air: the kick buttons kick (game.ts sets it)
+  private kickLatch = false; // a kick button still held from the air does nothing else until it is let go
+
   read(s: Settings, inAir: boolean, tick: number): PlayerInput {
     const k = (c: string): boolean => (c.startsWith('Mouse') ? this.mouse.has(Number(c.slice(5))) : this.keys.has(c));
     const B = s.binds;
@@ -177,6 +180,7 @@ export class Input {
     let fp = held('fpFront') ? 1 : held('fpCar') ? 2 : held('fpPop') ? 4 : held('fpShot') ? 5 : 0;
     let qc = held('qc1') ? 1 : held('qc2') ? 2 : held('qc3') ? 3 : held('qc4') ? 4 : 0;
     let chat = held('chat');
+    let kick = held('block') ? 5 : held('kickUp') ? 1 : held('kickDown') ? 2 : held('kickLeft') ? 3 : held('kickRight') ? 4 : 0;
     let mUp = false, mDown = false, mLeft = false, mRight = false, mAccept = false, mBack = false;
 
     // ---- keyboard and mouse ----
@@ -254,6 +258,7 @@ export class Input {
         if (!fp) fp = ph('fpFront') ? 1 : ph('fpCar') ? 2 : ph('fpPop') ? 4 : ph('fpShot') ? 5 : 0;
         if (!qc) qc = ph('qc1') ? 1 : ph('qc2') ? 2 : ph('qc3') ? 3 : ph('qc4') ? 4 : 0;
         chat = chat || ph('chat');
+        if (!kick) kick = ph('block') ? 5 : ph('kickUp') ? 1 : ph('kickDown') ? 2 : ph('kickLeft') ? 3 : ph('kickRight') ? 4 : 0;
         pause = b(9);
         skip = c.jump;
         out.scoreboardHeld = out.scoreboardHeld || ph('scoreboard'); // the key still works with a pad in hand
@@ -272,12 +277,17 @@ export class Input {
     out.usingPad = this.usingPad;
 
     if (this.capture) return this.idle(out);
+    if (!kick || (!KICKS && kick !== 5)) this.kickLatch = false;
+    else if (this.kicksLive) this.kickLatch = true;
+    if (this.kickLatch) { fp = 0; qc = 0; reset = false; }
+    if (!KICKS && kick !== 5) kick = 0; // (5: the block)
+    c.kick = this.kicksLive ? kick : 0;
 
     // ---- scripted input for tests ----
     if (this.script) {
       const sc = this.script(tick);
-      Object.assign(c, { throttle: 0, steer: 0, pitch: 0, yaw: 0, roll: 0, jump: false, boost: false, handbrake: false });
-      for (const key of ['throttle', 'steer', 'pitch', 'yaw', 'roll', 'jump', 'boost', 'handbrake'] as const) {
+      Object.assign(c, { throttle: 0, steer: 0, pitch: 0, yaw: 0, roll: 0, jump: false, boost: false, handbrake: false, kick: 0 });
+      for (const key of ['throttle', 'steer', 'pitch', 'yaw', 'roll', 'jump', 'boost', 'handbrake', 'kick'] as const) {
         if (sc[key] !== undefined) (c as Record<string, number | boolean>)[key] = sc[key] as number | boolean;
       }
       ballCam = !!sc.ballCam;

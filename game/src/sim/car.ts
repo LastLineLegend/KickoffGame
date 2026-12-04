@@ -2,6 +2,7 @@
 // The order of the steps in preTick matters; the handling was tuned around it.
 
 import * as K from './consts.ts';
+import { type Fighter, stepFighter } from './fighter.ts';
 import { Body, boxInertia } from './rigid.ts';
 import {
   type V3,
@@ -18,6 +19,7 @@ export type Controls = {
   jump: boolean;
   boost: boolean;
   handbrake: boolean;
+  kick?: number; // a character's kick in the air: 0 none, 1 up, 2 down, 3 left, 4 right (fighter.ts)
   dodgeMag?: number; // stick deflection for the dodge test, before sensitivity; defaults to the sum of the air inputs
 };
 export const noControls = (): Controls => ({ throttle: 0, steer: 0, pitch: 0, yaw: 0, roll: 0, jump: false, boost: false, handbrake: false });
@@ -97,6 +99,7 @@ export class Car {
   // events for sound and effects, cleared by whoever reads them
   events: { type: string; value?: number }[] = [];
   lastBallHitTick = -100;
+  fighter: Fighter | null = null; // a character on foot and not a car (fighter.ts)
 
   constructor(id: number, team: 0 | 1, config: K.CarConfig) {
     this.id = id;
@@ -219,11 +222,13 @@ export class Car {
     this.updateDoubleJumpOrFlip(dt, jumpPressed, forwardSpeed);
 
     if (c.throttle !== 0 && ((numWheels > 0 && numWheels < 4) || this.worldContact.hasContact)) this.updateAutoRoll(numWheels);
+    const touching = this.worldContact.hasContact;
     this.worldContact.hasContact = false;
 
     this.updateSuspension(dt);
     this.applyFrictionImpulses(dt);
     this.updateBoost(dt);
+    if (this.fighter) stepFighter(this, dt, touching);
 
     // wheel spin for the visuals
     for (const w of this.wheels) {

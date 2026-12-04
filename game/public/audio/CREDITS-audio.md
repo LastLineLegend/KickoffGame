@@ -84,3 +84,8 @@ recordings may **not** be passed on as sound files and may not be used with AI t
 
 Credit is not required for the CC0 works; it is given with thanks. The music was re-encoded for size (Opus)
 and brought to one loudness (the loudest peaks of one track were limited); nothing else was changed.
+
+## Footsteps (Fantasy mode)
+
+`panda_step_1` to `panda_step_4`: footstep_grass_000 to 003 from Kenney's Impact Sounds (https://kenney.nl/assets/impact-sounds),
+CC0 1.0, cut short and made mono.

@@ -6,6 +6,8 @@ the chat ping, the post and the overtime horn, cut only from CC0 recordings from
 Audio Bundles**, whose licence lets anyone use the sounds in a game but not pass them on as sound files. This file
 lists each one, with the recording it comes from, and how to put them back.
 
+Fantasy mode's panda and his animations are missing too: see [The panda](#the-panda-fantasy-mode).
+
 Everything else the game has is here: the code, the stadium and its build, the cars, the pitch, the effects, the
 interface and the music.
 
@@ -132,3 +134,16 @@ the part used where it's a part), and the tool that cuts it.
 | `whistle_final.opus` | Referee whistle, the longest note: full time | 2018, The Chris Alan - Musical Oddities - Bells, Whistles, Horns, Percussion and More, `WHISTLE SAMABA SINGLE LONG NOTES VARIOUS STRENGTHS LENGTHS 02.wav` (11.22 to 13.42 s) | `assets-src/audio/tools/build.py` |
 | `whistle_long.opus` | Referee whistle, one long note: kickoff | 2018, The Chris Alan - Musical Oddities - Bells, Whistles, Horns, Percussion and More, `WHISTLE SAMABA SINGLE LONG NOTES VARIOUS STRENGTHS LENGTHS 02.wav` (2.78 to 4.26 s) | `assets-src/audio/tools/build.py` |
 | `whistle_short.opus` | Referee whistle, short: a restart after a goal | 2018, The Chris Alan - Musical Oddities - Bells, Whistles, Horns, Percussion and More, `WHISTLE SAMABA SINGLE LONG NOTES VARIOUS STRENGTHS LENGTHS 02.wav` (0.12 to 0.66 s) | `assets-src/audio/tools/build.py` |
+
+## The panda (Fantasy mode)
+
+The built game serves these from `game/public/panda/`, like the sounds above, and they stay out of git (`.gitignore`). A
+build includes whichever of them are there.
+
+| File | What it is | Where to get it | Without it |
+| --- | --- | --- | --- |
+| `anims.glb` | His run, idle and cheer | Meshy's animation library (run_fast_3, Idle_12, Cheer_with_Both_Hands): ask chris | No Fantasy mode: the cars alone |
+| `panda.glb`, `panda.json` | His body and its size | Not open source: ask chris | A stand-in panda of our own, `fighter.glb` |
+| `sprint.glb` | His sprint | "Standard Sprint" on [Mixamo](https://www.mixamo.com): it can be used in a game, royalty-free, but not passed on as a file | He keeps to his run, only faster |
+
+Clips go on the skeleton of `game/public/panda/fighter.glb`, each an action of its own name (`run`, `idle`, `cheer`, `sprint`).

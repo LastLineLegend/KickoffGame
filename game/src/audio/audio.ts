@@ -224,6 +224,7 @@ export class AudioSystem implements Subsystem {
       o.handbrake = c.handbrakeVal;
       o.demoed = c.isDemoed;
       o.frozen = frozen;
+      o.onFoot = !!vis?.root.userData.panda;
       // replays now carry the recorded pedal (written back into controls); while frozen on the kickoff the player's
       // own pedal still revs the engine
       if (replay) o.throttle = c.controls.throttle;

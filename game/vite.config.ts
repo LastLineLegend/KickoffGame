@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 
@@ -24,8 +24,14 @@ function soundList(): Plugin {
   };
 }
 
+// Fantasy mode's panda isn't in the open repository (MISSING_ASSETS.md). Without his animations there is no Fantasy mode;
+// without his body a stand-in takes his place, and without his sprint he runs faster instead (src/render/panda.ts).
+const has = (f: string): boolean => existsSync(fileURLToPath(new URL(`./public/panda/${f}`, import.meta.url)));
+const panda = has('panda.glb') && has('panda.json');
+
 export default defineConfig({
   base: './',
+  define: { PANDA_BODY: JSON.stringify(panda ? 'panda' : 'fighter'), PANDA_SPRINT: JSON.stringify(has('sprint.glb')), FANTASY: JSON.stringify(has('anims.glb')) },
   plugins: [soundList()],
   // the npm libraries' licence notices travel with every build (three.js, postprocessing)
   build: { target: 'es2022', chunkSizeWarningLimit: 4000, license: { fileName: 'THIRD-PARTY-NOTICES.md' } },

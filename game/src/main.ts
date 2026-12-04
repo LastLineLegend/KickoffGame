@@ -1,5 +1,6 @@
 import type * as THREE from 'three';
 import { Game } from './game/game.ts';
+import type { PandaLibrary } from './render/panda.ts';
 
 const canvas = document.getElementById('view') as HTMLCanvasElement;
 const hud = document.getElementById('hud') as HTMLElement;
@@ -44,29 +45,50 @@ let carLib: { loaded: string[]; has(s: string): boolean } | null = null;
 load('nocars', async () => {
   const m = await import('./render/cars.ts');
   const lib = new m.CarLibrary();
-  await lib.load(params.has('allcars') ? m.CAR_SLUGS : m.PLAYABLE_CARS);
+  // Fantasy mode's characters (render/panda.ts) load only when it is on
+  const PANDA = 'panda';
+  let panda: PandaLibrary | null = null, loading: Promise<void> | null = null;
+  game.loadCharacters = () => loading ??= (async () => {
+    const P = await import('./render/panda.ts');
+    const l = new P.PandaLibrary();
+    await l.load();
+    panda = l;
+    game.addSystem(new P.PandaLife());
+  })().catch((e) => console.warn('the panda failed to load', e));
+  game.fantasy = game.hasFantasy && (params.get('fantasy') ?? (() => { try { return localStorage.getItem('carball.fantasy.1'); } catch { return null; } })()) === '1'; // off until the player switches it on
+  await Promise.all([lib.load(params.has('allcars') ? m.CAR_SLUGS : m.PLAYABLE_CARS), game.fantasy ? game.loadCharacters() : null]);
   carLib = lib;
-  const stored = (() => { try { return localStorage.getItem('carball.car.2'); } catch { return null; } })();
-  game.playerCar = params.get('car') ?? stored ?? '';
-  game.carChoices = lib.loaded;
+  // on: the characters first (everyone's body unless the player picks another), then the cars
+  const choices = (): string[] => [...(game.fantasy && panda ? [PANDA] : []), ...lib.loaded];
+  game.bodyChoices = choices;
+  game.playerCar = params.get('car') ?? game.storedBody();
+  game.carChoices = choices();
+  if (params.has('hitbox')) game.addSystem(new (await import('./render/hitview.ts')).HitView());
+  const dress = (mat: THREE.Material): void => {
+    game.bundle.sunMask.apply(mat);
+    // cars reflect the stadium around them rather than an open sky
+    const env = params.has('noarenaenv') ? null : game.bundle.arenaEnv;
+    const sm = mat as THREE.MeshStandardMaterial;
+    if (env && sm.isMeshStandardMaterial) {
+      sm.envMap = env;
+      // the stands are strongly coloured: at full strength their reflection tints the paint, so it is held back
+      sm.envMapIntensity *= ENV_GAIN;
+    }
+  };
   game.carFactory = (car) => {
-    const all = lib.loaded;
-    if (!all.length) throw new Error('no car models');
+    const all = choices();
+    if (!all.length) throw new Error('no bodies');
     const pick = game.playerCar;
-    // everyone else drives the default body, so all cars on the pitch are the same size and shape
-    const slug = car === game.player && pick && lib.has(pick) ? pick : all[0];
-    const v = lib.make(car, slug, m.TEAM_PAINT[car.team], (mat) => {
-      game.bundle.sunMask.apply(mat);
-      // cars reflect the stadium around them rather than an open sky
-      const env = params.has('noarenaenv') ? null : game.bundle.arenaEnv;
-      const sm = mat as THREE.MeshStandardMaterial;
-      if (env && sm.isMeshStandardMaterial) {
-        sm.envMap = env;
-        // the stands are strongly coloured: at full strength their reflection tints the paint, so it is held back
-        sm.envMapIntensity *= ENV_GAIN;
-      }
-    }, car !== game.player); // other cars use the lighter copy of the body
-    if (!v) throw new Error('car model incomplete: ' + slug);
+    // everyone else is the default body, so all of them on the pitch are the same size and shape
+    const slug = car === game.player && pick && all.includes(pick) ? pick : all[0];
+    if (car === game.player) {
+      // he stands a metre taller than a car: the view sits higher and further back so the pitch shows over his head
+      game.camAdjust = slug === PANDA ? { height: Number(params.get('pcamh') ?? 50), distance: Number(params.get('pcamd') ?? 50), angle: Number(params.get('pcama') ?? -3) } : { height: 0, distance: 0, angle: 0 };
+    }
+    const v = slug === PANDA
+      ? panda!.make(car, m.TEAM_PAINT[car.team], dress)
+      : lib.make(car, slug, m.TEAM_PAINT[car.team], dress, car !== game.player); // other cars use the lighter copy of the body
+    if (!v) throw new Error('body incomplete: ' + slug);
     return v;
   };
   game.rebuildVisuals();

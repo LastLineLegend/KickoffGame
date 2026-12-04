@@ -21,6 +21,7 @@ assets-src/**/renders/
 assets-src/**/*.blend
 assets-src/**/*.blend1
 assets-src/**/*.src/
+assets-src/panda/gen/
 assets-src/trees/src/
 work/
 
@@ -37,6 +38,17 @@ game/public/audio/sfx/*.opus
 !game/public/audio/sfx/overtime_horn.opus
 !game/public/audio/sfx/chat_ping.opus
 !game/public/audio/sfx/post_ding_*.opus
+!game/public/audio/sfx/panda_*.opus
+
+# Fantasy mode's panda and his animations: the built game has them, the repo never does (MISSING_ASSETS.md)
+game/public/panda/panda.glb
+game/public/panda/panda.json
+game/public/panda/anims.glb
+game/public/panda/sprint.glb
+
+# What the panda's body was built from (assets-src/panda/README.md)
+assets-src/panda/src/rigged.glb
+assets-src/panda/src/meshy.json
 
 # Editors and systems
 .idea/

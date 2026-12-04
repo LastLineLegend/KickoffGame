@@ -37,13 +37,13 @@ const loadPrefs = (): Prefs => {
 };
 
 const BOT_LEVELS: [string, number][] = [['Rookie', 0.3], ['Pro', 0.6], ['All-Star', 0.9]];
-const CAR_NAMES: Record<string, string> = { 'box-hatch': 'Hatch', 'cartoon-sports': 'Sports', 'rally-hatch': 'Rally', 'cartoon-suv': 'SUV', 'toon-muscle': 'Muscle', offroad: 'Offroad', 'cyber-muscle': 'Cyber' };
+const CAR_NAMES: Record<string, string> = { panda: 'Panda', 'box-hatch': 'Hatch', 'cartoon-sports': 'Sports', 'rally-hatch': 'Rally', 'cartoon-suv': 'SUV', 'toon-muscle': 'Muscle', offroad: 'Offroad', 'cyber-muscle': 'Cyber' };
 const carName = (slug: string): string => CAR_NAMES[slug] ?? (slug.split('-').pop() ?? slug);
 const TABS = ['Camera', 'Controls', 'Audio', 'Video'] as const;
 
 // hooks other systems may offer; every use is optional
 type SoundHooks = { ui?: (name: string) => void; nowPlaying?: unknown; next?: () => void; applySettings?: (s: Settings) => void };
-type GameHooks = { setPlayerCar?: (slug: string) => void; playerCar?: string; carChoices?: string[] };
+type GameHooks = { setPlayerCar?: (slug: string) => void; playerCar?: string; carChoices?: string[]; fantasy?: boolean; hasFantasy?: boolean; setFantasy?: (on: boolean) => void };
 type Credits = { sections: { title?: string; items?: { name?: string; by?: string; licence?: string; url?: string }[] }[] };
 type BundleHooks = { applyVideo?: (v: Settings['video']) => void; setQuality?: (q: string) => void };
 
@@ -271,19 +271,27 @@ export class Ui implements Subsystem {
     // the car models the game has loaded (it remembers the pick itself)
     const cars = hooks.carChoices ?? [];
     const carItem: Item[] = typeof hooks.setPlayerCar === 'function' && cars.length > 1 ? [{
-      kind: 'choice', id: 'car', label: 'Car', options: cars.map(carName),
+      kind: 'choice', id: 'car', label: hooks.fantasy ? 'Play as' : 'Car', options: cars.map(carName),
       get: () => Math.max(0, cars.indexOf(hooks.playerCar ?? '')),
       set: (i) => hooks.setPlayerCar?.(cars[i]),
+    }] : [];
+    // Fantasy mode: the players as characters, or the plain game with its cars (game.ts setFantasy)
+    const fantasyItem: Item[] = hooks.hasFantasy ? [{
+      kind: 'choice', id: 'fantasy', label: 'Fantasy mode', options: ['Off', 'On'],
+      get: () => (hooks.fantasy ? 1 : 0),
+      set: (i) => hooks.setFantasy?.(i === 1),
     }] : [];
     switch (id) {
       case 'title':
         return {
-          id, title: 'Kickoff', layout: 'side', wordmark: true, hints: ['move', 'select'],
+          id, title: 'Kickoff', layout: 'side', wordmark: true, hints: fantasyItem.length ? ['move', 'adjust', 'select'] : ['move', 'select'],
           items: [
             btn('match', 'Play match', () => this.open('match')),
             ...(this.net?.available ? [btn('online', 'Online', () => this.open('online'))] : []),
             // straight in: unlimited boost is switched inside free play (pause), and with one car there is nothing to pick
-            btn('freeplay', 'Free play', () => (carItem.length ? this.open('freeplay') : this.begin(() => this.startFreeplay()))),
+            // (asked when pressed: the bodies may load after this screen is built)
+            btn('freeplay', 'Free play', () => ((hooks.carChoices ?? []).length > 1 ? this.open('freeplay') : this.begin(() => this.startFreeplay()))),
+            ...fantasyItem,
             btn('settings', 'Settings', () => this.open('settings')),
             btn('controls', 'Controls', () => this.open('controls')),
             btn('howto', 'How to play', () => { this.afterTutorial = null; this.startTutorial(); }),

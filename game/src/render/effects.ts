@@ -21,7 +21,7 @@ import type { Game } from '../game/game.ts';
 import type { MatchEvent } from '../game/match.ts';
 import type { CarEvent, Subsystem } from '../game/systems.ts';
 import { Shocks, type TeamColors } from './fx/blast.ts';
-import { Boost } from './fx/boost.ts';
+import { Boost, type GasPort } from './fx/boost.ts';
 import { GoalBlast } from './fx/goal.ts';
 import { BallMarker } from './fx/marker.ts';
 import { PadVisuals } from './fx/pads.ts';
@@ -319,6 +319,16 @@ export class Effects implements Subsystem {
         HEAT.add(x + this.ux * 0.02, y + this.uy * 0.02, z + this.uz * 0.02, this.ux, this.uy, this.uz, 1.25, 0.22, 0.32);
         break;
       }
+      case 'kickHit': {
+        // a foot full on the ball: a ring of air off it, and a flash
+        const b = game.world.ball.pos, x = b.x * S, y = b.z * S, z = b.y * S;
+        const dx = x - this.px, dy = y - this.py, dz = z - this.pz, l = Math.hypot(dx, dy, dz) || 1;
+        const hx = x - dx / l * 0.9, hy = y - dy / l * 0.9, hz = z - dz / l * 0.9;
+        HEAT.add(hx, hy, hz, dx / l, dy / l, dz / l, 2.1, 0.3, 0.45);
+        this.flashes.push({ x: hx, y: hy, z: hz, nx: dx / l, ny: dy / l, nz: dz / l, t0: time });
+        if (this.flashes.length > 8) this.flashes.shift();
+        break;
+      }
       // (a second jump and a dodge draw nothing: blendi found the rings and sparks distracting, 2026-11-22)
       case 'land': {
         const sp = (e.value ?? 0) * S; // m/s into the surface
@@ -558,16 +568,18 @@ export class Effects implements Subsystem {
       let surge = this.surge[i];
       surge += ((alive && car.isSupersonic ? 1 : 0) - surge) * Math.min(1, wdt * 7);
       this.surge[i] = surge;
-      this.boost.car(i, car, vis.pos, vis.rot, T, wdt, G, L, cam.x, cam.y, cam.z, vis.root?.userData.setHoles as ((level: number, hot: number, r: number, g: number, b: number) => void) | undefined);
+      this.boost.car(i, car, vis.pos, vis.rot, T, wdt, G, L, cam.x, cam.y, cam.z, vis.root?.userData.setHoles as ((level: number, hot: number, r: number, g: number, b: number) => void) | undefined, vis.root?.userData.gasPort as GasPort | undefined);
       this.setPose(vis.pos, vis.rot);
 
+      const onFoot = !!vis.root?.userData.gasPort; // the panda: no wheels to draw lines from, no engine
       // a dodge: a thin wisp off each corner of the body while it spins (fainter when slow)
       {
         const c = car.config;
         const hl = c.hitboxSize[0] * 0.005, hw = c.hitboxSize[1] * 0.005;
         const ox0 = c.hitboxOffset[0] * 0.01, oz0 = c.hitboxOffset[2] * 0.01 + c.hitboxSize[2] * 0.0015;
         const ft = car.flipTime;
-        const w = alive && car.isFlipping ? 0.075 * clamp01(ft / 0.04) * clamp01((K_FLIP_T - ft) / 0.18 + 0.15) * clamp01((speed - 3) / 9) : 0;
+        // (a runner curls into a ball for it and has no corners to draw them from)
+        const w = alive && car.isFlipping && !onFoot ? 0.075 * clamp01(ft / 0.04) * clamp01((K_FLIP_T - ft) / 0.18 + 0.15) * clamp01((speed - 3) / 9) : 0;
         for (let k = 0; k < 4; k++) {
           this.local(ox0 + (k < 2 ? hl : -hl), k % 2 ? hw : -hw, oz0);
           rb.feed(WISP + i * 4 + k, this.ox, this.oy, this.oz, w, time);
@@ -586,7 +598,7 @@ export class Effects implements Subsystem {
         rb.color[rib * 3 + 1] = 0.5 + T.bright[1] * 0.7;
         rb.color[rib * 3 + 2] = 0.5 + T.bright[2] * 0.7;
         rb.tail[rib * 3] = T.main[0]; rb.tail[rib * 3 + 1] = T.main[1]; rb.tail[rib * 3 + 2] = T.main[2];
-        rb.feed(rib, this.ox, this.oy, this.oz, touching && car.isSupersonic ? 0.9 * surge : 0, time);
+        rb.feed(rib, this.ox, this.oy, this.oz, touching && car.isSupersonic && !onFoot ? 0.9 * surge : 0, time);
         if (touching && slide > 0.05) {
           const grass = wh.contactNormal.z > 0.7;
           const ns = this.count(i * 6 + 2 + (w - 2), (grass ? 46 : 16) * (0.4 + 0.6 * slide) * q, wdt);

@@ -16,7 +16,7 @@
 // - Player settings (master, sfx, music, crowd; 0..1) multiply on top: gain = value ** volumeCurve.
 //   The targets in the comments are at the default settings (master 0.8, sfx 1, music 0.5, crowd 0.7).
 
-export type Cat = 'ball' | 'car' | 'move' | 'boost' | 'pad' | 'goal' | 'crowd' | 'ui' | 'match';
+export type Cat = 'ball' | 'car' | 'move' | 'step' | 'boost' | 'pad' | 'goal' | 'crowd' | 'ui' | 'match';
 export type FileRef = string | [string, number];
 export type Shot = {
   files: FileRef[];
@@ -51,7 +51,7 @@ export const MIX = {
   },
 
   // how many one-shots of a kind may sound at once; a new one over the cap is dropped
-  caps: { total: 52, ball: 8, car: 6, move: 12, boost: 12, pad: 8, goal: 10, crowd: 4, ui: 6, match: 5 } as Record<Cat | 'total', number>,
+  caps: { total: 52, ball: 8, car: 6, move: 12, step: 8, boost: 12, pad: 8, goal: 10, crowd: 4, ui: 6, match: 5 } as Record<Cat | 'total', number>,
 
   space: {
     panning: 'equalpower' as PanningModelType,
@@ -163,6 +163,17 @@ export const MIX = {
     landLight: { files: ['land_light_1', ['land_heavy_2', -4]], db: -9, cat: 'move', jitter: 0.07 } as Shot,
     // a hard landing (off the ceiling) is a broadband crash, bright as well as deep
     landHeavy: { files: ['land_heavy_1', 'land_heavy_2', 'land_heavy_3'], db: -11, cat: 'move', jitter: 0.06, air: 6 } as Shot,
+    // a runner's footfalls on the turf (the panda: render/panda.ts), in place of an engine. Steps a second rise with speed
+    // from stepSlow to stepFast (at stepTop m/s); the player's own are stepPlayerDb, everyone else's stepOthersDb
+    step: { files: ['panda_step_1', 'panda_step_2', 'panda_step_3', 'panda_step_4'], db: -15, cat: 'step', jitter: 0.09, hp: 70 } as Shot,
+    // a character's air kicks (sim/fighter.ts): a small swish as he strikes the pose, a big one with the kick, a punch on the ball
+    pose: { files: ['dodge_air_1', 'dodge_air_2', 'dodge_air_3'], db: -27, cat: 'move', jitter: 0.05, rate: 1.5, hp: 200 } as Shot,
+    kick: { files: ['dodge_air_1', 'dodge_air_2', 'dodge_air_3'], db: -17, cat: 'move', jitter: 0.05, rate: 1.22, hp: 60 } as Shot,
+    kickHit: { files: ['panda_kick_1', 'panda_kick_2'], db: -8, cat: 'move', jitter: 0.05 } as Shot,
+    // his boost: one after another for as long as he holds it, over a much quieter flame
+    gas: { files: ['panda_gas_1', 'panda_gas_2', 'panda_gas_3', 'panda_gas_4'], db: -15, cat: 'boost', jitter: 0.12 } as Shot,
+    gasEvery: 0.3, gasFlameDb: -14, gasOthersDb: -4,
+    stepFrom: 0.6, stepSlow: 2.7, stepFast: 6.4, stepTop: 16, stepPlayerDb: 0, stepOthersDb: -4,
     landMin: 120, landHeavyFrom: 600, landMax: 2000, // cm/s
     landLightRange: 11, landHeavyRange: 6, // dB below `db` at the bottom of each range
   },

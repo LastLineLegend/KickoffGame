@@ -12,9 +12,9 @@ import type { Pad, World } from './world.ts';
 import type { V3 } from './vec.ts';
 
 const BODY_N = 26;
-const CONTROLS_N = 9;
+const CONTROLS_N = 10;
 const WHEEL_N = 33;
-const CAR_N = BODY_N + CONTROLS_N * 2 + 40 + WHEEL_N * 4 + 1;
+const CAR_N = BODY_N + CONTROLS_N * 2 + 40 + 5 + WHEEL_N * 4 + 1;
 const PAD_N = 4;
 const WORLD_N = 10;
 
@@ -51,12 +51,15 @@ function putControls(c: Controls): void {
   a[i++] = c.throttle; a[i++] = c.steer; a[i++] = c.pitch; a[i++] = c.yaw; a[i++] = c.roll;
   a[i++] = b2n(c.jump); a[i++] = b2n(c.boost); a[i++] = b2n(c.handbrake);
   a[i++] = c.dodgeMag === undefined ? NaN : c.dodgeMag;
+  a[i++] = c.kick === undefined ? NaN : c.kick;
 }
 function getControls(c: Controls): void {
   c.throttle = a[i++]; c.steer = a[i++]; c.pitch = a[i++]; c.yaw = a[i++]; c.roll = a[i++];
   c.jump = a[i++] === 1; c.boost = a[i++] === 1; c.handbrake = a[i++] === 1;
   const d = a[i++];
   c.dodgeMag = Number.isNaN(d) ? undefined : d;
+  const k = a[i++];
+  c.kick = Number.isNaN(k) ? undefined : k;
 }
 
 function putCar(world: World, car: Car): void {
@@ -81,6 +84,8 @@ function putCar(world: World, car: Car): void {
   a[i++] = b2n(car.isDemoed); a[i++] = car.demoRespawnTimer;
   putV(car.velocityImpulseCache);
   a[i++] = car.lastBallHitTick;
+  const f = car.fighter;
+  a[i++] = f ? f.stance : 0; a[i++] = f ? f.kick : 0; a[i++] = f ? f.phase : 0; a[i++] = f ? f.time : 0; a[i++] = f && f.hit ? 1 : 0;
   for (const w of car.wheels) {
     a[i++] = w.steerAngle; a[i++] = w.engineForce; a[i++] = w.brake; a[i++] = w.latFriction; a[i++] = w.longFriction;
     putV(w.hardPoint); putV(w.contactPoint); putV(w.contactNormal);
@@ -121,6 +126,8 @@ function getCar(world: World, car: Car): void {
   car.isDemoed = a[i++] === 1; car.demoRespawnTimer = a[i++];
   car.velocityImpulseCache = getV();
   car.lastBallHitTick = a[i++];
+  if (car.fighter) Object.assign(car.fighter, { stance: a[i], kick: a[i + 1], phase: a[i + 2], time: a[i + 3], hit: a[i + 4] === 1 });
+  i += 5;
   for (const w of car.wheels) {
     w.steerAngle = a[i++]; w.engineForce = a[i++]; w.brake = a[i++]; w.latFriction = a[i++]; w.longFriction = a[i++];
     w.hardPoint = getV(); w.contactPoint = getV(); w.contactNormal = getV();

@@ -3,6 +3,9 @@
 import * as THREE from 'three';
 import { type Car, type Controls, noControls } from '../sim/car.ts';
 import { arenaDistance } from '../sim/arena.ts';
+import { type BodyShape, bodyShape, makeFighter } from '../sim/fighter.ts';
+import { botKick } from './kickbot.ts';
+import { HAS_FANTASY, KICKS } from './binds.ts';
 import * as K from '../sim/consts.ts';
 import { World, type WorldEvent } from '../sim/world.ts';
 import { type M3, type Quat, type V3, add, len, m3Col, norm, quatToM3, scale, v3 } from '../sim/vec.ts';
@@ -214,6 +217,10 @@ export class Game {
       v = { root: p.root, body: p.body, steer: p.wheels };
     }
     this.bundle.scene.add(v.root);
+    // A character meets the ball with his own body and can kick (sim/fighter.ts). Offline only: online every page has to
+    // play the same match, and a page may be showing cars.
+    const online = this.net !== null && this.net.active;
+    car.fighter = v.root.userData.panda && !online ? makeFighter(this.ballShape) : null;
     if (new URLSearchParams(location.search).has('hitbox')) {
       const [L, W, Hh] = cfg.hitboxSize.map((x) => x * 0.01);
       const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W, Hh, L)), new THREE.LineBasicMaterial({ color: '#ff00ff', depthTest: false }));
@@ -225,12 +232,42 @@ export class Game {
     return { root: v.root, body: v.body, steer: v.steer, prev: snap, cur: { ...snap }, pos: { ...car.body.pos }, rot: quatToM3(car.body.quat) };
   }
 
+  // the shape the ball meets on a character: ?shape=car|round|tall to compare them
+  ballShape: BodyShape = (['car', 'round', 'tall'] as const).find((x) => x === new URLSearchParams(location.search).get('shape')) ?? 'round';
   playerCar = ''; // model name of the player's car ('' = the first one loaded)
   carChoices: string[] = [];
+  // Fantasy mode: on, the players are characters on foot (render/panda.ts); off, the plain game with its cars. Each keeps
+  // its own "Play as" pick, and the characters load the first time it is switched on (main.ts sets both hooks).
+  fantasy = false;
+  hasFantasy = HAS_FANTASY;
+  bodyChoices: (() => string[]) | null = null;
+  loadCharacters: (() => Promise<void>) | null = null;
+  storedBody(): string {
+    try {
+      return localStorage.getItem(this.fantasy ? 'carball.character.1' : 'carball.car.2') ?? '';
+    } catch {
+      return '';
+    }
+  }
+  async setFantasy(on: boolean): Promise<void> {
+    this.fantasy = on;
+    try {
+      localStorage.setItem('carball.fantasy.1', on ? '1' : '0');
+    } catch {
+      // storage unavailable
+    }
+    if (on) await this.loadCharacters?.();
+    if (this.fantasy !== on) return; // switched back while they loaded
+    this.playerCar = this.storedBody();
+    if (this.bodyChoices) this.carChoices = this.bodyChoices();
+    this.rebuildVisuals();
+  }
+  // added to the camera's height, distance (cm) and angle (degrees) for the body the player has (the panda stands tall)
+  camAdjust = { height: 0, distance: 0, angle: 0 };
   setPlayerCar(slug: string): void {
     this.playerCar = slug;
     try {
-      localStorage.setItem('carball.car.2', slug);
+      localStorage.setItem(this.fantasy ? 'carball.character.1' : 'carball.car.2', slug);
     } catch {
       // storage unavailable
     }
@@ -273,7 +310,8 @@ export class Game {
       // landing a quarter of a second later; a still car then carries it forward off the nose, a driving one off the back)
       const cfg = car.config;
       const fwd = 31 * cm;
-      const up = R + (cfg.hitboxOffset[2] + cfg.hitboxSize[2] / 2 + 21) * cm;
+      const s = car.fighter ? bodyShape(car) : null; // a character: onto the top of him
+      const up = R + (s ? s.c.z + s.he.z + s.r + 21 * cm : (cfg.hitboxOffset[2] + cfg.hitboxSize[2] / 2 + 21) * cm);
       pos = keep(cp.x + f.x * fwd + u.x * up, cp.y + f.y * fwd + u.y * up, cp.z + f.z * fwd + u.z * up);
       vel = { ...cv };
     } else if (action === 3) {
@@ -417,6 +455,7 @@ export class Game {
   // one fixed simulation step, reading input
   tick(): void {
     const inAir = !this.player.isOnGround;
+    this.input.kicksLive = inAir && this.player.fighter !== null;
     const inp = this.input.read(this.settings, inAir, this.world.tick);
     this.noteInput(inp);
     const c = this.player.controls;
@@ -429,6 +468,7 @@ export class Game {
       for (const id of this.bots) {
         const car = this.world.cars[id];
         Object.assign(car.controls, noControls(), this.botFn ? this.botFn(this.world, car, this.botSkill, this) : {});
+        if (car.fighter) car.controls.kick = botKick(this.world, car, KICKS);
       }
       this.match.pre(this.world);
     }
@@ -727,7 +767,7 @@ export class Game {
     const view = viewOverride ?? held ?? this.cam.update(dt > 0 ? dt : 1 / 60, {
       pos: scale(pv.pos, K.TO_CM), forward: m3Col(pv.rot, 0), right: m3Col(pv.rot, 1), up: m3Col(pv.rot, 2), vel: scale(car.body.vel, K.TO_CM),
       grounded: car.isOnGround && !car.isJumping, contactNormal: contacts ? norm(n) : m3Col(pv.rot, 2), supersonic: car.isSupersonic,
-    }, scale(bp, K.TO_CM), this.settings, this.camInput);
+    }, scale(bp, K.TO_CM), this.camSettings(), this.camInput);
     this.view = view;
     const cam = B.camera;
     cam.position.set(view.pos.x * 0.01, view.pos.z * 0.01, view.pos.y * 0.01);
@@ -749,6 +789,13 @@ export class Game {
     if (this.drawHeld) return; // loading: everything moves into place, nothing is drawn (render/warm.ts)
     B.renderer.info.reset(); // counted per frame here, so the numbers cover every pass of the frame
     if (!this.postDraw || !this.postDraw(B.renderer, B.scene, cam)) B.renderer.render(B.scene, cam);
+  }
+  // the player's camera settings, moved by camAdjust
+  private camSettings(): Settings {
+    const a = this.camAdjust;
+    if (!a.height && !a.distance && !a.angle) return this.settings;
+    const c = this.settings.camera;
+    return { ...this.settings, camera: { ...c, height: c.height + a.height, distance: c.distance + a.distance, angle: c.angle + a.angle } };
   }
   // Set by the picture's finishing pass (render/post.ts): draws the frame itself and returns true, or false to leave it to the plain draw.
   postDraw: ((renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) => boolean) | null = null;

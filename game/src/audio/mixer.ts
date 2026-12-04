@@ -19,6 +19,7 @@ export type CarSnap = {
   throttle: number; // -1..1
   boosting: boolean; onGround: boolean; handbrake: number; demoed: boolean;
   frozen: boolean; // held on the kickoff spot: throttle only revs the engine
+  onFoot?: boolean; // a runner, not a car (the panda): no engine, no tyres; the boost still burns
 };
 export type Snap = {
   lx: number; ly: number; lz: number; fx: number; fy: number; fz: number; ux: number; uy: number; uz: number;
@@ -92,7 +93,8 @@ type CarVoice = {
   boost: Loop; skid: Loop; roll: Loop | null;
   rev: number; detune: number; dist: number; doppler: number;
   gear: number; shiftAt: number; loadSlow: number; // the engine's one gear change, and the launch flare
-  boostOn: boolean; boostSince: number; lastBoostShot: number; boostShot: Voice | null; lastImpact: number; lastLand: number; lastBump: number;
+  boostOn: boolean; boostSince: number; lastBoostShot: number; gasAt: number; boostShot: Voice | null; lastImpact: number; lastLand: number; lastBump: number;
+  stride: number; // a runner's way to the next footfall, 0..1
 };
 type Voice = { cat: Cat; end: number; src: AudioBufferSourceNode; g: GainNode; world: boolean };
 
@@ -272,7 +274,7 @@ export class Mixer {
       roll: isPlayer ? this.loop(MIX.tyre.roll.file, out, t) : null,
       rev: 1, detune: isPlayer ? 1 : 1 + (((index * 0.618) % 1) * 2 - 1) * E.detune, dist: -1, doppler: 1,
       gear: 1, shiftAt: -10, loadSlow: 0,
-      boostOn: false, boostSince: 0, lastBoostShot: -10, boostShot: null, lastImpact: -10, lastLand: -10, lastBump: -10,
+      boostOn: false, boostSince: 0, lastBoostShot: -10, gasAt: 0, boostShot: null, lastImpact: -10, lastLand: -10, lastBump: -10, stride: 0.5,
     };
   }
 
@@ -370,21 +372,38 @@ export class Mixer {
     // the change up lifts off the load for a moment: a short dip, darker
     const frozenLoad = s.frozen ? Math.min(1, Math.abs(s.throttle)) : shifting ? load * 0.3 : load;
     const engDb = (c.isPlayer ? E.playerDb : E.othersDb) + E.liftDb * (1 - frozenLoad) + E.speedDb * revN + (shifting ? G.cutDb : 0);
-    set(c.engGain, alive ? db(engDb) : 0, t, alive ? (shifting ? 0.03 : 0.07) : 0.03);
+    const motor = alive && !s.onFoot;
+    set(c.engGain, motor ? db(engDb) : 0, t, motor ? (shifting ? 0.03 : 0.07) : 0.03);
     const engF = Math.min(16000, (E.lpLift + (E.lpLoad - E.lpLift) * frozenLoad) * (1 + E.lpRev * revN));
     set(c.engF, engF, t, shifting ? 0.03 : 0.07);
     set(c.engF2, engF, t, shifting ? 0.03 : 0.07);
-    set(c.hiss, frozenLoad * db(E.hissDb), t, 0.07);
+    set(c.hiss, motor ? frozenLoad * db(E.hissDb) : 0, t, 0.07);
+
+    // ---- footfalls (a runner)
+    if (s.onFoot && alive && s.onGround && !s.frozen && s.speed > MIX.move.stepFrom && !snap.paused) {
+      const V = MIX.move;
+      c.stride += dt * snap.timeScale * (V.stepSlow + (V.stepFast - V.stepSlow) * Math.min(1, s.speed / V.stepTop));
+      if (c.stride >= 1) {
+        c.stride %= 1;
+        this.shot(V.step, 'step', t, { x: s.x, y: s.y, z: s.z, world: true, db: (c.isPlayer ? V.stepPlayerDb : V.stepOthersDb) - 5 * (1 - Math.min(1, s.speed / 6)) });
+      }
+    } else if (!s.onGround) c.stride = 0.85; // the first step lands just after he does
 
     // ---- boost flame
     const burning = alive && s.boosting && !s.frozen;
     const since = t - c.boostSince;
     const swell = B.swellDb * (since < B.swellPeak ? since / B.swellPeak : clamp(1 - (since - B.swellPeak) / (B.swellTime - B.swellPeak), 0, 1));
-    set(c.boost.gain, burning ? db((c.isPlayer ? B.playerDb : B.othersDb) + swell) : 0, t, burning ? B.attack : B.release);
+    set(c.boost.gain, burning ? db((c.isPlayer ? B.playerDb : B.othersDb) + swell + (s.onFoot ? MIX.move.gasFlameDb : 0)) : 0, t, burning ? B.attack : B.release);
     set(c.boost.rate, (0.96 + 0.1 * speedN) * pitch, t, 0.1);
 
+    if (s.onFoot && burning && !snap.paused && t >= c.gasAt) {
+      const V = MIX.move;
+      c.gasAt = t + V.gasEvery * (0.8 + 0.5 * this.rand());
+      this.shot(V.gas, 'gas', t, { x: s.x, y: s.y, z: s.z, world: true, db: c.isPlayer ? 0 : V.gasOthersDb, flat: c.isPlayer && !this.replay });
+    } else if (!burning) c.gasAt = 0;
+
     // ---- tyres
-    const grip = alive && s.onGround ? 1 : 0;
+    const grip = motor && s.onGround ? 1 : 0;
     const slip = smooth(T.skid.slipFrom, T.skid.slipFull, s.lat) * (1 - T.skid.handbrakeShare + T.skid.handbrakeShare * s.handbrake) * grip;
     set(c.skid.gain, slip * db(T.skid.db), t, slip > c.skid.gain.v ? 0.05 : 0.09);
     set(c.skid.rate, (T.skid.rate[0] + (T.skid.rate[1] - T.skid.rate[0]) * speedN) * pitch, t, 0.1);
@@ -653,6 +672,9 @@ export class Mixer {
           case 'dodge':
             this.shot(V.whoosh, 'dodge', t, o);
             return;
+          case 'pose': this.shot(V.pose, 'pose', t, o); return;
+          case 'kick': this.shot(V.kick, 'kick', t, o); return;
+          case 'kickHit': this.shot(V.kickHit, 'kickHit', t, o); return;
           case 'land': {
             const v = e.value;
             if (v < V.landMin || t - c.lastLand < 0.15) return;
@@ -665,6 +687,7 @@ export class Mixer {
             c.boostOn = true; c.boostSince = t;
             if (t - c.lastBoostShot < MIX.boost.minGap) return;
             c.lastBoostShot = t;
+            if (cs.onFoot) return; // (his own sound: the gas, above)
             c.boostShot = this.shot(MIX.boost.start, 'boostStart', t, { ...o, flat: c.isPlayer && !this.replay });
             return;
           case 'boostEnd':
