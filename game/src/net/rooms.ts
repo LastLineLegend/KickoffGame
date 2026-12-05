@@ -64,6 +64,7 @@ export type RoomsCallbacks = {
   onState?: (text: string) => void; // a state from the host
   onInput?: (text: string, seat: number) => void; // a player's inputs, to the host
   onChat?: (from: string, text: string, team: boolean) => void; // a chat message from another player (their id); team: their team only
+  onBody?: (from: string, car: string, fantasy: boolean) => void; // another player's car, and whether their Fantasy mode is on (the host's decides the room's)
 };
 
 const MOST = 6; // players in a friends' room: three a side
@@ -209,6 +210,9 @@ export function createRooms(cb: RoomsCallbacks = {}) {
         // team chat: only for the sender's side (every page knows the sides from the room's data)
         if (!team || (data && data.teams?.[from] !== undefined && data.teams?.[from] === data.teams?.[room.me.id])) cb.onChat?.(from, msg.t, team);
       }
+    } else if (msg.k === 'body') {
+      const { b, f } = msg as { b?: unknown; f?: unknown };
+      if (typeof b === 'string' && b.length <= 40) cb.onBody?.(from, b, f === true);
     } else if (msg.k === 'team') {
       if (room.isHost && data && data.stage !== 'match' && data.teams?.[from] !== undefined) set(tidy({ ...data, teams: { ...data.teams, [from]: (1 - data.teams[from]) as 0 | 1 } }));
     }
@@ -410,6 +414,11 @@ export function createRooms(cb: RoomsCallbacks = {}) {
         if (l) l.send(m, { reliable: false });
         else room.send(m, { to: room.host });
       } catch { /* let go */ }
+    },
+    // This page's player's car and Fantasy mode, to everyone else in the room.
+    sendBody(car: string, fantasy: boolean): void {
+      if (!room) return;
+      try { room.send({ k: 'body', b: car.slice(0, 40), f: fantasy }); } catch { /* too fast: the next change or arrival says it again */ }
     },
     // A chat message to everyone else in the room.
     sendChat(text: string, team = false): void {

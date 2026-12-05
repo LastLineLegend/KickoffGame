@@ -45,6 +45,43 @@ export class Online {
   launch: string | null = null; // the room code an invite link opened the game with
 
   private seatIds: (string | null)[] = [];
+  // Each player's car and Fantasy mode, by player id: each page tells the others its own. The host's Fantasy mode is
+  // the room's: on, everyone is a character; off, everyone is their own car. The computer's cars are the room's default.
+  private bodies = new Map<string, { car: string; fantasy: boolean }>();
+  private told = '';
+  private people = '';
+  private peopleChanged(s: RoomsState): void {
+    const ids = s.players.map((p) => p.id).sort().join(',');
+    const host = s.players.find((p) => p.host)?.id ?? '';
+    if (ids + host === this.people) return;
+    this.people = ids + host;
+    for (const id of [...this.bodies.keys()]) if (!s.players.some((p) => p.id === id)) this.bodies.delete(id);
+    this.told = ''; // someone came, or the host changed: say it again for them
+    this.tellBody();
+    if (this.active) this.game.bodiesChanged(this.roomFantasy());
+  }
+  // tell the room this page's car and Fantasy mode (again whenever either changes or someone comes)
+  tellBody(): void {
+    const car = this.game.ownCar(), f = this.game.fantasy, k = car + (f ? '+' : '-');
+    if (!this.rooms.inRoom || k === this.told) return;
+    this.told = k;
+    this.rooms.sendBody(car, f);
+  }
+  // whether the room plays as characters: the host's Fantasy mode
+  roomFantasy(): boolean {
+    const s = this.rooms.state, host = s.players.find((p) => p.host);
+    if (!host) return false;
+    return host.me ? this.game.fantasy : this.bodies.get(host.id)?.fantasy ?? false;
+  }
+  // what the car in a seat is drawn as: 'panda' (a character), a car's slug, or null for the page's own default car
+  bodyOf(seat: number): string | null {
+    if (this.roomFantasy()) return 'panda';
+    const me = this.rooms.state.players.find((p) => p.me)?.id ?? null;
+    const id = seat === this.seat ? me : this.seatIds[seat] ?? null;
+    if (!id) return null; // the computer's
+    return id === me ? this.game.ownCar() : this.bodies.get(id)?.car ?? null;
+  }
+
   private lastStateTick = -1;
   private lastStateAt = 0;
   // this page has been made host and is gathering the others' controls before it takes the match over
@@ -53,7 +90,13 @@ export class Online {
   constructor(game: Game) {
     this.game = game;
     this.rooms = createRooms({
-      onChange: (s) => this.onChange?.(s),
+      onChange: (s) => { this.peopleChanged(s); this.onChange?.(s); },
+      onBody: (from, car, fantasy) => {
+        const was = this.bodies.get(from);
+        if (was && was.car === car && was.fantasy === fantasy) return;
+        this.bodies.set(from, { car, fantasy });
+        this.game.bodiesChanged(this.roomFantasy());
+      },
       onStage: (stage, info) => this.stage(stage, info),
       onHost: (mine, was) => this.hostChanged(mine, was),
       onState: (text) => { this.client?.onState(text); },

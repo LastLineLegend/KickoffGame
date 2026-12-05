@@ -79,8 +79,16 @@ load('nocars', async () => {
     const all = choices();
     if (!all.length) throw new Error('no bodies');
     const pick = game.playerCar;
-    // everyone else is the default body, so all of them on the pitch are the same size and shape
-    const slug = car === game.player && pick && all.includes(pick) ? pick : all[0];
+    // everyone else is the default body, so all of them on the pitch are the same size and shape; online, each car is
+    // what its own player chose, told by their page (net/online.ts), so every page draws everyone alike
+    let slug = car === game.player && pick && all.includes(pick) ? pick : all[0];
+    const net = game.net;
+    if (net !== null && net.active) {
+      // the host's Fantasy mode decides: everyone a character, or everyone their own car (net/online.ts)
+      const want = net.bodyOf(game.world.cars.indexOf(car));
+      if (want === PANDA) slug = panda ? PANDA : lib.loaded[0]; // (his files load first: bodiesChanged draws him then)
+      else slug = want && lib.has(want) ? want : lib.loaded[0];
+    }
     if (car === game.player) {
       // he stands a metre taller than a car: the view sits higher and further back so the pitch shows over his head
       game.camAdjust = slug === PANDA ? { height: Number(params.get('pcamh') ?? 50), distance: Number(params.get('pcamd') ?? 50), angle: Number(params.get('pcama') ?? -3) } : { height: 0, distance: 0, angle: 0 };

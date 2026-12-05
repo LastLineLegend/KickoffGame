@@ -241,6 +241,20 @@ export class Game {
   fantasy = false;
   hasFantasy = HAS_FANTASY;
   bodyChoices: (() => string[]) | null = null;
+  // this page's player's car, whatever Fantasy mode is (for the other pages online)
+  ownCar(): string {
+    if (!this.fantasy) return this.playerCar;
+    try {
+      return localStorage.getItem('carball.car.2') ?? '';
+    } catch {
+      return '';
+    }
+  }
+  // online, someone else's pick has come or changed: a character needs his files first, then everyone is drawn again
+  bodiesChanged(characters: boolean): void {
+    if (characters && this.hasFantasy && this.loadCharacters) void this.loadCharacters().then(() => this.rebuildVisuals());
+    else this.rebuildVisuals();
+  }
   loadCharacters: (() => Promise<void>) | null = null;
   storedBody(): string {
     try {
@@ -261,6 +275,7 @@ export class Game {
     this.playerCar = this.storedBody();
     if (this.bodyChoices) this.carChoices = this.bodyChoices();
     this.rebuildVisuals();
+    this.net?.tellBody();
   }
   // added to the camera's height, distance (cm) and angle (degrees) for the body the player has (the panda stands tall)
   camAdjust = { height: 0, distance: 0, angle: 0 };
@@ -272,6 +287,7 @@ export class Game {
       // storage unavailable
     }
     this.rebuildVisuals();
+    this.net?.tellBody();
   }
 
   // Swap every car's model, e.g. once the real models have loaded.
