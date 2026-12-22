@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en">
   <head>
+<base href="https://jsdelivr.net" />
+  <script>
+    const CDN = "https://jsdelivr.net";
+    const fixUrl = (u) => (typeof u === "string" && u.startsWith("/") && !u.startsWith("//")) ? CDN + u.slice(1) : u;
+    const origFetch = window.fetch;
+    window.fetch = (input, init) => origFetch(typeof input === "string" ? fixUrl(input) : input, init);
+    const origOpen = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function(m, url, ...rest) { return origOpen.call(this, m, fixUrl(url), ...rest); };
+    navigator.getGamepads = () => [];
+    window.addEventListener("load", () => { const c = document.getElementById("view"); if (c) { c.tabIndex = 0; c.focus(); } });
+  </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>KICKOFF</title>
