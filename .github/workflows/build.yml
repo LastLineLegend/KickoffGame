@@ -1,4 +1,4 @@
-name: Bundle TypeScript
+name: Build Single HTML
 on:
   push:
     branches: [main]
@@ -12,16 +12,26 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - run: |
-          ENTRY=$(find . -path "*/src/main.ts" -not -path "*/node_modules/*" | head -n 1)
-          echo "Found entry at: $ENTRY"
-          DIR=$(dirname $(dirname "$ENTRY"))
-          echo "Project root is: $DIR"
-          if [ -f "$DIR/package.json" ]; then (cd "$DIR" && npm install); fi
-          npx esbuild "$ENTRY" --bundle --format=esm --outfile=dist/main.js
-      - run: |
+      - name: Install & Build with Vite Singlefile
+        working-directory: ./game
+        run: |
+          npm install
+          npm install -D vite-plugin-singlefile
+          node -e '
+            const fs = require("fs");
+            const file = fs.existsSync("vite.config.ts") ? "vite.config.ts" : "vite.config.js";
+            let cfg = fs.readFileSync(file, "utf8");
+            if (!cfg.includes("vite-plugin-singlefile")) {
+              cfg = "import { viteSingleFile } from \"vite-plugin-singlefile\";\n" + cfg.replace(/plugins:\s*\[/, "plugins: [viteSingleFile(), ");
+              fs.writeFileSync(file, cfg);
+            }
+          '
+          npx vite build --base=./
+      - name: Save Standalone HTML to Root
+        run: |
+          cp game/dist/index.html kickoff.html
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
-          git add dist/main.js
-          git diff --staged --quiet || git commit -m "Build dist/main.js"
+          git add kickoff.html
+          git diff --staged --quiet || git commit -m "Build standalone kickoff.html"
           git push
