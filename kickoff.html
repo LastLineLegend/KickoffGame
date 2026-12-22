@@ -19,8 +19,7 @@
     window.fetch = (input, init) => {
       const url = typeof input === "string" ? input : (input && input.url);
       const data = lookupAsset(url);
-      if (data) return origFetch(data, init);
-      return origFetch(input, init);
+      return data ? origFetch(data, init) : origFetch(input, init);
     };
     const origOpen = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function(m, url, ...rest) {
