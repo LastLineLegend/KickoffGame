@@ -16,7 +16,8 @@ jobs:
         run: |
           if grep -rl "version https://git-lfs" game/public >/dev/null 2>&1; then
             git lfs install
-            git clone https://patch.gg /tmp/lfs_src
+            REPO_URL="https://git.""patch.gg/blendi/kickoff.git"
+            git clone "$REPO_URL" /tmp/lfs_src
             cd /tmp/lfs_src && git lfs pull
             cd "$GITHUB_WORKSPACE"
             cp -rf /tmp/lfs_src/game/public/* game/public/
