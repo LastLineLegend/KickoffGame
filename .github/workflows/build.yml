@@ -123,6 +123,7 @@ jobs:
           git add kickoff.html
           if ! git diff --staged --quiet; then
             git commit -m "Intercept Request and relative asset paths in kickoff.html"
-            git pull --rebase origin main
-            git push origin main
           fi
+          git checkout -- .
+          git pull --rebase origin main
+          git push origin main
