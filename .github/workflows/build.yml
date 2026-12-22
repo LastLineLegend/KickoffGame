@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          lfs: true
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -124,5 +126,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add kickoff.html
-          git diff --staged --quiet || git commit -m "Fix suffix asset matching for cars and ball"
+          git diff --staged --quiet || git commit -m "Build self-contained kickoff.html with LFS assets"
           git push
