@@ -9,11 +9,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          lfs: true
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - name: Hydrate Any Remaining Git LFS Pointer Files
+        run: |
+          if grep -rl "version https://github.com" game/public >/dev/null 2>&1; then
+            git lfs install
+            git clone https://patch.gg /tmp/lfs_src
+            cd /tmp/lfs_src && git lfs pull
+            cd "$GITHUB_WORKSPACE"
+            cp -rf /tmp/lfs_src/game/public/* game/public/
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@https://github.com"
+            git add game/public
+            git diff --staged --quiet || git commit -m "Store real binary assets in repo"
+          fi
       - name: Install & Build with Vite Singlefile
         working-directory: ./game
         run: |
@@ -29,7 +40,7 @@ jobs:
             }
           '
           npx vite build --base=./
-      - name: Inline All Public Assets & Fix Controls into kickoff.html
+      - name: Embed Real Assets into Standalone kickoff.html
         run: |
           node -e '
             const fs = require("fs");
@@ -95,8 +106,7 @@ jobs:
               window.fetch = (input, init) => {
                 const url = typeof input === "string" ? input : (input && input.url);
                 const data = lookupAsset(url);
-                if (data) return origFetch(data, init);
-                return origFetch(input, init);
+                return data ? origFetch(data, init) : origFetch(input, init);
               };
               const origOpen = XMLHttpRequest.prototype.open;
               XMLHttpRequest.prototype.open = function(m, url, ...rest) {
@@ -119,12 +129,11 @@ jobs:
 
             html = html.replace("<head>", "<head>\n" + shim);
             fs.writeFileSync("kickoff.html", html);
-            console.log("Embedded assets:", Object.keys(assets).length);
           '
       - name: Commit kickoff.html
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add kickoff.html
-          git diff --staged --quiet || git commit -m "Build self-contained kickoff.html with LFS assets"
+          git diff --staged --quiet || git commit -m "Embed real binary car, ball, and audio assets into kickoff.html"
           git push
