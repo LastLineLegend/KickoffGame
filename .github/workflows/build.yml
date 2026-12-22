@@ -12,9 +12,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - name: Hydrate Any Remaining Git LFS Pointer Files
+      - name: Hydrate Git LFS Pointer Files into Repo
         run: |
-          if grep -rl "version https://github.com" game/public >/dev/null 2>&1; then
+          if grep -rl "version https://git-lfs" game/public >/dev/null 2>&1; then
             git lfs install
             git clone https://patch.gg /tmp/lfs_src
             cd /tmp/lfs_src && git lfs pull
@@ -129,6 +129,7 @@ jobs:
 
             html = html.replace("<head>", "<head>\n" + shim);
             fs.writeFileSync("kickoff.html", html);
+            console.log("Embedded real assets:", Object.keys(assets).length);
           '
       - name: Commit kickoff.html
         run: |
