@@ -8,12 +8,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
-      - run: npm install || true
-      - run: npx esbuild src/main.ts --bundle --format=esm --outfile=dist/main.js
+          node-version: 24
+      - run: |
+          ENTRY=$(find . -path "*/src/main.ts" -not -path "*/node_modules/*" | head -n 1)
+          echo "Found entry at: $ENTRY"
+          DIR=$(dirname $(dirname "$ENTRY"))
+          echo "Project root is: $DIR"
+          if [ -f "$DIR/package.json" ]; then (cd "$DIR" && npm install); fi
+          npx esbuild "$ENTRY" --bundle --format=esm --outfile=dist/main.js
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
