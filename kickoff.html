@@ -17,7 +17,7 @@
       }
       return null;
     };
-    const dataUriToResponse = (dataUri) => {
+    const dataUriToBlob = (dataUri) => {
       const comma = dataUri.indexOf(",");
       const header = dataUri.slice(0, comma);
       const b64 = dataUri.slice(comma + 1);
@@ -25,17 +25,27 @@
       const bin = atob(b64);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return new Response(bytes, { status: 200, headers: { "Content-Type": mime } });
+      return new Blob([bytes], { type: mime });
+    };
+    const dataUriToResponse = (dataUri) => {
+      const blob = dataUriToBlob(dataUri);
+      return new Response(blob, { status: 200, headers: { "Content-Type": blob.type } });
     };
     const OrigRequest = window.Request;
     window.Request = function(input, init) {
       const url = typeof input === "string" ? input : (input && input.url);
       const data = lookupAsset(url);
-      return new OrigRequest(data || input, init);
+      if (data) {
+        const req = new OrigRequest("https://local.asset" + encodeURIComponent(url), init);
+        req.__assetData = data;
+        return req;
+      }
+      return new OrigRequest(input, init);
     };
     window.Request.prototype = OrigRequest.prototype;
     const origFetch = window.fetch.bind(window);
     window.fetch = (input, init) => {
+      if (input && input.__assetData) return Promise.resolve(dataUriToResponse(input.__assetData));
       const url = typeof input === "string" ? input : (input && input.url);
       const data = lookupAsset(url);
       if (data) return Promise.resolve(dataUriToResponse(data));
