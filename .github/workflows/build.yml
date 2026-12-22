@@ -27,11 +27,30 @@ jobs:
             }
           '
           npx vite build --base=./
-      - name: Save Standalone HTML to Root
+      - name: Patch Asset URLs & Keyboard Input into kickoff.html
         run: |
-          cp game/dist/index.html kickoff.html
+          node -e '
+            const fs = require("fs");
+            let html = fs.readFileSync("game/dist/index.html", "utf8");
+            const cdnBase = "https://jsdelivr.net";
+            const shim = `<base href="${cdnBase}" />
+            <script>
+              const CDN = "${cdnBase}";
+              const fixUrl = (u) => (typeof u === "string" && u.startsWith("/") && !u.startsWith("//")) ? CDN + u.slice(1) : u;
+              const origFetch = window.fetch;
+              window.fetch = (input, init) => origFetch(typeof input === "string" ? fixUrl(input) : input, init);
+              const origOpen = XMLHttpRequest.prototype.open;
+              XMLHttpRequest.prototype.open = function(m, url, ...rest) { return origOpen.call(this, m, fixUrl(url), ...rest); };
+              navigator.getGamepads = () => [];
+              window.addEventListener("load", () => { const c = document.getElementById("view"); if (c) { c.tabIndex = 0; c.focus(); } });
+            </script>`;
+            html = html.replace("<head>", "<head>\n" + shim);
+            fs.writeFileSync("kickoff.html", html);
+          '
+      - name: Commit kickoff.html
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add kickoff.html
-          git diff --staged --quiet || git commit -m "Build standalone kickoff.html"
+          git diff --staged --quiet || git commit -m "Build patched standalone kickoff.html"
           git push
