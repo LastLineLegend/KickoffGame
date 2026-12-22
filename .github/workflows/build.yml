@@ -2,6 +2,9 @@ name: Build Single HTML
 on:
   push:
     branches: [main]
+concurrency:
+  group: build-kickoff
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -51,7 +54,9 @@ jobs:
               window.__ASSET_KEYS__ = Object.keys(window.__ASSETS__).sort((a, b) => b.length - a.length);
               const lookupAsset = (u) => {
                 if (typeof u !== "string" || u.startsWith("data:") || u.startsWith("blob:")) return null;
-                const clean = decodeURIComponent(u.split("?")[0].split("#")[0]).replace(/\\\\/g, "/");
+                let clean = u;
+                try { clean = decodeURIComponent(u); } catch (e) {}
+                clean = clean.split("?")[0].split("#")[0].replace(/\\\\/g, "/");
                 if (window.__ASSETS__[clean]) return window.__ASSETS__[clean];
                 const noDot = clean.replace(/^\\.\\//, "").replace(/^\\//, "");
                 if (window.__ASSETS__[noDot]) return window.__ASSETS__[noDot];
@@ -61,13 +66,22 @@ jobs:
                 return null;
               };
               const dataUriToResponse = (dataUri) => {
-                const [header, b64] = dataUri.split(",");
+                const comma = dataUri.indexOf(",");
+                const header = dataUri.slice(0, comma);
+                const b64 = dataUri.slice(comma + 1);
                 const mime = (header.match(/:(.*?);/) || [])[1] || "application/octet-stream";
                 const bin = atob(b64);
                 const bytes = new Uint8Array(bin.length);
                 for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
                 return new Response(bytes, { status: 200, headers: { "Content-Type": mime } });
               };
+              const OrigRequest = window.Request;
+              window.Request = function(input, init) {
+                const url = typeof input === "string" ? input : (input && input.url);
+                const data = lookupAsset(url);
+                return new OrigRequest(data || input, init);
+              };
+              window.Request.prototype = OrigRequest.prototype;
               const origFetch = window.fetch.bind(window);
               window.fetch = (input, init) => {
                 const url = typeof input === "string" ? input : (input && input.url);
@@ -101,8 +115,14 @@ jobs:
       - name: Commit kickoff.html
         run: |
           git lfs uninstall || true
+          git config --local --unset-all filter.lfs.clean || true
+          git config --local --unset-all filter.lfs.smudge || true
+          git config --local --unset-all filter.lfs.process || true
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add kickoff.html
-          git diff --staged --quiet || git commit -m "Embed split 112 game assets into kickoff.html"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "Intercept Request and relative asset paths in kickoff.html"
+            git pull --rebase origin main
+            git push origin main
+          fi
