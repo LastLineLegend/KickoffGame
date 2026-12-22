@@ -6,7 +6,9 @@
     window.__ASSET_KEYS__ = Object.keys(window.__ASSETS__).sort((a, b) => b.length - a.length);
     const lookupAsset = (u) => {
       if (typeof u !== "string" || u.startsWith("data:") || u.startsWith("blob:")) return null;
-      const clean = decodeURIComponent(u.split("?")[0].split("#")[0]).replace(/\\/g, "/");
+      let clean = u;
+      try { clean = decodeURIComponent(u); } catch (e) {}
+      clean = clean.split("?")[0].split("#")[0].replace(/\\/g, "/");
       if (window.__ASSETS__[clean]) return window.__ASSETS__[clean];
       const noDot = clean.replace(/^\.\//, "").replace(/^\//, "");
       if (window.__ASSETS__[noDot]) return window.__ASSETS__[noDot];
@@ -16,13 +18,22 @@
       return null;
     };
     const dataUriToResponse = (dataUri) => {
-      const [header, b64] = dataUri.split(",");
+      const comma = dataUri.indexOf(",");
+      const header = dataUri.slice(0, comma);
+      const b64 = dataUri.slice(comma + 1);
       const mime = (header.match(/:(.*?);/) || [])[1] || "application/octet-stream";
       const bin = atob(b64);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return new Response(bytes, { status: 200, headers: { "Content-Type": mime } });
     };
+    const OrigRequest = window.Request;
+    window.Request = function(input, init) {
+      const url = typeof input === "string" ? input : (input && input.url);
+      const data = lookupAsset(url);
+      return new OrigRequest(data || input, init);
+    };
+    window.Request.prototype = OrigRequest.prototype;
     const origFetch = window.fetch.bind(window);
     window.fetch = (input, init) => {
       const url = typeof input === "string" ? input : (input && input.url);
