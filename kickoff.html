@@ -15,11 +15,20 @@
       }
       return null;
     };
+    const dataUriToResponse = (dataUri) => {
+      const [header, b64] = dataUri.split(",");
+      const mime = (header.match(/:(.*?);/) || [])[1] || "application/octet-stream";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Response(bytes, { status: 200, headers: { "Content-Type": mime } });
+    };
     const origFetch = window.fetch.bind(window);
     window.fetch = (input, init) => {
       const url = typeof input === "string" ? input : (input && input.url);
       const data = lookupAsset(url);
-      return data ? origFetch(data, init) : origFetch(input, init);
+      if (data) return Promise.resolve(dataUriToResponse(data));
+      return origFetch(input, init);
     };
     const origOpen = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function(m, url, ...rest) {
