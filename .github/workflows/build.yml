@@ -12,20 +12,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - name: Pull Real LFS Assets & Verify Binary Sizes
-        run: |
-          git lfs install
-          UPSTREAM_URL=$(printf 'https://git.%s/blendi/kickoff.git' 'patch.gg')
-          git clone "$UPSTREAM_URL" /tmp/lfs_src
-          cd /tmp/lfs_src && git lfs pull
-          cd "$GITHUB_WORKSPACE"
-          rm -rf game/public
-          cp -r /tmp/lfs_src/game/public game/public
-          ls -lh game/public/cars/ game/public/ball/
-          if grep -rl "version https://git-lfs" game/public >/dev/null 2>&1; then
-            echo "ERROR: LFS pointer files were not replaced!"
-            exit 1
-          fi
       - name: Install & Build with Vite Singlefile
         working-directory: ./game
         run: |
@@ -41,46 +27,17 @@ jobs:
             }
           '
           npx vite build --base=./
-      - name: Embed Real Assets into Standalone kickoff.html
+      - name: Embed Split Asset JSONs into Standalone kickoff.html
         run: |
           node -e '
             const fs = require("fs");
-            const path = require("path");
             let html = fs.readFileSync("game/dist/index.html", "utf8");
-
-            const mimeTypes = {
-              ".glb": "model/gltf-binary",
-              ".gltf": "model/gltf+json",
-              ".bin": "application/octet-stream",
-              ".hdr": "application/octet-stream",
-              ".jpg": "image/jpeg",
-              ".jpeg": "image/jpeg",
-              ".png": "image/png",
-              ".webp": "image/webp",
-              ".ktx2": "image/ktx2",
-              ".opus": "audio/ogg",
-              ".ogg": "audio/ogg",
-              ".mp3": "audio/mpeg",
-              ".wav": "audio/wav",
-              ".woff2": "font/woff2",
-              ".svg": "image/svg+xml",
-              ".json": "application/json"
-            };
-
             const assets = {};
-            function walk(dir, baseDir) {
-              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-                const full = path.join(dir, entry.name);
-                if (entry.isDirectory()) walk(full, baseDir);
-                else {
-                  const rel = path.relative(baseDir, full).replace(/\\/g, "/");
-                  const ext = path.extname(entry.name).toLowerCase();
-                  const mime = mimeTypes[ext] || "application/octet-stream";
-                  assets[rel] = `data:${mime};base64,${fs.readFileSync(full).toString("base64")}`;
-                }
+            for (const f of fs.readdirSync(".")) {
+              if (f.startsWith("kickoff-assets-") && f.endsWith(".json")) {
+                Object.assign(assets, JSON.parse(fs.readFileSync(f, "utf8")));
               }
             }
-            if (fs.existsSync("game/public")) walk("game/public", "game/public");
 
             for (const [rel, dataUri] of Object.entries(assets)) {
               html = html.split("\"" + rel + "\"").join("\"" + dataUri + "\"");
@@ -139,7 +96,7 @@ jobs:
 
             html = html.replace("<head>", "<head>\n" + shim);
             fs.writeFileSync("kickoff.html", html);
-            console.log("Embedded real assets:", Object.keys(assets).length, "Total HTML bytes:", html.length);
+            console.log("Embedded exact assets:", Object.keys(assets).length);
           '
       - name: Commit kickoff.html
         run: |
@@ -147,5 +104,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add kickoff.html
-          git diff --staged --quiet || git commit -m "Embed real binary assets into kickoff.html"
+          git diff --staged --quiet || git commit -m "Embed split 112 game assets into kickoff.html"
           git push
