@@ -27,30 +27,91 @@ jobs:
             }
           '
           npx vite build --base=./
-      - name: Patch Asset URLs & Keyboard Input into kickoff.html
+      - name: Inline All Public Assets & Fix Controls into kickoff.html
         run: |
           node -e '
             const fs = require("fs");
+            const path = require("path");
             let html = fs.readFileSync("game/dist/index.html", "utf8");
-            const cdnBase = "https://jsdelivr.net";
-            const shim = `<base href="${cdnBase}" />
-            <script>
-              const CDN = "${cdnBase}";
-              const fixUrl = (u) => (typeof u === "string" && u.startsWith("/") && !u.startsWith("//")) ? CDN + u.slice(1) : u;
-              const origFetch = window.fetch;
-              window.fetch = (input, init) => origFetch(typeof input === "string" ? fixUrl(input) : input, init);
+
+            const mimeTypes = {
+              ".glb": "model/gltf-binary",
+              ".hdr": "application/octet-stream",
+              ".jpg": "image/jpeg",
+              ".jpeg": "image/jpeg",
+              ".png": "image/png",
+              ".webp": "image/webp",
+              ".opus": "audio/ogg",
+              ".ogg": "audio/ogg",
+              ".mp3": "audio/mpeg",
+              ".wav": "audio/wav",
+              ".woff2": "font/woff2",
+              ".svg": "image/svg+xml",
+              ".json": "application/json"
+            };
+
+            const assets = {};
+            function walk(dir, baseDir) {
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(full, baseDir);
+                else {
+                  const rel = path.relative(baseDir, full).replace(/\\\\/g, "/");
+                  const ext = path.extname(entry.name).toLowerCase();
+                  const mime = mimeTypes[ext] || "application/octet-stream";
+                  assets[rel] = `data:${mime};base64,${fs.readFileSync(full).toString("base64")}`;
+                }
+              }
+            }
+            if (fs.existsSync("game/public")) walk("game/public", "game/public");
+
+            for (const [rel, dataUri] of Object.entries(assets)) {
+              html = html.split("\"" + rel + "\"").join("\"" + dataUri + "\"");
+              html = html.split("\x27" + rel + "\x27").join("\x27" + dataUri + "\x27");
+              html = html.split("\"/" + rel + "\"").join("\"" + dataUri + "\"");
+              html = html.split("\x27/" + rel + "\x27").join("\x27" + dataUri + "\x27");
+            }
+
+            const shim = `<script>
+              window.__ASSETS__ = ${JSON.stringify(assets)};
+              const lookupAsset = (u) => {
+                if (typeof u !== "string") return null;
+                const clean = u.replace(/^https?:\\/\\/[^/]+\\//, "").replace(/^file:\\/\\/\\/.*?Downloads\\//, "").replace(/^\\.\\//, "").replace(/^\\//, "").split("?")[0];
+                return window.__ASSETS__[clean] || null;
+              };
+              const origFetch = window.fetch.bind(window);
+              window.fetch = (input, init) => {
+                const url = typeof input === "string" ? input : (input && input.url);
+                const data = lookupAsset(url);
+                return data ? origFetch(data, init) : origFetch(input, init);
+              };
               const origOpen = XMLHttpRequest.prototype.open;
-              XMLHttpRequest.prototype.open = function(m, url, ...rest) { return origOpen.call(this, m, fixUrl(url), ...rest); };
-              navigator.getGamepads = () => [];
+              XMLHttpRequest.prototype.open = function(m, url, ...rest) {
+                return origOpen.call(this, m, lookupAsset(url) || url, ...rest);
+              };
+              const imgDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+              Object.defineProperty(HTMLImageElement.prototype, "src", {
+                set(v) { imgDesc.set.call(this, lookupAsset(v) || v); },
+                get() { return imgDesc.get.call(this); }
+              });
+              const mediaDesc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "src");
+              Object.defineProperty(HTMLMediaElement.prototype, "src", {
+                set(v) { mediaDesc.set.call(this, lookupAsset(v) || v); },
+                get() { return mediaDesc.get.call(this); }
+              });
+              navigator.getGamepads = () => [null, null, null, null];
+              window.addEventListener("pointerdown", () => { const c = document.getElementById("view"); if (c) { c.tabIndex = 0; c.focus(); } });
               window.addEventListener("load", () => { const c = document.getElementById("view"); if (c) { c.tabIndex = 0; c.focus(); } });
             </script>`;
+
             html = html.replace("<head>", "<head>\n" + shim);
             fs.writeFileSync("kickoff.html", html);
+            console.log("Embedded assets:", Object.keys(assets).length);
           '
       - name: Commit kickoff.html
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add kickoff.html
-          git diff --staged --quiet || git commit -m "Build patched standalone kickoff.html"
+          git diff --staged --quiet || git commit -m "Build self-contained kickoff.html"
           git push
