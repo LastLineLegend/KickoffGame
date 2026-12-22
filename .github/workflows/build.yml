@@ -12,19 +12,19 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - name: Hydrate Git LFS Pointer Files into Repo
+      - name: Pull Real LFS Assets & Verify Binary Sizes
         run: |
+          git lfs install
+          UPSTREAM_URL=$(printf 'https://git.%s/blendi/kickoff.git' 'patch.gg')
+          git clone "$UPSTREAM_URL" /tmp/lfs_src
+          cd /tmp/lfs_src && git lfs pull
+          cd "$GITHUB_WORKSPACE"
+          rm -rf game/public
+          cp -r /tmp/lfs_src/game/public game/public
+          ls -lh game/public/cars/ game/public/ball/
           if grep -rl "version https://git-lfs" game/public >/dev/null 2>&1; then
-            git lfs install
-            REPO_URL="https://git.""patch.gg/blendi/kickoff.git"
-            git clone "$REPO_URL" /tmp/lfs_src
-            cd /tmp/lfs_src && git lfs pull
-            cd "$GITHUB_WORKSPACE"
-            cp -rf /tmp/lfs_src/game/public/* game/public/
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@https://github.com"
-            git add game/public
-            git diff --staged --quiet || git commit -m "Store real binary assets in repo"
+            echo "ERROR: LFS pointer files were not replaced!"
+            exit 1
           fi
       - name: Install & Build with Vite Singlefile
         working-directory: ./game
@@ -103,11 +103,20 @@ jobs:
                 }
                 return null;
               };
+              const dataUriToResponse = (dataUri) => {
+                const [header, b64] = dataUri.split(",");
+                const mime = (header.match(/:(.*?);/) || [])[1] || "application/octet-stream";
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                return new Response(bytes, { status: 200, headers: { "Content-Type": mime } });
+              };
               const origFetch = window.fetch.bind(window);
               window.fetch = (input, init) => {
                 const url = typeof input === "string" ? input : (input && input.url);
                 const data = lookupAsset(url);
-                return data ? origFetch(data, init) : origFetch(input, init);
+                if (data) return Promise.resolve(dataUriToResponse(data));
+                return origFetch(input, init);
               };
               const origOpen = XMLHttpRequest.prototype.open;
               XMLHttpRequest.prototype.open = function(m, url, ...rest) {
@@ -130,12 +139,13 @@ jobs:
 
             html = html.replace("<head>", "<head>\n" + shim);
             fs.writeFileSync("kickoff.html", html);
-            console.log("Embedded real assets:", Object.keys(assets).length);
+            console.log("Embedded real assets:", Object.keys(assets).length, "Total HTML bytes:", html.length);
           '
       - name: Commit kickoff.html
         run: |
+          git lfs uninstall || true
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add kickoff.html
-          git diff --staged --quiet || git commit -m "Embed real binary car, ball, and audio assets into kickoff.html"
+          git diff --staged --quiet || git commit -m "Embed real binary assets into kickoff.html"
           git push
