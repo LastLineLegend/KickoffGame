@@ -36,11 +36,14 @@ jobs:
 
             const mimeTypes = {
               ".glb": "model/gltf-binary",
+              ".gltf": "model/gltf+json",
+              ".bin": "application/octet-stream",
               ".hdr": "application/octet-stream",
               ".jpg": "image/jpeg",
               ".jpeg": "image/jpeg",
               ".png": "image/png",
               ".webp": "image/webp",
+              ".ktx2": "image/ktx2",
               ".opus": "audio/ogg",
               ".ogg": "audio/ogg",
               ".mp3": "audio/mpeg",
@@ -56,7 +59,7 @@ jobs:
                 const full = path.join(dir, entry.name);
                 if (entry.isDirectory()) walk(full, baseDir);
                 else {
-                  const rel = path.relative(baseDir, full).replace(/\\\\/g, "/");
+                  const rel = path.relative(baseDir, full).replace(/\\/g, "/");
                   const ext = path.extname(entry.name).toLowerCase();
                   const mime = mimeTypes[ext] || "application/octet-stream";
                   assets[rel] = `data:${mime};base64,${fs.readFileSync(full).toString("base64")}`;
@@ -74,16 +77,24 @@ jobs:
 
             const shim = `<script>
               window.__ASSETS__ = ${JSON.stringify(assets)};
+              window.__ASSET_KEYS__ = Object.keys(window.__ASSETS__).sort((a, b) => b.length - a.length);
               const lookupAsset = (u) => {
-                if (typeof u !== "string") return null;
-                const clean = u.replace(/^https?:\\/\\/[^/]+\\//, "").replace(/^file:\\/\\/\\/.*?Downloads\\//, "").replace(/^\\.\\//, "").replace(/^\\//, "").split("?")[0];
-                return window.__ASSETS__[clean] || null;
+                if (typeof u !== "string" || u.startsWith("data:") || u.startsWith("blob:")) return null;
+                const clean = decodeURIComponent(u.split("?")[0].split("#")[0]).replace(/\\\\/g, "/");
+                if (window.__ASSETS__[clean]) return window.__ASSETS__[clean];
+                const noDot = clean.replace(/^\\.\\//, "").replace(/^\\//, "");
+                if (window.__ASSETS__[noDot]) return window.__ASSETS__[noDot];
+                for (const key of window.__ASSET_KEYS__) {
+                  if (clean.endsWith("/" + key) || clean === key) return window.__ASSETS__[key];
+                }
+                return null;
               };
               const origFetch = window.fetch.bind(window);
               window.fetch = (input, init) => {
                 const url = typeof input === "string" ? input : (input && input.url);
                 const data = lookupAsset(url);
-                return data ? origFetch(data, init) : origFetch(input, init);
+                if (data) return origFetch(data, init);
+                return origFetch(input, init);
               };
               const origOpen = XMLHttpRequest.prototype.open;
               XMLHttpRequest.prototype.open = function(m, url, ...rest) {
@@ -113,5 +124,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add kickoff.html
-          git diff --staged --quiet || git commit -m "Build self-contained kickoff.html"
+          git diff --staged --quiet || git commit -m "Fix suffix asset matching for cars and ball"
           git push
